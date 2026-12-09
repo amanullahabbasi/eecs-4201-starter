@@ -1,4 +1,7 @@
+// Sign-Magnitude, Radix-16 (4-bit unrolled) Iterative Shift-and-Add Multiplier
 // MUL, MULH, MULHU, MULHSU instructions
+
+`include "constants.svh"
 
 module mul_iter (
 
@@ -20,7 +23,7 @@ logic [63:0]        total;              // running sum
 logic [63:0]        add_value;          // value to add, shifts left each step
 logic [31:0]        multiplier;         // bits deciding whether to add or skip
 
-logic [4:0]         bit_index;          // current multiplier bit being processed (0-31)
+logic [2:0]         bit_index;          // which group of 4 multiplier bits we're on (0-7)
 
 logic [2:0]         operation;          // saved funct3 for current calculation
 logic               negative;           // 1 if full product needs sign correction
@@ -38,7 +41,7 @@ logic [63:0] final_product;
 
 typedef enum logic [1:0] {
     IDLE,                       // wait for and capture request
-    CALCULATE,                  // perform one shift and add step per cycle
+    CALCULATE,                  // perform one 4-bit shift and add step per cycle
     FINISH,                     // correct product's sign, and select high/low half
     RESULT                      // hold answer until accepted
 } state_t;
@@ -52,10 +55,10 @@ assign ready_o = (state == IDLE);
 assign done_o = (state == RESULT);
 
 // MULH or MULHSU and left-most bit 1 means rs1 is negative
-assign rs1_negative = ((funct3_i == 3'b001) || (funct3_i == 3'b010)) && rs1_i[31];
+assign rs1_negative = ((funct3_i == `F3_MULH) || (funct3_i == `F3_MULHSU)) && rs1_i[31];
 
 // MULH and left-most bit 1 means rs2 is negative
-assign rs2_negative = (funct3_i == 3'b001) && rs2_i[31];
+assign rs2_negative = (funct3_i == `F3_MULH) && rs2_i[31];
 
 // if negative, then subtract from 0 to get positive, otherwise give positive magnitude
 assign rs1_magnitude = rs1_negative ? (32'b0 - rs1_i) : rs1_i;
@@ -90,22 +93,25 @@ always_ff @(posedge clk) begin
                 end
             end
             CALCULATE: begin
-                // check rightmost bit of multiplier, add if 1, otherwise total keeps its value
-                if (multiplier[0])
-                    total       <= total + add_value;
+                // look at the 4 lowest multiplier bits, each 1 adds add_value shifted by 0, 1, 2 or 3
+                total           <= total
+                                 + (multiplier[0] ? add_value        : 64'b0)
+                                 + (multiplier[1] ? (add_value << 1) : 64'b0)
+                                 + (multiplier[2] ? (add_value << 2) : 64'b0)
+                                 + (multiplier[3] ? (add_value << 3) : 64'b0);
 
-                // shifts
-                add_value       <= add_value << 1;
-                multiplier      <= multiplier >> 1;
+                // move on to the next 4 bits, add_value moves up 4 places
+                add_value       <= add_value << 4;
+                multiplier      <= multiplier >> 4;
 
-                // finish after processing last bit
-                if (bit_index == 5'd31)
+                // done after the last group of 4 bits
+                if (bit_index == 3'd7)
                     state       <= FINISH;
                 else
-                    bit_index   <= bit_index + 5'd1;
+                    bit_index   <= bit_index + 3'd1;
             end
             FINISH: begin
-                if (operation == 3'b000)
+                if (operation == `F3_MUL)
                     result_o    <= final_product[31:0];      // MUL: lower half
                 else
                     result_o    <= final_product[63:32];     // MULH, MULHU, MULHSU: upper half
