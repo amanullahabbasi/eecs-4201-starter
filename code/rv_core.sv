@@ -251,12 +251,9 @@ module rv_core #(
     // execute signals
     logic [DWIDTH - 1:0] alu_A, alu_B, mux_B, e_res;
     logic [DWIDTH - 1:0] alu_res;   // ALU result
-    logic [DWIDTH - 1:0] mul_res;   // iterative multiplier result
-    logic [DWIDTH - 1:0] div_res;   // divide/remainder unit result
-    logic x_is_mul;                 // MUL/MULH/MULHSU/MULHU in execute
-    logic x_is_div;                 // DIV/DIVU/REM/REMU in execute (funct3 = 1xx)
-    logic mul_done;                 // multiply result valid this cycle
-    logic div_done;                 // divide result valid this cycle
+    logic [DWIDTH - 1:0] mdu_res;   // muldiv_unit result
+    logic mdu_done;                 // M-extension result valid this cycle
+    logic mdu_accept;               // Core consumes M-extension result this cycle
     logic [DWIDTH - 1:0] e_rs1data, e_rs2data;
     logic [DWIDTH - 1:0] m_forward_data;
     logic [DWIDTH - 1:0] r_rs1data, r_rs2data;
@@ -345,46 +342,26 @@ module rv_core #(
       .brtaken_o(e_brtaken)
     );
 
-    // funct3 high bit selects divide.
-    assign x_is_mul = x_mdusel && !id_ex_insn[14];
-    assign x_is_div = x_mdusel && id_ex_insn[14];
+    // stall execute while waiting for muldiv_unit to finish
+    assign mdu_stall  = x_mdusel && !mdu_done;
+    assign mdu_accept = !reset && x_mdusel && mdu_done && exmem_en && !exmem_clear;
 
-    // Multiplier receives forwarded operand values.
-    mul_iter e_mul1 (
-      .clk(clk),                              // Advance multiplier state
-      .reset(reset),                          // Cancel work on reset
-      .start_i(x_is_mul),                     // Start multiply instruction
-      .ready_o(),                             // Ready signal unused here
-      .funct3_i(id_ex_insn[14:12]),           // Choose multiply variant
-      .rs1_i(e_rs1data),                     // Forwarded first operand
-      .rs2_i(e_rs2data),                     // Forwarded second operand
-      .done_o(mul_done),                     // Result is ready
-      .accept_i(x_is_mul && mul_done && !reset), // Consume completed multiply
-      .result_o(mul_res)                     // Computed multiply result
+    // muldiv_unit wraps mul_iter and div_rem_unit
+    muldiv_unit e_mdu1 (
+      .clk      (clk),
+      .reset    (reset),
+      .start_i  (x_mdusel),
+      .ready_o  (),
+      .funct3_i (id_ex_insn[14:12]),
+      .rs1_i    (e_rs1data),
+      .rs2_i    (e_rs2data),
+      .done_o   (mdu_done),
+      .accept_i (mdu_accept),
+      .result_o (mdu_res)
     );
 
-    // Divider saves forwarded operands at start.
-    // Saved inputs survive pipeline stalls.
-    div_rem_unit e_div1 (
-      .clk(clk),                       // Advance divider state
-      .rst(reset),                     // Cancel work on reset
-      .start_i(x_is_div),              // Start divide instruction
-      .funct3_i(id_ex_insn[14:12]),    // Choose quotient or remainder
-      .dividend_i(e_rs1data),         // Forwarded number being divided
-      .divisor_i(e_rs2data),          // Forwarded number dividing it
-      .ready_o(),                     // Ready signal unused here
-      .busy_o(),                      // Stall uses done instead
-      .done_o(div_done),              // Result is ready
-      .result_o(div_res)              // Computed divide result
-    );
-
-    // Hold execute until selected unit finishes.
-    assign mdu_stall = (x_is_mul && !mul_done) || (x_is_div && !div_done);
-
-    // Select ALU, divide, or multiply result.
-    // Existing path forwards and writes back.
-    assign e_res = !x_mdusel ? alu_res :
-                   x_is_div  ? div_res : mul_res;
+    // pick muldiv_unit result for M instructions, otherwise ALU result
+    assign e_res = x_mdusel ? mdu_res : alu_res;
 
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;
