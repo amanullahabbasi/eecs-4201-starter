@@ -1,7 +1,27 @@
 # EECS-4201-project
 
-This is the starter code for YorkU's EECS 4201 course project that progressively builds a fully-pipelined 5-staged in-order RISC-V core that supports the RV32I instruction set.
-SystemVerilog is the hardware descriptive language (HDL) used to implement the core.
+This repository began with the YorkU EECS 4201 starter code. The current design is a five-stage, in-order RV32I core extended with the RV32M multiply and divide instructions. SystemVerilog describes the hardware; Verilator simulates it for verification.
+
+## Current RV32M design
+
+`code/rv_core.sv` connects fetch, decode, execute, memory, and writeback through pipeline registers. `code/control.sv` recognizes RV32M instructions, and the execute stage sends forwarded operands to `code/mul_iter.sv` or `code/div_rem_unit.sv`. The multiplier processes one multiplier bit per cycle. The divider aligns the operands and performs two compare/subtract quotient decisions per RUN cycle by default. `code/stall_flush_logic.sv` holds a multiply or divide instruction in execute until its result is ready; the completed result follows the ordinary writeback and forwarding paths.
+
+The divider supports `DIV`, `DIVU`, `REM`, and `REMU`, including divide-by-zero and signed-overflow results. Its implementation and cycle-count rationale are documented in `DIVIDER_UPGRADE.md`.
+
+Run focused and processor-level checks from the repository root:
+
+```sh
+make -C verif tb-div_rem_unit_tb
+make -C verif tb-mul_iter_tb
+make -C verif tb-m_control_tb
+make -C verif sim TEST_DIR=m-pipeline_tests
+make -C verif sim TEST_DIR=divider_apps
+make -C verif sim TEST_DIR=pipeline_tests
+make -C verif sim TEST_DIR=insn-bmarks
+python3 verif/run_c.py verif/tests/c_examples/division.c --expected 1
+```
+
+The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay under the ignored `verif/tests/generated_c/` directory. The checked-in Stage 2 synthesis report is a baseline; a fresh synthesis and timing run is needed to assess the latest RV32M design.
 
 ## Project structure
 There are three main directories: `code`, `verif` and `synthesis`.
@@ -22,6 +42,9 @@ The following files are present in the `code` directory:
 - `register_file.sv`: Implements the register file data path component
 - `writeback.sv`: Implements the writeback stage
 - `stall_flush_logic.sv`: Implements the stall and flush logic
+- `mul_iter.sv`: Iterative RV32M multiplier
+- `div_rem_unit.sv`: Variable-latency RV32M divider and remainder unit
+- `forwarding_unit.sv`, `hazard_detection_unit.sv`, `control_pipeline.sv`: Pipeline forwarding, hazards, and control registers
 
 ## Synthesis
 You will synthesis your design using a 130nm library provided by Skywater + Google. To run the synthesis, in a terminal on the EA machine, invoke the librelane suite of EDA tools by executing `librelane`. This will open a nix-shell. After that invoke `yosys synthesis/synthesis.ys`. yosys will run a series of hardware optimizations and do a technology mapping against the 130nm library and generate a report. 
