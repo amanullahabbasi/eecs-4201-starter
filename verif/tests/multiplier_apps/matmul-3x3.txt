@@ -1,0 +1,143 @@
+# 3x3 Signed Matrix Multiplication: C = A * B
+# Exercises nested loops, LW -> MUL load-use hazards, MUL -> ADD forwarding,
+# signed/negative products, zero operands, and memory stores.
+#
+# A = [[ 2, -3,  4],    B = [[ 1,  4, -2],    C = [[ 35,   2, -23],
+#      [ 0,  5, -1],         [-3,  2,  5],         [-21,  10,  26],
+#      [-2,  1,  3]]         [ 6,  0, -1]]         [ 13,  -6,   6]]
+#
+# Memory layout (base 0x0100_1000):
+#   A at base + 0x00 (9 words), B at base + 0x40 (9 words), C at base + 0x80 (9 words).
+
+lui x20, 0x01001
+addi x21, x20, 64
+addi x22, x20, 128
+
+# Store matrix A (row-major)
+addi x5, x0, 2
+sw x5, 0(x20)
+addi x5, x0, -3
+sw x5, 4(x20)
+addi x5, x0, 4
+sw x5, 8(x20)
+addi x5, x0, 0
+sw x5, 12(x20)
+addi x5, x0, 5
+sw x5, 16(x20)
+addi x5, x0, -1
+sw x5, 20(x20)
+addi x5, x0, -2
+sw x5, 24(x20)
+addi x5, x0, 1
+sw x5, 28(x20)
+addi x5, x0, 3
+sw x5, 32(x20)
+
+# Store matrix B (row-major)
+addi x5, x0, 1
+sw x5, 0(x21)
+addi x5, x0, 4
+sw x5, 4(x21)
+addi x5, x0, -2
+sw x5, 8(x21)
+addi x5, x0, -3
+sw x5, 12(x21)
+addi x5, x0, 2
+sw x5, 16(x21)
+addi x5, x0, 5
+sw x5, 20(x21)
+addi x5, x0, 6
+sw x5, 24(x21)
+addi x5, x0, 0
+sw x5, 28(x21)
+addi x5, x0, -1
+sw x5, 32(x21)
+
+# Triple nested loop: i in 0..2, j in 0..2, k in 0..2
+addi x23, x0, 3        # N = 3
+addi x6, x0, 0         # i = 0
+loop_i:
+bge x6, x23, verify
+addi x7, x0, 0         # j = 0
+loop_j:
+bge x7, x23, next_i
+addi x8, x0, 0         # k = 0
+addi x9, x0, 0         # sum = 0
+loop_k:
+bge x8, x23, store_c
+# addr_a = base_A + (i*3 + k)*4
+mul x10, x6, x23
+add x10, x10, x8
+slli x10, x10, 2
+add x10, x20, x10
+lw x11, 0(x10)
+# addr_b = base_B + (k*3 + j)*4
+mul x12, x8, x23
+add x12, x12, x7
+slli x12, x12, 2
+add x12, x21, x12
+lw x13, 0(x12)
+# Load-use hazard directly into MUL, followed by EX/MEM forward into ADD
+mul x14, x11, x13
+add x9, x9, x14
+addi x8, x8, 1
+jal x0, loop_k
+
+store_c:
+# addr_c = base_C + (i*3 + j)*4
+mul x15, x6, x23
+add x15, x15, x7
+slli x15, x15, 2
+add x15, x22, x15
+sw x9, 0(x15)
+addi x7, x7, 1
+jal x0, loop_j
+
+next_i:
+addi x6, x6, 1
+jal x0, loop_i
+
+# Verify all 9 entries of C
+verify:
+lw x5, 0(x22)
+addi x6, x0, 35
+bne x5, x6, fail
+lw x5, 4(x22)
+addi x6, x0, 2
+bne x5, x6, fail
+lw x5, 8(x22)
+addi x6, x0, -23
+bne x5, x6, fail
+lw x5, 12(x22)
+addi x6, x0, -21
+bne x5, x6, fail
+lw x5, 16(x22)
+addi x6, x0, 10
+bne x5, x6, fail
+lw x5, 20(x22)
+addi x6, x0, 26
+bne x5, x6, fail
+lw x5, 24(x22)
+addi x6, x0, 13
+bne x5, x6, fail
+lw x5, 28(x22)
+addi x6, x0, -6
+bne x5, x6, fail
+lw x5, 32(x22)
+addi x6, x0, 6
+bne x5, x6, fail
+
+addi x1, x0, 1
+jal x0, finish
+fail:
+addi x1, x0, 0
+finish:
+nop
+nop
+nop
+nop
+ecall
+nop
+nop
+nop
+nop

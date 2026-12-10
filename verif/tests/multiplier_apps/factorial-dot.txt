@@ -1,0 +1,85 @@
+# Factorial 12! and Signed Vector Dot Product
+# Exercises tight dependent MUL->MUL loops (12! = 479,001,600 = 0x1C8CFC00)
+# and mixed-sign memory-backed dot product.
+
+# --- Part 1: Compute 12! = 479,001,600 (0x1C8C_FC00) ---
+addi x5, x0, 1           # fact = 1
+addi x6, x0, 2           # i = 2
+addi x7, x0, 13          # limit = 13
+fact_loop:
+bge x6, x7, fact_check
+mul x5, x5, x6           # Dependent MUL->MUL across loop iterations
+addi x6, x6, 1
+jal x0, fact_loop
+
+fact_check:
+# 0x1C8C_FC00 = (0x1C8D0 << 12) - 0x400
+lui x8, 0x1C8D0
+addi x8, x8, -1024
+bne x5, x8, fail
+
+# --- Part 2: Signed 6-element dot product ---
+# a = [ 12, -7,  0, 25, -100, 33]
+# b = [ -4, -9, 99,  8,   -3,  2]
+# dot = -48 + 63 + 0 + 200 + 300 + 66 = 581
+lui x20, 0x01002
+addi x21, x20, 64
+
+addi x9, x0, 12
+sw x9, 0(x20)
+addi x9, x0, -7
+sw x9, 4(x20)
+addi x9, x0, 0
+sw x9, 8(x20)
+addi x9, x0, 25
+sw x9, 12(x20)
+addi x9, x0, -100
+sw x9, 16(x20)
+addi x9, x0, 33
+sw x9, 20(x20)
+
+addi x9, x0, -4
+sw x9, 0(x21)
+addi x9, x0, -9
+sw x9, 4(x21)
+addi x9, x0, 99
+sw x9, 8(x21)
+addi x9, x0, 8
+sw x9, 12(x21)
+addi x9, x0, -3
+sw x9, 16(x21)
+addi x9, x0, 2
+sw x9, 20(x21)
+
+addi x10, x0, 0          # dot_sum = 0
+addi x11, x0, 0          # byte offset = 0
+addi x12, x0, 24         # 6 * 4 = 24
+dot_loop:
+bge x11, x12, dot_check
+add x13, x20, x11
+lw x14, 0(x13)
+add x15, x21, x11
+lw x16, 0(x15)
+mul x17, x14, x16        # Load-use stall + MUL
+add x10, x10, x17        # EX/MEM forward MUL -> ADD
+addi x11, x11, 4
+jal x0, dot_loop
+
+dot_check:
+addi x18, x0, 581
+bne x10, x18, fail
+
+addi x1, x0, 1
+jal x0, finish
+fail:
+addi x1, x0, 0
+finish:
+nop
+nop
+nop
+nop
+ecall
+nop
+nop
+nop
+nop
