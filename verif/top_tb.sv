@@ -97,14 +97,14 @@ module top_tb;
 
    // Optional program-level divider trace for the live demonstration.
    always @(negedge clk) begin
-      if (trace_mdu && !rst && hut.x_is_div) begin
+      if (trace_mdu && !rst && (hut.x_mdusel && hut.id_ex_insn[14])) begin
          $display("DIV_TRACE cycle=%0d pc=%h op=%b a=%h b=%h state=%0d aligned=%h left=%0d rem=%h quo=%h stall=%b done=%b result=%h",
                   total_cycles, hut.id_ex_pc, hut.id_ex_insn[14:12],
-                  hut.e_div1.ready_o ? hut.e_rs1data : hut.e_div1.dividend_q,
-                  hut.e_div1.ready_o ? hut.e_rs2data : hut.e_div1.divisor_q,
-                  hut.e_div1.state_q, hut.e_div1.aligned_q, hut.e_div1.left_q,
-                  hut.e_div1.rem_q, hut.e_div1.quo_q, hut.mdu_stall,
-                  hut.div_done, hut.div_res);
+                  hut.e_mdu1.divider.ready_o ? hut.e_rs1data : hut.e_mdu1.divider.dividend_q,
+                  hut.e_mdu1.divider.ready_o ? hut.e_rs2data : hut.e_mdu1.divider.divisor_q,
+                  hut.e_mdu1.divider.state_q, hut.e_mdu1.divider.aligned_q, hut.e_mdu1.divider.left_q,
+                  hut.e_mdu1.divider.rem_q, hut.e_mdu1.divider.quo_q, hut.mdu_stall,
+                  hut.e_mdu1.div_done, hut.e_mdu1.div_result);
       end
    end
 
