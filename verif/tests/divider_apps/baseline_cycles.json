@@ -1,0 +1,11 @@
+{
+  "commit": "806b3e73daa7494c265df0c4b2c9167924e9aa93",
+  "description": "Merged Stage 4 divider before the power-of-two fast path",
+  "programs": [
+    {"directory": "divider_apps", "name": "power-two-scale", "cycles": 93},
+    {"directory": "m-pipeline_tests", "name": "div-stall", "cycles": 78},
+    {"directory": "divider_apps", "name": "prime-check", "cycles": 373},
+    {"directory": "divider_apps", "name": "gcd-euclid", "cycles": 95},
+    {"directory": "divider_apps", "name": "scale-average", "cycles": 60}
+  ]
+}

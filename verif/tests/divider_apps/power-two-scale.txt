@@ -1,0 +1,44 @@
+# Power-of-two scaling checks unsigned and signed quotient/remainder paths.
+# 1023 / 8 = 127 remainder 7; -1023 / 8 = -127 remainder -7.
+addi x5,x0,1023
+addi x6,x0,8
+divu x7,x5,x6
+remu x8,x5,x6
+addi x9,x0,127
+bne x7,x9,fail
+addi x9,x0,7
+bne x8,x9,fail
+addi x5,x0,-1023
+div x7,x5,x6
+rem x8,x5,x6
+addi x9,x0,-127
+bne x7,x9,fail
+addi x9,x0,-7
+bne x8,x9,fail
+addi x5,x0,1023
+addi x6,x0,512
+divu x7,x5,x6
+remu x8,x5,x6
+addi x9,x0,1
+bne x7,x9,fail
+addi x9,x0,511
+bne x8,x9,fail
+addi x6,x0,1
+divu x7,x5,x6
+remu x8,x5,x6
+bne x7,x5,fail
+bne x8,x0,fail
+addi x1,x0,1
+jal x0,finish
+fail:
+addi x1,x0,0
+finish:
+nop
+nop
+nop
+nop
+ecall
+nop
+nop
+nop
+nop
