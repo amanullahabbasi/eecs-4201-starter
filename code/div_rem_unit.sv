@@ -52,6 +52,9 @@ module div_rem_unit #(
     logic [CNT_W-1:0] clz_a, clz_b;        // Leading zeros of each magnitude
     logic [CNT_W-1:0] align_shift, steps_total;  // Alignment distance, step count
     logic a_lt_b;                          // Quotient is zero, remainder is dividend
+    logic power_of_two_b;                  // Enables exact shift-and-mask division
+    logic [CNT_W-1:0] power_shift;         // Position of the divisor's only set bit
+    logic [WIDTH-1:0] power_quo, power_rem; // Fast-path unsigned magnitudes
     logic neg_quo, neg_rem;                // Signs to restore
     logic [WIDTH-1:0] final_result;        // Sign-corrected answer
     logic [WIDTH:0]   rem_run;             // Remainder after the chained stages
@@ -101,6 +104,11 @@ module div_rem_unit #(
     assign steps_total = align_shift + 1'b1;
     // Smaller dividend: quotient 0, remainder is the dividend itself.
     assign a_lt_b = (mag_a < mag_b);
+    // Exact powers of two need a shift and mask instead of repeated subtraction.
+    assign power_of_two_b = (mag_b != '0) && ((mag_b & (mag_b - 1'b1)) == '0);
+    assign power_shift = CNT_W'(WIDTH - 1) - clz_b;
+    assign power_quo = mag_a >> power_shift;
+    assign power_rem = mag_a & (mag_b - 1'b1);
 
     // ---------------------------------------------------------------------
     // RUN: STEPS chained compare-subtract stages (stage j uses divisor >> j).
@@ -149,11 +157,11 @@ module div_rem_unit #(
         else      pick = no;
     endfunction
 
-    // Next state: exceptions go straight to DONE; a smaller dividend skips RUN.
+    // Next state: powers of two skip RUN but still use FINISH for sign correction.
     always_comb begin
         case (state_q)
             IDLE:    state_d = pick(accept_special, DONE, pick(accept, SETUP, IDLE));
-            SETUP:   state_d = pick(a_lt_b, DONE, RUN);
+            SETUP:   state_d = pick(a_lt_b, DONE, pick(power_of_two_b, FINISH, RUN));
             RUN:     state_d = pick(leave_run, FINISH, RUN);
             FINISH:  state_d = DONE;
             DONE:    state_d = IDLE;
@@ -187,7 +195,7 @@ module div_rem_unit #(
     // Remainder starts as the dividend.
     always_comb begin
         case (state_q)
-            SETUP:   rem_d = {1'b0, mag_a};
+            SETUP:   rem_d = {1'b0, power_of_two_b ? power_rem : mag_a};
             RUN:     rem_d = rem_run;
             default: rem_d = rem_q;
         endcase
@@ -196,7 +204,7 @@ module div_rem_unit #(
     // Quotient starts empty and gains one bit per step.
     always_comb begin
         case (state_q)
-            SETUP:   quo_d = '0;
+            SETUP:   quo_d = power_of_two_b ? power_quo : '0;
             RUN:     quo_d = quo_run;
             default: quo_d = quo_q;
         endcase

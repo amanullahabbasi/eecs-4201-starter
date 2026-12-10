@@ -82,6 +82,7 @@ module div_rem_unit_tb #(
         ma = magnitude(op, a);
         mb = magnitude(op, b);
         if (ma < mb) return 3;
+        if ((mb & (mb - 1'b1)) == '0) return 4; // power-of-two shift/mask path
         s = bit_length(ma) - bit_length(mb);
         return 4 + (s + STEPS) / STEPS;   // 4 + ceil((s + 1) / STEPS)
     endfunction
