@@ -129,4 +129,9 @@ parameter logic [31:0] ZERO = 32'd0;
 `define FWD_MEM_WB 2'b01
 `define FWD_EX_MEM 2'b10
 
+// funct3 bit positions inside the divide group (DIV=100 DIVU=101 REM=110 REMU=111)
+`define DIV_BIT_IS_DIVOP    2  // set for all four divide-group operations
+`define DIV_BIT_WANT_REM    1  // set when the operation returns the remainder
+`define DIV_BIT_UNSIGNED    0  // set for the unsigned operations (DIVU, REMU)
+
 `endif

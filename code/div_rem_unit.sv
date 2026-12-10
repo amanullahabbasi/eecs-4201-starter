@@ -1,159 +1,250 @@
 `timescale 1ns/1ps
+`include "constants.svh"
 
-// One dividend bit per cycle.
-// done_o marks the result cycle.
-module div_rem_unit (
-    input  logic        clk,         // Advances one division step
-    input  logic        rst,         // Cancels the current request
-    input  logic        start_i,     // Requests a new operation
-    input  logic [2:0]  funct3_i,    // Selects DIV, DIVU, REM, REMU
-    input  logic [31:0] dividend_i,  // Number being divided
-    input  logic [31:0] divisor_i,   // Number dividing the dividend
-    output logic        ready_o,     // Can accept a request
-    output logic        busy_o,      // Operation is not idle
-    output logic        done_o,      // Result is now valid
-    output logic [31:0] result_o     // Final quotient or remainder
+// Variable-latency radix-2^STEPS divider (STEPS quotient bits per clock).
+//
+// Method: long division with the divisor pre-aligned under the dividend.
+//   1. SETUP shifts the divisor left by s = clz(divisor) - clz(dividend),
+//      so its top bit lines up with the dividend's top bit.
+//   2. RUN performs s+1 shift-subtract steps, STEPS of them per clock.
+//   3. Invariant before every step: remainder < 2 * (shifted divisor).
+//      That is why one compare-subtract per step is enough, the quotient is
+//      exact, and the final remainder needs no correction or de-normalising.
+//
+// Occupancy of the execute stage (clocks from accept to done, inclusive):
+//   divide by zero / signed overflow : 2
+//   |dividend| < |divisor|           : 3
+//   otherwise                        : 4 + ceil((s + 1) / STEPS)
+module div_rem_unit #(
+    parameter int WIDTH = 32,  // operand width (32 in the core, 8 in the exhaustive test)
+    parameter int STEPS = 2    // quotient bits retired per clock (1 to 4)
+) (
+    input  logic             clk,         // Advances the divider by one clock
+    input  logic             rst,         // Synchronous reset, cancels any request
+    input  logic             start_i,     // Requests a new operation (level)
+    input  logic [2:0]       funct3_i,    // Selects DIV, DIVU, REM or REMU
+    input  logic [WIDTH-1:0] dividend_i,  // Number being divided
+    input  logic [WIDTH-1:0] divisor_i,   // Number dividing the dividend
+    output logic             ready_o,     // Can accept a request
+    output logic             busy_o,      // Operation in progress
+    output logic             done_o,      // Result is valid (one clock)
+    output logic [WIDTH-1:0] result_o     // Final quotient or remainder
 );
-    // IDLE accepts, RUN calculates, SIGN corrects, DONE reports.
-    typedef enum logic [1:0] {IDLE, RUN, SIGN, DONE} state_t;
+    // Width of the step counter: must be able to hold the value WIDTH.
+    localparam int CNT_W = $clog2(WIDTH + 1);
 
-    state_t state_q, state_d; // Current and next states
-    logic [31:0] quotient_q, next_quotient; // Remaining dividend and quotient bits
-    logic [31:0] remainder_q, next_remainder; // Current and next remainder
-    logic [31:0] divisor_q, result_q; // Saved divisor and final answer
-    logic [32:0] shifted_remainder; // Bring down next dividend bit
-    logic [33:0] subtraction; // Extra bit detects negative difference
-    logic [5:0] bit_index_q; // Counts all 32 steps
-    logic negate_quotient_q, negate_remainder_q, return_remainder_q; // Saved sign and result choice
-    logic is_signed_op, divisor_is_zero, signed_overflow; // Detect operation and exceptions
-    logic start_division, start_special, can_subtract; // Start conditions and comparison
-    logic [31:0] dividend_magnitude, divisor_magnitude; // Positive magnitudes for signed inputs
-    logic [31:0] special_result, signed_result; // Exceptional or corrected answer
+    // IDLE accepts, SETUP aligns, RUN divides, FINISH fixes sign, DONE reports.
+    typedef enum logic [2:0] {IDLE, SETUP, RUN, FINISH, DONE} state_t;
 
-    // funct3 low bit distinguishes signedness.
-    assign is_signed_op = !funct3_i[0];
-    // Zero divisor has defined results.
-    assign divisor_is_zero = divisor_i == 32'b0;
-    // Minimum integer divided by minus one.
-    assign signed_overflow = is_signed_op && dividend_i == 32'h8000_0000 &&
-                             divisor_i == 32'hffff_ffff;
+    state_t state_d, state_q;              // Next and current control state
+    logic [WIDTH-1:0] dividend_q, divisor_q;  // Operands saved at accept
+    logic signed_q, want_rem_q;            // Saved operation type
+    logic [WIDTH:0]   rem_d, rem_q;        // Partial remainder (one guard bit)
+    logic [WIDTH-1:0] quo_d, quo_q;        // Quotient bits produced so far
+    logic [WIDTH-1:0] aligned_d, aligned_q;  // Shifted divisor
+    logic [CNT_W-1:0] left_d, left_q;      // Division steps still to do
+    logic [WIDTH-1:0] result_d, result_q;  // Registered answer
 
-    // Convert negative inputs to magnitudes.
-    assign dividend_magnitude = is_signed_op && dividend_i[31] ?
-                                (~dividend_i + 32'd1) : dividend_i;
-    assign divisor_magnitude = is_signed_op && divisor_i[31] ?
-                               (~divisor_i + 32'd1) : divisor_i;
+    logic accept, accept_special;          // Request accepted, and it is an exception
+    logic divisor_zero, signed_overflow;   // RISC-V exceptional cases
+    logic [WIDTH-1:0] special_result;      // Answer for the exceptional cases
+    logic [WIDTH-1:0] mag_a, mag_b;        // Operand magnitudes
+    logic [CNT_W-1:0] clz_a, clz_b;        // Leading zeros of each magnitude
+    logic [CNT_W-1:0] align_shift, steps_total;  // Alignment distance, step count
+    logic a_lt_b;                          // Quotient is zero, remainder is dividend
+    logic neg_quo, neg_rem;                // Signs to restore
+    logic [WIDTH-1:0] final_result;        // Sign-corrected answer
+    logic [WIDTH:0]   rem_run;             // Remainder after the chained stages
+    logic [WIDTH-1:0] quo_run;             // Quotient after the chained stages
+    logic             active, fits;        // Stage has work / divisor fits
+    logic             leave_run;           // Last RUN clock
 
-    // Remainder returns dividend on zero.
-    // Quotient returns all ones on zero.
-    // Signed overflow returns dividend or zero.
-    assign special_result = funct3_i[1] ?
-                            (divisor_is_zero ? dividend_i : 32'b0) :
-                            (divisor_is_zero ? 32'hffff_ffff : dividend_i);
-    // Accept exceptional request only when idle.
-    assign start_special = ready_o && start_i && funct3_i[2] &&
-                           (divisor_is_zero || signed_overflow);
-    // Normal request starts 32 steps.
-    assign start_division = ready_o && start_i && funct3_i[2] &&
-                            !divisor_is_zero && !signed_overflow;
+    // ---------------------------------------------------------------------
+    // Helper: number of leading zero bits (WIDTH when the value is zero).
+    // ---------------------------------------------------------------------
+    function automatic logic [CNT_W-1:0] count_zeros(input logic [WIDTH-1:0] value);
+        count_zeros = CNT_W'(WIDTH);                       // all-zero default
+        for (int i = 0; i < WIDTH; i++)
+            if (value[i]) count_zeros = CNT_W'(WIDTH - 1 - i);  // highest set bit wins
+    endfunction
 
-    // Shift next bit into remainder.
-    assign shifted_remainder = {remainder_q, quotient_q[31]};
-    // Try subtracting the saved divisor.
-    assign subtraction = {1'b0, shifted_remainder} - {2'b0, divisor_q};
-    // Negative result means divisor too large.
-    assign can_subtract = !subtraction[33];
-    // Keep subtraction only when possible.
-    assign next_remainder = can_subtract ? subtraction[31:0] : shifted_remainder[31:0];
-    // Append one quotient decision bit.
-    assign next_quotient = {quotient_q[30:0], can_subtract};
+    // ---------------------------------------------------------------------
+    // Request decoding (uses the raw inputs, only in the accept clock).
+    // ---------------------------------------------------------------------
+    // Zero divisor has defined RISC-V results.
+    assign divisor_zero = (divisor_i == '0);
+    // Most negative number divided by minus one overflows.
+    assign signed_overflow = !funct3_i[`DIV_BIT_UNSIGNED] &&
+                             (dividend_i == {1'b1, {(WIDTH - 1){1'b0}}}) &&
+                             (divisor_i == '1);
+    // A request is taken only when idle.
+    assign accept = ready_o && start_i && funct3_i[`DIV_BIT_IS_DIVOP];
+    // Exceptions skip SETUP and RUN entirely.
+    assign accept_special = accept && (divisor_zero || signed_overflow);
+    // Remainder: dividend (zero divisor) or 0 (overflow). Quotient: all ones or dividend.
+    assign special_result = funct3_i[`DIV_BIT_WANT_REM] ?
+                            (divisor_zero ? dividend_i : '0) :
+                            (divisor_zero ? '1 : dividend_i);
 
-    // Select quotient or remainder, then restore sign.
-    assign signed_result = return_remainder_q ?
-                           (negate_remainder_q ? (~remainder_q + 32'd1) : remainder_q) :
-                           (negate_quotient_q ? (~quotient_q + 32'd1) : quotient_q);
+    // ---------------------------------------------------------------------
+    // Alignment (uses the saved operands, in SETUP).
+    // ---------------------------------------------------------------------
+    // Negate negative inputs of signed operations.
+    assign mag_a = (signed_q && dividend_q[WIDTH-1]) ? (~dividend_q + 1'b1) : dividend_q;
+    assign mag_b = (signed_q && divisor_q[WIDTH-1])  ? (~divisor_q + 1'b1)  : divisor_q;
+    // Leading-zero counts give the alignment distance.
+    assign clz_a = count_zeros(mag_a);
+    assign clz_b = count_zeros(mag_b);
+    // Valid only when the dividend is not smaller than the divisor.
+    assign align_shift = clz_b - clz_a;
+    // One step per quotient bit: s + 1.
+    assign steps_total = align_shift + 1'b1;
+    // Smaller dividend: quotient 0, remainder is the dividend itself.
+    assign a_lt_b = (mag_a < mag_b);
 
-    // State determines interface status.
-    assign ready_o = state_q == IDLE;
-    assign busy_o = state_q != IDLE;
-    assign done_o = state_q == DONE;
+    // ---------------------------------------------------------------------
+    // RUN: STEPS chained compare-subtract stages (stage j uses divisor >> j).
+    // Blocking assignments in a loop let each stage see the previous stage's
+    // result within the same clock. A stage with no step left passes through.
+    // ---------------------------------------------------------------------
+    always_comb begin
+        {rem_run, quo_run} = {rem_q, quo_q};
+        for (int j = 0; j < STEPS; j++) begin
+            active = (left_q > CNT_W'(j));
+            fits   = active && (rem_run >= {1'b0, aligned_q >> j});
+            if (fits)   rem_run = rem_run - {1'b0, aligned_q >> j};
+            if (active) quo_run = {quo_run[WIDTH-2:0], fits};
+        end
+    end
+
+    // ---------------------------------------------------------------------
+    // Sign restoration (uses the saved operands, in FINISH).
+    // ---------------------------------------------------------------------
+    // Quotient is negative when the signs differ.
+    assign neg_quo = signed_q && (dividend_q[WIDTH-1] ^ divisor_q[WIDTH-1]);
+    // Remainder takes the sign of the dividend.
+    assign neg_rem = signed_q && dividend_q[WIDTH-1];
+    // Pick quotient or remainder and negate if needed.
+    assign final_result = want_rem_q ?
+                          (neg_rem ? (~rem_q[WIDTH-1:0] + 1'b1) : rem_q[WIDTH-1:0]) :
+                          (neg_quo ? (~quo_q + 1'b1) : quo_q);
+
+    // ---------------------------------------------------------------------
+    // Interface status.
+    // ---------------------------------------------------------------------
+    assign ready_o  = (state_q == IDLE);
+    assign busy_o   = (state_q != IDLE);
+    assign done_o   = (state_q == DONE);
     assign result_o = result_q;
 
-    // Choose the next control state.
+    // ---------------------------------------------------------------------
+    // Control state machine.
+    // ---------------------------------------------------------------------
+    // The step counter says this clock finishes the division.
+    assign leave_run = (left_q <= CNT_W'(STEPS));
+
+    // Choose between two states (keeps the state machine below short).
+    function automatic state_t pick(input logic cond, input state_t yes, input state_t no);
+        if (cond) pick = yes;
+        else      pick = no;
+    endfunction
+
+    // Next state: exceptions go straight to DONE; a smaller dividend skips RUN.
     always_comb begin
-        // Stay put unless transition applies.
-        state_d = state_q;
         case (state_q)
-            IDLE: begin
-                // Exceptions skip calculation steps.
-                if (start_special) state_d = DONE;
-                else if (start_division) state_d = RUN;
-            end
-            // Finish after 32 quotient bits.
-            RUN:     if (bit_index_q == 6'd31) state_d = SIGN;
-            // Sign correction takes one cycle.
-            SIGN:    state_d = DONE;
-            // Done pulse lasts one cycle.
+            IDLE:    state_d = pick(accept_special, DONE, pick(accept, SETUP, IDLE));
+            SETUP:   state_d = pick(a_lt_b, DONE, RUN);
+            RUN:     state_d = pick(leave_run, FINISH, RUN);
+            FINISH:  state_d = DONE;
             DONE:    state_d = IDLE;
             default: state_d = IDLE;
         endcase
     end
 
-    // Reset or advance current state.
-    always_ff @(posedge clk or posedge rst) begin
+    // Synchronous reset returns the unit to idle.
+    always_ff @(posedge clk) begin
         if (rst) state_q <= IDLE;
-        else state_q <= state_d;
+        else     state_q <= state_d;
     end
 
-    // Store partial quotient and remainder.
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) begin
-            quotient_q <= '0;
-            remainder_q <= '0;
-        end else if (start_division) begin
-            // Load magnitude; remainder starts empty.
-            quotient_q <= dividend_magnitude;
-            remainder_q <= '0;
-        end else if (state_q == RUN) begin
-            // Complete one restoring division step.
-            quotient_q <= next_quotient;
-            remainder_q <= next_remainder;
-        end
+    // ---------------------------------------------------------------------
+    // Saved operands: loaded once at accept, stable until the next accept.
+    // ---------------------------------------------------------------------
+    always_ff @(posedge clk) begin
+        if (rst)         {dividend_q, divisor_q} <= '0;
+        else if (accept) {dividend_q, divisor_q} <= {dividend_i, divisor_i};
     end
 
-    // Keep divisor stable during division.
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) divisor_q <= '0;
-        else if (start_division) divisor_q <= divisor_magnitude;
+    // Saved operation type: signed or unsigned, quotient or remainder.
+    always_ff @(posedge clk) begin
+        if (rst)         {signed_q, want_rem_q} <= '0;
+        else if (accept) {signed_q, want_rem_q} <= {!funct3_i[`DIV_BIT_UNSIGNED], funct3_i[`DIV_BIT_WANT_REM]};
     end
 
-    // Track the 32 division steps.
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) bit_index_q <= '0;
-        else if (start_division) bit_index_q <= '0;
-        else if (state_q == RUN) bit_index_q <= bit_index_q + 6'd1;
+    // ---------------------------------------------------------------------
+    // Working registers: SETUP loads them, RUN advances them.
+    // ---------------------------------------------------------------------
+    // Remainder starts as the dividend.
+    always_comb begin
+        case (state_q)
+            SETUP:   rem_d = {1'b0, mag_a};
+            RUN:     rem_d = rem_run;
+            default: rem_d = rem_q;
+        endcase
     end
 
-    // Remember signs and requested output.
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) begin
-            negate_quotient_q <= 1'b0;
-            negate_remainder_q <= 1'b0;
-            return_remainder_q <= 1'b0;
-        end else if (start_division) begin
-            // Quotient negative when signs differ.
-            negate_quotient_q <= is_signed_op && (dividend_i[31] ^ divisor_i[31]);
-            // Remainder follows the dividend sign.
-            negate_remainder_q <= is_signed_op && dividend_i[31];
-            // funct3 bit selects remainder output.
-            return_remainder_q <= funct3_i[1];
-        end
+    // Quotient starts empty and gains one bit per step.
+    always_comb begin
+        case (state_q)
+            SETUP:   quo_d = '0;
+            RUN:     quo_d = quo_run;
+            default: quo_d = quo_q;
+        endcase
     end
 
-    // Save result before asserting done.
-    always_ff @(posedge clk or posedge rst) begin
+    // Divisor starts under the dividend's top bit and moves down STEPS per clock.
+    always_comb begin
+        case (state_q)
+            SETUP:   aligned_d = mag_b << align_shift;
+            RUN:     aligned_d = aligned_q >> STEPS;
+            default: aligned_d = aligned_q;
+        endcase
+    end
+
+    // Step counter starts at s + 1 and counts down STEPS per clock.
+    always_comb begin
+        case (state_q)
+            SETUP:   left_d = steps_total;
+            RUN:     left_d = leave_run ? '0 : (left_q - CNT_W'(STEPS));
+            default: left_d = left_q;
+        endcase
+    end
+
+    // Remainder and quotient registers.
+    always_ff @(posedge clk) begin
+        if (rst) {rem_q, quo_q} <= '0;
+        else     {rem_q, quo_q} <= {rem_d, quo_d};
+    end
+
+    // Divisor and step-counter registers.
+    always_ff @(posedge clk) begin
+        if (rst) {aligned_q, left_q} <= '0;
+        else     {aligned_q, left_q} <= {aligned_d, left_d};
+    end
+
+    // ---------------------------------------------------------------------
+    // Result register: written once per operation, before done is raised.
+    // ---------------------------------------------------------------------
+    always_comb begin
+        result_d = result_q;
+        if (accept_special)                  result_d = special_result;
+        else if (state_q == SETUP && a_lt_b) result_d = want_rem_q ? dividend_q : '0;
+        else if (state_q == FINISH)          result_d = final_result;
+    end
+
+    // Registered answer, held until the next operation.
+    always_ff @(posedge clk) begin
         if (rst) result_q <= '0;
-        else if (start_special) result_q <= special_result;
-        else if (state_q == SIGN) result_q <= signed_result;
+        else     result_q <= result_d;
     end
 endmodule : div_rem_unit
