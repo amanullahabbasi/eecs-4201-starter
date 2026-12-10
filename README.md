@@ -23,6 +23,8 @@ python3 verif/run_c.py verif/tests/c_examples/division.c --expected 1
 
 The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay under the ignored `verif/tests/generated_c/` directory. The checked-in Stage 2 synthesis report is a baseline; a fresh synthesis and timing run is needed to assess the latest RV32M design.
 
+For a short program-level divider demonstration, run `make -C verif sim TEST_DIR=divider_apps TEST=scale-average TRACE_MDU=1`. The optional `DIV_TRACE` lines show the execute-stage instruction, divider state, aligned divisor, remaining steps, partial remainder, quotient, pipeline stall, done flag, and result. The test also saves a VCD waveform under `verif/Sim/`.
+
 ## Project structure
 There are three main directories: `code`, `verif` and `synthesis`.
 The `code` directory houses the main hardware logic design, the `verif` holds the build scripts and sample tests to verify and simulate your design, and the `synthesis` holds the synthesis scripts and cell library.

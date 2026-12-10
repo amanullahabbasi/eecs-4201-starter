@@ -58,7 +58,7 @@ Reading: STEPS 1 to 3 do not visibly change the core's estimated critical path; 
 ## Not done / still to check
 - Run your real flow (`synthesis.ys`, with yosys-slang) and `sta` on the EA machine; my numbers used Yosys's own Verilog reader and abc's estimate. This gives the Stage 2 vs latest screenshots.
 - Review reset style across the full design against the Stage 4 rubric. The divider and several existing core modules currently use synchronous reset.
-- Prepare a waveform or timing dump that exposes alignment, remaining steps, partial remainder, quotient, `busy_o`, `done_o`, and the core stall for the meeting.
+- Capture a short screenshot or excerpt from the program-level trace (`make -C verif sim TEST_DIR=divider_apps TEST=scale-average TRACE_MDU=1`). It exposes alignment, remaining steps, partial remainder, quotient, core stall, done, and result. The corresponding VCD is under `verif/Sim/`.
 - The testbench `STEPS` parameter must equal the divider's default (both 2). Change both together.
 - Multiplier (35 cycles) untouched. Other design-review items include the long process in `mul_iter.sv` and the remaining reset-style mix across the core.
 - The Gantt/competition scoring is still unknown, so I did not go beyond STEPS=2 tuning.

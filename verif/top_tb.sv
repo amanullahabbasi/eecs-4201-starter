@@ -36,8 +36,14 @@ module top_tb;
    logic [DWIDTH-1:0] first_test_register, second_test_register;
    string legacy_test_name;
    bit check_legacy_test;
+   bit trace_mdu;
 
    initial check_legacy_test = $value$plusargs("LEGACY_TEST=%s", legacy_test_name);
+   initial begin
+      trace_mdu = $test$plusargs("TRACE_MDU");
+      if (trace_mdu)
+         $display("DIV_TRACE states: 0=IDLE 1=SETUP 2=RUN 3=FINISH 4=DONE");
+   end
 
    assign first_test_register  = hut.register_file1.x[1];
    assign second_test_register = hut.register_file1.x[15];
@@ -86,6 +92,19 @@ module top_tb;
          end
          $display("========== Terminating Simulation due to program completion ==========");
          $finish;
+      end
+   end
+
+   // Optional program-level divider trace for the live demonstration.
+   always @(negedge clk) begin
+      if (trace_mdu && !rst && hut.x_is_div) begin
+         $display("DIV_TRACE cycle=%0d pc=%h op=%b a=%h b=%h state=%0d aligned=%h left=%0d rem=%h quo=%h stall=%b done=%b result=%h",
+                  total_cycles, hut.id_ex_pc, hut.id_ex_insn[14:12],
+                  hut.e_div1.ready_o ? hut.e_rs1data : hut.e_div1.dividend_q,
+                  hut.e_div1.ready_o ? hut.e_rs2data : hut.e_div1.divisor_q,
+                  hut.e_div1.state_q, hut.e_div1.aligned_q, hut.e_div1.left_q,
+                  hut.e_div1.rem_q, hut.e_div1.quo_q, hut.mdu_stall,
+                  hut.div_done, hut.div_res);
       end
    end
 

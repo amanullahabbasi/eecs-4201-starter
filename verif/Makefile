@@ -27,6 +27,7 @@ MEM_FILE  := $(if $(TEST),$(TEST_DIR)/$(TEST).x,$(TEST_DIR)/default.x)
 FULL_PATH := $(TESTS_BASE_DIR)/$(MEM_FILE)
 MEM_NAME  := $(basename $(notdir $(MEM_FILE)))
 LEGACY_ARG := $(if $(filter pipeline_tests,$(TEST_DIR)),+LEGACY_TEST=$(MEM_NAME),)
+TRACE_ARG := $(if $(filter 1,$(TRACE_MDU)),+TRACE_MDU,)
 
 # Find ALL subdirectories inside verif/tests/
 ALL_TEST_DIRS := $(notdir $(patsubst %/,%,$(wildcard $(TESTS_BASE_DIR)/*/)))
@@ -95,7 +96,7 @@ compile-tb: $(SIM_DIR)
 # --- SIMULATION EXECUTION ---
 run: compile-tb
 	@LOG_FILE="$(VERIF_DIR)/_results.txt"; \
-	$(OBJ_DIR)/Vtop_tb +MEM_PATH="$(FULL_PATH)" $(LEGACY_ARG) > sim_out.tmp 2>&1; \
+	$(OBJ_DIR)/Vtop_tb +MEM_PATH="$(FULL_PATH)" $(LEGACY_ARG) $(TRACE_ARG) > sim_out.tmp 2>&1; \
 	RUN_STATUS=$$?; \
 	TIMESTAMP=$$(date '+%Y-%m-%d %H:%M:%S'); \
 	CYCLES=$$(sed -n 's/.*Total Cycles[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' sim_out.tmp | tail -n1); \
