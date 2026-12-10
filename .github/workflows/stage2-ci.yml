@@ -23,6 +23,9 @@ jobs:
       - name: Sample benchmark smoke test
         run: make -C verif sim TEST_DIR=sample-bmarks TEST=test1 VERILATOR="verilator -Wno-fatal"
 
+      - name: Legacy pipeline programs
+        run: make -C verif sim TEST_DIR=pipeline_tests VERILATOR="verilator -Wno-fatal"
+
       - name: Control pipeline testbench
         run: make -C verif tb-control_pipeline_tb VERILATOR="verilator -Wno-fatal"
 

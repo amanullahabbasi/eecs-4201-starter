@@ -1,203 +1,296 @@
 `timescale 1ns/1ps
 
-module div_rem_unit_tb;
-    // Testbench drives the divider inputs.
-    logic clk = 1'b0;
-    logic rst = 1'b1;
-    logic start_i = 1'b0;
-    logic [2:0] funct3_i = '0;
-    logic [31:0] dividend_i = '0;
-    logic [31:0] divisor_i = '0;
-    logic ready_o, busy_o, done_o;
-    logic [31:0] result_o;
-    logic [31:0] corner_values [0:13]; // Values near arithmetic boundaries
-    int cases_checked = 0; // Counts completed arithmetic checks
+// Self-checking testbench for div_rem_unit (DIV, DIVU, REM, REMU).
+//
+// What it proves, and why each part exists:
+//   * Result: every answer is compared with an independent behavioural model
+//     (SystemVerilog / and %, plus the two RISC-V exception rules).
+//   * Latency: every answer must arrive in exactly the number of clocks the
+//     design promises, so a "works but slow" regression is caught.
+//   * Coverage: every (dividend length, divisor length) pair is exercised,
+//     because the alignment shift and step count depend only on that pair.
+//   * Protocol: done is a one-clock pulse, ready is low while busy or done,
+//     a request that stays high through the done clock never launches twice,
+//     back-to-back requests work, and reset cancels an operation.
+//   * Exhaustive mode: with EXHAUSTIVE=1 and WIDTH=8 every operand pair is
+//     tested for all four operations.
+module div_rem_unit_tb #(
+    parameter int WIDTH      = 32,  // operand width of the unit under test
+    parameter int STEPS      = 2,   // quotient bits per clock of the unit under test
+    parameter bit EXHAUSTIVE = 1'b0 // 1: test every operand pair (WIDTH <= 8)
+);
+    typedef logic [WIDTH-1:0] word_t;
 
-    // Generate the test clock.
+    localparam word_t MOST_NEG = {1'b1, {(WIDTH - 1){1'b0}}};  // 0x8000_0000 at 32 bits
+    localparam int    TIMEOUT  = 4 * WIDTH + 16;               // generous clock limit
+
+    // ---- connections to the unit under test ----
+    logic        clk = 1'b0;
+    logic        rst = 1'b1;
+    logic        start_i = 1'b0;
+    logic [2:0]  funct3_i = '0;
+    word_t       dividend_i = '0;
+    word_t       divisor_i = '0;
+    logic        ready_o, busy_o, done_o;
+    word_t       result_o;
+
     always #5 clk = ~clk;
 
-    // Connect the unit under test.
-    div_rem_unit dut (
-        .clk(clk),
-        .rst(rst),
-        .start_i(start_i),
-        .funct3_i(funct3_i),
-        .dividend_i(dividend_i),
-        .divisor_i(divisor_i),
-        .ready_o(ready_o),
-        .busy_o(busy_o),
-        .done_o(done_o),
-        .result_o(result_o)
+    div_rem_unit #(.WIDTH(WIDTH), .STEPS(STEPS)) dut (
+        .clk(clk), .rst(rst), .start_i(start_i), .funct3_i(funct3_i),
+        .dividend_i(dividend_i), .divisor_i(divisor_i),
+        .ready_o(ready_o), .busy_o(busy_o), .done_o(done_o), .result_o(result_o)
     );
 
-    // Calculate an independent expected answer.
-    function automatic logic [31:0] reference_result(
-        input logic [2:0] operation,
-        input logic [31:0] dividend,
-        input logic [31:0] divisor
-    );
-        logic signed [31:0] signed_dividend, signed_divisor;
+    // ---- bookkeeping ----
+    int  errors = 0;                 // Total failed checks
+    int  cases = 0;                  // Operations checked
+    int  lat_max = 0;                // Longest occupancy seen
+    longint lat_sum = 0;             // For the mean
+    bit  seen [0:WIDTH][0:WIDTH];    // Magnitude-length pairs exercised
 
-        signed_dividend = $signed(dividend); // Interpret bits as signed
-        signed_divisor = $signed(divisor); // Interpret bits as signed
+    // ---- helpers ----
+    function automatic int bit_length(input word_t value);
+        bit_length = 0;
+        for (int i = 0; i < WIDTH; i++) if (value[i]) bit_length = i + 1;
+    endfunction
 
-        // RISC-V division-by-zero rule.
-        if (divisor == 0) return operation[1] ? dividend : 32'hffff_ffff;
-        // RISC-V signed-overflow rule.
-        if (!operation[0] && dividend == 32'h8000_0000 && divisor == 32'hffff_ffff)
-            return operation[1] ? 32'b0 : dividend;
+    function automatic word_t magnitude(input logic [2:0] op, input word_t value);
+        magnitude = (!op[0] && value[WIDTH-1]) ? -value : value;
+    endfunction
 
-        // Select signed or unsigned arithmetic.
-        case (operation)
-            3'b100: return signed_dividend / signed_divisor;
-            3'b101: return dividend / divisor;
-            3'b110: return signed_dividend % signed_divisor;
-            3'b111: return dividend % divisor;
-            default: return 32'b0;
+    // Independent expected answer.
+    function automatic word_t reference_result(input logic [2:0] op, input word_t a, input word_t b);
+        logic signed [WIDTH-1:0] sa, sb;
+        sa = a;
+        sb = b;
+        if (b == '0) return op[1] ? a : '1;                              // divide by zero
+        if (!op[0] && a == MOST_NEG && b == '1) return op[1] ? '0 : a;   // signed overflow
+        case (op)
+            3'b100:  return sa / sb;
+            3'b101:  return a / b;
+            3'b110:  return sa % sb;
+            default: return a % b;
         endcase
     endfunction
 
-    // Send request and check response.
-    task automatic run_case(
-        input logic [2:0] operation,
-        input logic [31:0] dividend,
-        input logic [31:0] divisor
-    );
-        logic [31:0] expected;
-        int cycles;
+    // Clocks the unit must occupy, counted from the accept clock to the done clock inclusive.
+    function automatic int expected_latency(input logic [2:0] op, input word_t a, input word_t b);
+        word_t ma, mb;
+        int s;
+        if (b == '0 || (!op[0] && a == MOST_NEG && b == '1)) return 2;
+        ma = magnitude(op, a);
+        mb = magnitude(op, b);
+        if (ma < mb) return 3;
+        s = bit_length(ma) - bit_length(mb);
+        return 4 + (s + STEPS) / STEPS;   // 4 + ceil((s + 1) / STEPS)
+    endfunction
 
-        expected = reference_result(operation, dividend, divisor); // Compute comparison value
-        // Unit must begin idle.
-        if (!ready_o || busy_o || done_o) $fatal(1, "divider not ready");
-
-        // Present operands before clock edge.
-        @(negedge clk);
-        funct3_i = operation;
-        dividend_i = dividend;
-        divisor_i = divisor;
-        start_i = 1'b1;
-
-        // One clock edge accepts request.
-        @(posedge clk);
-        #1;
-        start_i = 1'b0;
-        cycles = 0;
-
-        // Wait, with a timeout guard.
-        while (!done_o && cycles < 40) begin
-            @(posedge clk);
-            #1;
-            cycles++;
-        end
-
-        // Report incomplete or incorrect operations.
-        if (!done_o)
-            $fatal(1, "timeout: op=%b dividend=%h divisor=%h",
-                   operation, dividend, divisor);
-        if (!busy_o || result_o !== expected)
-            $fatal(1, "wrong result: op=%b dividend=%h divisor=%h got=%h expected=%h",
-                   operation, dividend, divisor, result_o, expected);
-
-        // Done must clear next cycle.
-        @(posedge clk);
-        #1;
-        if (!ready_o || busy_o || done_o) $fatal(1, "done did not clear");
-        cases_checked++; // Count successful arithmetic case
+    // Report one failure without flooding the log.
+    task automatic fail(input string what, input logic [2:0] op, input word_t a, input word_t b,
+                        input word_t got, input word_t want, input int lat, input int want_lat);
+        errors++;
+        if (errors <= 12)
+            $display("FAIL %s op=%b a=%h b=%h got=%h want=%h lat=%0d want_lat=%0d",
+                     what, op, a, b, got, want, lat, want_lat);
     endtask
 
-    initial begin
-        // Include zero, powers, and signed limits.
-        corner_values[0] = 32'h0000_0000;
-        corner_values[1] = 32'h0000_0001;
-        corner_values[2] = 32'h0000_0002;
-        corner_values[3] = 32'h0000_0003;
-        corner_values[4] = 32'h0000_0007;
-        corner_values[5] = 32'h0000_ffff;
-        corner_values[6] = 32'h7fff_ffff;
-        corner_values[7] = 32'h8000_0000;
-        corner_values[8] = 32'h8000_0001;
-        corner_values[9] = 32'hffff_ffff;
-        corner_values[10] = 32'hffff_fffe;
-        corner_values[11] = 32'hffff_fff9;
-        corner_values[12] = 32'h0001_0000;
-        corner_values[13] = 32'h4000_0000;
-
-        // Release reset before testing.
-        @(posedge clk);
-        #1;
-        rst = 1'b0;
-        if (!ready_o) $fatal(1, "reset did not produce idle state");
-
-        // Four operations times 14 squared pairs.
-        for (int operation = 4; operation < 8; operation++) begin
-            for (int i = 0; i < 14; i++) begin
-                for (int j = 0; j < 14; j++)
-                    run_case(operation[2:0], corner_values[i], corner_values[j]);
-            end
+    // ---- protocol monitor (runs for the whole simulation) ----
+    // Plain checks are used instead of immediate assertions because Verilator
+    // ignores assertion action blocks unless built with --assert.
+    task automatic check(input bit ok, input string what);
+        if (!ok) begin
+            errors++;
+            if (errors <= 12) $display("FAIL protocol: %s", what);
         end
+    endtask
 
-        // Add 250 random pairs per operation.
-        for (int operation = 4; operation < 8; operation++) begin
-            for (int i = 0; i < 250; i++)
-                run_case(operation[2:0], $urandom, $urandom);
+    logic done_prev = 1'b0;
+    always @(posedge clk) begin
+        if (!rst) begin
+            check(!(done_o && ready_o),     "ready is high while done");
+            check(busy_o == !ready_o,       "busy is not the opposite of ready");
+            check(!(done_o && done_prev),   "done lasted more than one clock");
         end
+        done_prev <= done_o;
+    end
 
-        // Reset cancels an active operation.
-        @(negedge clk);
-        funct3_i = 3'b101;
-        dividend_i = 32'h7fff_ffff;
-        divisor_i = 32'd3;
+    // ---- one operation: drive, wait for done, check result and latency ----
+    // Leaves the testbench just after the clock edge that ends the done clock,
+    // with the request inputs still driven, exactly like a stalled pipeline stage.
+    task automatic issue(input logic [2:0] op, input word_t a, input word_t b);
+        int edges;
+        int lat;
+        int want_lat;
+        word_t want;
+        word_t got;
+        funct3_i = op;
+        dividend_i = a;
+        divisor_i = b;
         start_i = 1'b1;
-        @(posedge clk);
-        #1;
-        start_i = 1'b0;
-        repeat (4) @(posedge clk);
-        @(negedge clk);
-        rst = 1'b1;
-        #1;
-        if (!ready_o || done_o || result_o != 0)
-            $fatal(1, "reset failed to cancel division");
-        rst = 1'b0;
-        run_case(3'b101, 32'h7fff_ffff, 32'd3);
-
-        // Busy unit ignores later requests.
-        @(negedge clk);
-        funct3_i = 3'b100;
-        dividend_i = 32'd100;
-        divisor_i = 32'd7;
-        start_i = 1'b1;
-        @(posedge clk);
-        #1;
-        start_i = 1'b0;
-        repeat (4) @(posedge clk);
-        @(negedge clk);
-        funct3_i = 3'b111;
-        dividend_i = 32'd9;
-        divisor_i = 32'd2;
-        start_i = 1'b1;
-        @(posedge clk);
-        #1;
-        start_i = 1'b0;
-        while (!done_o) begin
+        edges = 0;
+        do begin
             @(posedge clk);
             #1;
-        end
-        if (result_o !== 32'd14) $fatal(1, "busy request replaced operation");
-        @(posedge clk);
+            edges++;
+        end while (!done_o && edges < TIMEOUT);
+        lat = edges + 1;
+        want = reference_result(op, a, b);
+        want_lat = expected_latency(op, a, b);
+        got = result_o;
+        cases++;
+        lat_sum += longint'(lat);
+        if (lat > lat_max) lat_max = lat;
+        if (!done_o)                fail("timeout", op, a, b, got, want, lat, want_lat);
+        else if (got !== want)      fail("result", op, a, b, got, want, lat, want_lat);
+        else if (lat != want_lat)   fail("latency", op, a, b, got, want, lat, want_lat);
+        if (b != '0 && !(!op[0] && a == MOST_NEG && b == '1))
+            seen[bit_length(magnitude(op, a))][bit_length(magnitude(op, b))] = 1'b1;
+        @(posedge clk);   // end of the done clock
         #1;
-        if (!ready_o) $fatal(1, "divider did not return to idle");
+    endtask
 
-        // Reject non-divider operation encoding.
-        @(negedge clk);
-        funct3_i = 3'b000;
-        start_i = 1'b1;
-        @(posedge clk);
-        #1;
+    // Stop requesting and make sure nothing starts by itself.
+    task automatic idle(input int clocks);
         start_i = 1'b0;
-        if (!ready_o || busy_o || done_o) $fatal(1, "invalid op was accepted");
+        repeat (clocks) begin
+            @(posedge clk);
+            #1;
+            if (done_o || busy_o) begin
+                errors++;
+                $display("FAIL spurious activity while idle (done=%b busy=%b)", done_o, busy_o);
+            end
+        end
+    endtask
 
-        // Print arithmetic case count.
-        $display("PASS: %0d divide/remainder cases and reset cancellation", cases_checked);
+    task automatic all_ops(input word_t a, input word_t b);
+        for (int op = 4; op < 8; op++) issue(3'(op), a, b);
+    endtask
+
+    // Random value with exactly `len` significant bits, random sign.
+    function automatic word_t random_of_length(input int len);
+        word_t v;
+        if (len == 0) return '0;
+        v = word_t'(64'({$urandom(), $urandom()}));   // random bits, truncated to WIDTH
+        v = (v >> (WIDTH - len)) | (word_t'(1) << (len - 1));
+        v = v & ((len == WIDTH) ? '1 : ((word_t'(1) << len) - 1));
+        return (($urandom() & 1) != 0) ? -v : v;
+    endfunction
+
+    word_t corner [0:15];
+    int expected_pairs;
+    int hit_pairs;
+    word_t ra, rb, q;
+
+    initial begin
+        for (int i = 0; i <= WIDTH; i++) for (int j = 0; j <= WIDTH; j++) seen[i][j] = 1'b0;
+
+        // ---- reset ----
+        repeat (3) @(posedge clk);
+        #1 rst = 1'b0;
+        if (!ready_o) begin errors++; $display("FAIL not ready after reset"); end
+
+        // ---- 1. directed corner values, every ordered pair, every operation ----
+        corner[0] = 0;            corner[1] = 1;           corner[2] = 2;
+        corner[3] = 3;            corner[4] = 7;           corner[5] = '1;
+        corner[6] = '1 - 1;       corner[7] = MOST_NEG;    corner[8] = MOST_NEG + 1;
+        corner[9] = MOST_NEG - 1; corner[10] = MOST_NEG >> 1; corner[11] = (MOST_NEG >> 1) + 1;
+        corner[12] = word_t'(5);  corner[13] = word_t'(10); corner[14] = word_t'(100);
+        corner[15] = {WIDTH{1'b0}} | 'h55;
+        for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) all_ops(corner[i], corner[j]);
+        idle(6);
+
+        // ---- 2. every (dividend length, divisor length) pair, 2 samples each ----
+        for (int la = 0; la <= WIDTH; la++)
+            for (int lb = 0; lb <= WIDTH; lb++)
+                for (int rep = 0; rep < 2; rep++)
+                    all_ops(random_of_length(la), random_of_length(lb));
+        idle(6);
+
+        // ---- 3. structured: exact multiples, one below, one above, powers of two ----
+        for (int n = 0; n < 400; n++) begin
+            rb = random_of_length(1 + $urandom_range(WIDTH / 2, 1));
+            q  = random_of_length(1 + $urandom_range(WIDTH / 2, 1));
+            ra = rb * q;
+            all_ops(ra, rb);
+            all_ops(ra - 1, rb);
+            all_ops(ra + 1, rb);
+        end
+        for (int k = 0; k < WIDTH; k++) begin
+            all_ops(word_t'(1) << k, word_t'(1) << (k / 2));
+            all_ops((word_t'(1) << k) - 1, word_t'(1) << (k / 2));
+        end
+        idle(6);
+
+        // ---- 4. uniform random raw patterns, back to back ----
+        for (int n = 0; n < 1500; n++) begin
+            ra = word_t'($urandom());
+            rb = word_t'($urandom());
+            issue(3'(4 + (n % 4)), ra, rb);
+        end
+        idle(6);
+
+        // ---- 5. protocol: non-divide funct3 never starts ----
+        funct3_i = 3'b000;
+        dividend_i = 100;
+        divisor_i = 7;
+        start_i = 1'b1;
+        repeat (6) begin
+            @(posedge clk);
+            #1;
+            if (busy_o || done_o) begin errors++; $display("FAIL non-divide funct3 started the unit"); end
+        end
+        start_i = 1'b0;
+
+        // ---- 6. protocol: held request through the done clock must not launch twice ----
+        issue(3'b101, word_t'(1000), word_t'(7));   // inputs stay driven after done
+        idle(2 * WIDTH + 8);                        // any second launch would show up here
+
+        // ---- 7. protocol: reset in the middle of an operation ----
+        funct3_i = 3'b101;
+        dividend_i = '1;
+        divisor_i = word_t'(3);
+        start_i = 1'b1;
+        repeat (3) begin @(posedge clk); #1; end
+        rst = 1'b1;
+        start_i = 1'b0;
+        repeat (2) begin @(posedge clk); #1; end
+        rst = 1'b0;
+        if (!ready_o || done_o) begin errors++; $display("FAIL reset did not return to idle"); end
+        idle(WIDTH + 8);
+        issue(3'b100, word_t'(-100), word_t'(7));   // unit still works afterwards
+        idle(4);
+
+        // ---- 8. exhaustive: every operand pair, every operation ----
+        if (EXHAUSTIVE) begin
+            for (int a = 0; a < (1 << WIDTH); a++)
+                for (int b = 0; b < (1 << WIDTH); b++)
+                    for (int op = 4; op < 8; op++)
+                        issue(3'(op), word_t'(a), word_t'(b));
+            idle(4);
+        end
+
+        // ---- coverage check: every pair with divisor length <= dividend length ----
+        expected_pairs = WIDTH * (WIDTH + 1) / 2;
+        hit_pairs = 0;
+        for (int i = 1; i <= WIDTH; i++) for (int j = 1; j <= i; j++) if (seen[i][j]) hit_pairs++;
+        if (hit_pairs != expected_pairs) begin
+            errors++;
+            $display("FAIL coverage: %0d of %0d length pairs hit", hit_pairs, expected_pairs);
+        end
+
+        $display("SUMMARY WIDTH=%0d STEPS=%0d cases=%0d length_pairs=%0d/%0d mean_lat=%0.2f max_lat=%0d errors=%0d",
+                 WIDTH, STEPS, cases, hit_pairs, expected_pairs,
+                 real'(lat_sum) / real'(cases), lat_max, errors);
+        // A non-zero exit status makes make and CI fail when anything went wrong.
+        if (errors != 0) $fatal(1, "TB FAIL: %0d errors", errors);
+        $display("TB PASS");
         $finish;
+    end
+
+    // Safety net so a hung unit cannot stall a regression forever.
+    initial begin
+        #2_000_000_000;
+        $fatal(1, "TB FAIL: watchdog expired");
     end
 endmodule
