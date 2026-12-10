@@ -4,7 +4,7 @@ This repository began with the YorkU EECS 4201 starter code. The current design 
 
 ## Current RV32M design
 
-`code/rv_core.sv` connects fetch, decode, execute, memory, and writeback through pipeline registers. `code/control.sv` recognizes RV32M instructions, and the execute stage sends forwarded operands to `code/mul_iter.sv` or `code/div_rem_unit.sv`. The multiplier processes one multiplier bit per cycle. The divider aligns the operands and performs two compare/subtract quotient decisions per RUN cycle by default. `code/stall_flush_logic.sv` holds a multiply or divide instruction in execute until its result is ready; the completed result follows the ordinary writeback and forwarding paths.
+`code/rv_core.sv` connects fetch, decode, execute, memory, and writeback through pipeline registers. `code/control.sv` recognizes RV32M instructions, and the execute stage sends forwarded operands to `code/mul_iter.sv` or `code/div_rem_unit.sv`. The multiplier processes one multiplier bit per cycle. The divider aligns the operands and performs two compare/subtract quotient decisions per RUN cycle by default. Power-of-two divisors take an exact shift-and-mask path. `code/stall_flush_logic.sv` holds a multiply or divide instruction in execute until its result is ready; the completed result follows the ordinary writeback and forwarding paths.
 
 The divider supports `DIV`, `DIVU`, `REM`, and `REMU`, including divide-by-zero and signed-overflow results. Its implementation and cycle-count rationale are documented in `DIVIDER_UPGRADE.md`.
 
@@ -23,7 +23,7 @@ python3 verif/run_c.py verif/tests/c_examples/division.c --expected 1
 
 The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay under the ignored `verif/tests/generated_c/` directory. The checked-in Stage 2 synthesis report is a baseline; a fresh synthesis and timing run is needed to assess the latest RV32M design.
 
-For a short program-level divider demonstration, run `make -C verif sim TEST_DIR=divider_apps TEST=scale-average TRACE_MDU=1`. The optional `DIV_TRACE` lines show the execute-stage instruction, divider state, aligned divisor, remaining steps, partial remainder, quotient, pipeline stall, done flag, and result. The test also saves a VCD waveform under `verif/Sim/`.
+For a short program-level divider demonstration, run `make -C verif sim TEST_DIR=divider_apps TEST=power-two-scale TRACE_MDU=1`. The optional `DIV_TRACE` lines show the execute-stage instruction, divider state, aligned divisor, remaining steps, partial remainder, quotient, pipeline stall, done flag, and result. The test also saves a VCD waveform under `verif/Sim/`. Run `python3 verif/bench_divider.py` for a checked before/after cycle comparison on five programs.
 
 ## Project structure
 There are three main directories: `code`, `verif` and `synthesis`.
