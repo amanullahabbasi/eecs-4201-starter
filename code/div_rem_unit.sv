@@ -14,6 +14,7 @@
 // Occupancy of the execute stage (clocks from accept to done, inclusive):
 //   divide by zero / signed overflow : 2
 //   |dividend| < |divisor|           : 3
+//   power-of-two |divisor|           : 4
 //   otherwise                        : 4 + ceil((s + 1) / STEPS)
 module div_rem_unit #(
     parameter int WIDTH = 32,  // operand width (32 in the core, 8 in the exhaustive test)
@@ -45,9 +46,9 @@ module div_rem_unit #(
     logic [CNT_W-1:0] left_d, left_q;      // Division steps still to do
     logic [WIDTH-1:0] result_d, result_q;  // Registered answer
 
-    logic accept, accept_special;          // Request accepted, and it is an exception
-    logic divisor_zero, signed_overflow;   // RISC-V exceptional cases
-    logic [WIDTH-1:0] special_result;      // Answer for the exceptional cases
+    logic accept, accept_special;          // Request accepted, including defined special cases
+    logic divisor_zero, signed_overflow;   // RISC-V defined-result conditions
+    logic [WIDTH-1:0] special_result;      // Defined answer for those conditions
     logic [WIDTH-1:0] mag_a, mag_b;        // Operand magnitudes
     logic [CNT_W-1:0] clz_a, clz_b;        // Leading zeros of each magnitude
     logic [CNT_W-1:0] align_shift, steps_total;  // Alignment distance, step count
@@ -82,7 +83,7 @@ module div_rem_unit #(
                              (divisor_i == '1);
     // A request is taken only when idle.
     assign accept = ready_o && start_i && funct3_i[`DIV_BIT_IS_DIVOP];
-    // Exceptions skip SETUP and RUN entirely.
+    // Defined special cases skip SETUP and RUN entirely.
     assign accept_special = accept && (divisor_zero || signed_overflow);
     // Remainder: dividend (zero divisor) or 0 (overflow). Quotient: all ones or dividend.
     assign special_result = funct3_i[`DIV_BIT_WANT_REM] ?
