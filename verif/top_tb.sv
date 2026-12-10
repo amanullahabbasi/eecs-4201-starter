@@ -34,6 +34,16 @@ module top_tb;
    reg is_program = 0;
       
    logic [DWIDTH-1:0] first_test_register, second_test_register;
+   string legacy_test_name;
+   bit check_legacy_test;
+   bit trace_mdu;
+
+   initial check_legacy_test = $value$plusargs("LEGACY_TEST=%s", legacy_test_name);
+   initial begin
+      trace_mdu = $test$plusargs("TRACE_MDU");
+      if (trace_mdu)
+         $display("DIV_TRACE states: 0=IDLE 1=SETUP 2=RUN 3=FINISH 4=DONE");
+   end
 
    assign first_test_register  = hut.register_file1.x[1];
    assign second_test_register = hut.register_file1.x[15];
@@ -54,7 +64,7 @@ module top_tb;
       else if (ecall_delay_cnt == 1) begin
          ecall_delay_cnt <= 0;
          $display("========== Simulation Completed! ==========");
-         if (first_test_register == 1) begin
+         if (check_legacy_test ? legacy_test_pass() : (first_test_register == 1)) begin
             $display("Test Passed");
             print_metrics(); // Call the function to print metrics
          end else begin
@@ -84,6 +94,86 @@ module top_tb;
          $finish;
       end
    end
+
+   // Optional program-level divider trace for the live demonstration.
+   always @(negedge clk) begin
+      if (trace_mdu && !rst && hut.x_is_div) begin
+         $display("DIV_TRACE cycle=%0d pc=%h op=%b a=%h b=%h state=%0d aligned=%h left=%0d rem=%h quo=%h stall=%b done=%b result=%h",
+                  total_cycles, hut.id_ex_pc, hut.id_ex_insn[14:12],
+                  hut.e_div1.ready_o ? hut.e_rs1data : hut.e_div1.dividend_q,
+                  hut.e_div1.ready_o ? hut.e_rs2data : hut.e_div1.divisor_q,
+                  hut.e_div1.state_q, hut.e_div1.aligned_q, hut.e_div1.left_q,
+                  hut.e_div1.rem_q, hut.e_div1.quo_q, hut.mdu_stall,
+                  hut.div_done, hut.div_res);
+      end
+   end
+
+   // The older pipeline programs predate the x1=1 pass convention.
+   // Check their expected architectural register results instead.
+   function automatic bit reg_matches(input int index, input logic [31:0] expected);
+      if (hut.register_file1.x[index] !== expected) begin
+         $display("%s: x%0d expected %08x, got %08x", legacy_test_name,
+                  index, expected, hut.register_file1.x[index]);
+         return 0;
+      end
+      return 1;
+   endfunction
+
+   function automatic bit legacy_test_pass();
+      bit passed;
+      passed = 1;
+      case (legacy_test_name)
+         "5-stage-pipeline": begin
+            passed &= reg_matches(1, 10);
+            passed &= reg_matches(2, 20);
+            passed &= reg_matches(3, 30);
+            passed &= reg_matches(4, 40);
+            passed &= reg_matches(5, 50);
+         end
+         "br-taken": begin
+            // The taken branch skips the writes to x3 and x4.
+            passed &= reg_matches(3, 0);
+            passed &= reg_matches(4, 0);
+            passed &= reg_matches(5, 0);
+            passed &= reg_matches(6, 0);
+         end
+         "load-use-stall", "wm-bypass-rs2-mem": begin
+            passed &= reg_matches(2, 32'h010ffff8);
+            passed &= reg_matches(3, 10);
+            passed &= reg_matches(4, 10);
+            passed &= reg_matches(5, 10);
+         end
+         "mx-bypass-rs1-alu": begin
+            passed &= reg_matches(1, 10);
+            passed &= reg_matches(2, 30);
+         end
+         "mx-bypass-rs2-alu", "wx-bypass-rs2-alu": begin
+            passed &= reg_matches(1, 10);
+            passed &= reg_matches(3, 10);
+         end
+         "wd-stall": begin
+            passed &= reg_matches(1, 10);
+            passed &= reg_matches(2, 20);
+            passed &= reg_matches(3, 50);
+         end
+         "wx-bypass-rs1-alu": begin
+            passed &= reg_matches(1, 10);
+            passed &= reg_matches(2, 20);
+            passed &= reg_matches(3, 40);
+         end
+         "mx-bypass-rs1-brcomp", "mx-bypass-rs2-brcomp",
+         "wx-bypass-rs1-brcomp", "wx-bypass-rs2-brcomp": begin
+            // The branch must not be taken: both following writes retire.
+            passed &= reg_matches(3, 30);
+            passed &= reg_matches(4, 40);
+         end
+         default: begin
+            $display("No expected result defined for legacy test %s", legacy_test_name);
+            passed = 0;
+         end
+      endcase
+      return passed;
+   endfunction
 
    // Borrowed from clockgen.sv
    integer counter = 0;

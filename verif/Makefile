@@ -26,6 +26,8 @@ TEST      ?=
 MEM_FILE  := $(if $(TEST),$(TEST_DIR)/$(TEST).x,$(TEST_DIR)/default.x)
 FULL_PATH := $(TESTS_BASE_DIR)/$(MEM_FILE)
 MEM_NAME  := $(basename $(notdir $(MEM_FILE)))
+LEGACY_ARG := $(if $(filter pipeline_tests,$(TEST_DIR)),+LEGACY_TEST=$(MEM_NAME),)
+TRACE_ARG := $(if $(filter 1,$(TRACE_MDU)),+TRACE_MDU,)
 
 # Find ALL subdirectories inside verif/tests/
 ALL_TEST_DIRS := $(notdir $(patsubst %/,%,$(wildcard $(TESTS_BASE_DIR)/*/)))
@@ -94,7 +96,8 @@ compile-tb: $(SIM_DIR)
 # --- SIMULATION EXECUTION ---
 run: compile-tb
 	@LOG_FILE="$(VERIF_DIR)/_results.txt"; \
-	$(OBJ_DIR)/Vtop_tb +MEM_PATH="$(FULL_PATH)" > sim_out.tmp 2>&1; \
+	$(OBJ_DIR)/Vtop_tb +MEM_PATH="$(FULL_PATH)" $(LEGACY_ARG) $(TRACE_ARG) > sim_out.tmp 2>&1; \
+	RUN_STATUS=$$?; \
 	TIMESTAMP=$$(date '+%Y-%m-%d %H:%M:%S'); \
 	CYCLES=$$(sed -n 's/.*Total Cycles[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' sim_out.tmp | tail -n1); \
 	STALLS=$$(sed -n 's/.*Stalls[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' sim_out.tmp | tail -n1); \
@@ -104,15 +107,18 @@ run: compile-tb
 	STALLS=$${STALLS:-N/A}; \
 	SQUASHES=$${SQUASHES:-N/A}; \
 	CPI=$${CPI:-N/A}; \
-	if grep -q "Test Passed" sim_out.tmp; then \
+	if [ "$$RUN_STATUS" -eq 0 ] && grep -q '^Test Passed$$' sim_out.tmp; then \
+		PASS=1; \
 		printf "%-30s %-20s %-8s %-12s %-8s %-10s %-6s\n" "$(MEM_NAME)" "$$TIMESTAMP" "PASS" "$$CYCLES" "$$STALLS" "$$SQUASHES" "$$CPI" >> $$LOG_FILE; \
 	else \
+		PASS=0; \
 		printf "%-30s %-20s %-8s %-12s %-8s %-10s %-6s\n" "$(MEM_NAME)" "$$TIMESTAMP" "FAIL" "$$CYCLES" "$$STALLS" "$$SQUASHES" "$$CPI" >> $$LOG_FILE; \
 	fi; \
 	cat sim_out.tmp; rm -f sim_out.tmp; \
 	for vcd in dump.vcd top_tb.vcd wave.vcd vlt_dump.vcd; do \
 		if [ -f "$$vcd" ]; then mv "$$vcd" $(SIM_DIR)/$(MEM_NAME).vcd; break; fi; \
-	done
+	done; \
+	[ "$$PASS" -eq 1 ]
 
 # Runs all .x files in a target TEST_DIR folder
 run-all: $(SIM_DIR)
@@ -151,7 +157,7 @@ sim-all:
 	@echo "------------------------------------------------------------"
 	@for dir in $(ALL_TEST_DIRS); do \
 		echo $$dir; \
-		$(MAKE) -C $(VERIF_DIR) run-all TEST_DIR=$$dir DT=$(DT); \
+		$(MAKE) -C $(VERIF_DIR) run-all TEST_DIR=$$dir DT=$(DT) || exit $$?; \
 		mv obj_dir obj_dir_$$dir; \
 	done
 
@@ -169,7 +175,7 @@ tb-%: $(SIM_DIR)
 		echo "ERROR: Testbench file $(VERIF_DIR)/$*.sv does not exist!"; \
 		exit 1; \
 	fi
-	
+
 	@# -y and +librescan forces Verilator to dynamically find and extract
 	@# ONLY the hardware files needed by your testbench out of the code dir.
 	$(VERILATOR) --binary -sv \
@@ -214,4 +220,3 @@ help:
 	@echo "  make sim TEST_DIR=<folder_name> TEST=<name>    (Runs tests/<folder_name>/<name>.x)"
 	@echo "  make clean                                     (Deletes obj_dir, Sim, results, and wave outputs)"
 	@echo ""
-	
