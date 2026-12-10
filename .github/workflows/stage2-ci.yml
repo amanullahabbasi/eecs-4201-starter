@@ -48,3 +48,6 @@ jobs:
           passed=$(grep -c "Test Passed" m-pipeline.log || true)
           echo "RV32M pipeline programs passed: $passed / $expected"
           test "$passed" -eq "$expected"
+
+      - name: Divider application programs
+        run: make -C verif sim TEST_DIR=divider_apps VERILATOR="verilator -Wno-fatal"
