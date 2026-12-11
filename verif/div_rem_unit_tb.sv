@@ -48,6 +48,9 @@ module div_rem_unit_tb #(
     int  lat_max = 0;                // Longest occupancy seen
     longint lat_sum = 0;             // For the mean
     bit  seen [0:WIDTH][0:WIDTH];    // Magnitude-length pairs exercised
+    bit cache_valid = 1'b0;
+    word_t cached_a, cached_b;
+    bit cached_signed;
 
     // ---- helpers ----
     function automatic int bit_length(input word_t value);
@@ -78,6 +81,7 @@ module div_rem_unit_tb #(
     function automatic int expected_latency(input logic [2:0] op, input word_t a, input word_t b);
         word_t ma, mb;
         int s;
+        if (cache_valid && cached_a == a && cached_b == b && cached_signed == !op[0]) return 2;
         if (b == '0 || (!op[0] && a == MOST_NEG && b == '1)) return 2;
         ma = magnitude(op, a);
         mb = magnitude(op, b);
@@ -129,6 +133,7 @@ module div_rem_unit_tb #(
         dividend_i = a;
         divisor_i = b;
         start_i = 1'b1;
+        want_lat = expected_latency(op, a, b);
         edges = 0;
         do begin
             @(posedge clk);
@@ -137,7 +142,6 @@ module div_rem_unit_tb #(
         end while (!done_o && edges < TIMEOUT);
         lat = edges + 1;
         want = reference_result(op, a, b);
-        want_lat = expected_latency(op, a, b);
         got = result_o;
         cases++;
         lat_sum += longint'(lat);
@@ -147,6 +151,10 @@ module div_rem_unit_tb #(
         else if (lat != want_lat)   fail("latency", op, a, b, got, want, lat, want_lat);
         if (b != '0 && !(!op[0] && a == MOST_NEG && b == '1))
             seen[bit_length(magnitude(op, a))][bit_length(magnitude(op, b))] = 1'b1;
+        cache_valid = 1'b1;
+        cached_a = a;
+        cached_b = b;
+        cached_signed = !op[0];
         @(posedge clk);   // end of the done clock
         #1;
     endtask
@@ -200,6 +208,16 @@ module div_rem_unit_tb #(
         corner[15] = {WIDTH{1'b0}} | 'h55;
         for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) all_ops(corner[i], corner[j]);
         idle(6);
+
+        // Quotient/remainder sharing, signedness, and one-entry replacement.
+        issue(3'b100, word_t'(1000), word_t'(7));
+        issue(3'b110, word_t'(1000), word_t'(7));
+        issue(3'b100, word_t'(1000), word_t'(7));
+        issue(3'b101, word_t'(1000), word_t'(7));
+        issue(3'b111, word_t'(1000), word_t'(7));
+        issue(3'b101, word_t'(1001), word_t'(7));
+        issue(3'b111, word_t'(1000), word_t'(7));
+        idle(3);
 
         // ---- 2. every (dividend length, divisor length) pair, 2 samples each ----
         for (int la = 0; la <= WIDTH; la++)
@@ -257,6 +275,7 @@ module div_rem_unit_tb #(
         start_i = 1'b0;
         repeat (2) begin @(posedge clk); #1; end
         rst = 1'b0;
+        cache_valid = 1'b0;
         if (!ready_o || done_o) begin errors++; $display("FAIL reset did not return to idle"); end
         idle(WIDTH + 8);
         issue(3'b100, word_t'(-100), word_t'(7));   // unit still works afterwards
