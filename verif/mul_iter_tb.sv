@@ -223,7 +223,7 @@ module mul_iter_tb;
         if (errors == 0)
             $display("ALL TESTS PASSED");
         else
-            $display("%0d TESTS FAILED", errors);
+            $fatal(1, "%0d TESTS FAILED", errors);
         $finish;
     end
 
