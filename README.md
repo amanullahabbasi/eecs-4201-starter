@@ -4,7 +4,7 @@ This repository began with the YorkU EECS 4201 starter code. The current design 
 
 ## Current RV32M design
 
-`code/rv_core.sv` connects fetch, decode, execute, memory, and writeback through pipeline registers. `code/control.sv` recognizes RV32M instructions, and the execute stage sends forwarded operands to `code/mul_iter.sv` or `code/div_rem_unit.sv`. The multiplier processes one multiplier bit per cycle. The divider aligns the operands and performs two compare/subtract quotient decisions per RUN cycle by default. Power-of-two divisors take an exact shift-and-mask path. `code/stall_flush_logic.sv` holds a multiply or divide instruction in execute until its result is ready; the completed result follows the ordinary writeback and forwarding paths.
+`code/rv_core.sv` connects fetch, decode, execute, memory, and writeback through pipeline registers. `code/control.sv` recognizes RV32M instructions, and the execute stage sends forwarded operands to `code/muldiv_unit.sv`, a wrapper that passes each instruction to `code/mul_iter.sv` or `code/div_rem_unit.sv`. The multiplier is radix-16 shift-and-add: it processes 4 multiplier bits per cycle, so a multiply takes 8 calculation cycles plus 1 to fix the sign. The divider aligns the operands and performs two compare/subtract quotient decisions per RUN cycle by default. Power-of-two divisors take an exact shift-and-mask path. `code/stall_flush_logic.sv` holds a multiply or divide instruction in execute until its result is ready; the completed result follows the ordinary writeback and forwarding paths.
 
 The divider supports `DIV`, `DIVU`, `REM`, and `REMU`, including divide-by-zero and signed-overflow results. Its implementation and cycle-count rationale are documented in `DIVIDER_UPGRADE.md`.
 
@@ -25,6 +25,49 @@ The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay u
 
 For a short program-level divider demonstration, run `make -C verif sim TEST_DIR=divider_apps TEST=power-two-scale TRACE_MDU=1`. The optional `DIV_TRACE` lines show the execute-stage instruction, divider state, aligned divisor, remaining steps, partial remainder, quotient, pipeline stall, done flag, and result. The test also saves a VCD waveform under `verif/Sim/`. Run `python3 verif/bench_divider.py` for a checked before/after cycle comparison on five programs.
 
+## Quick commands
+
+Run these from the top folder of the project.
+
+Multiplier testbench:
+```sh
+make tb-mul_iter_tb -C verif/
+```
+
+Hazards, forwarding and stalls:
+```sh
+make tb-hazard_forwarding_stall_tb -C verif/
+```
+
+Control signals moving through the pipeline:
+```sh
+make tb-control_pipeline_tb -C verif/
+```
+
+Multiply programs on the full core (matrix multiply, Fibonacci, factorial and dot product, edge values):
+```sh
+make sim TEST_DIR=multiplier_apps -C verif/
+```
+
+Just one program:
+```sh
+make sim TEST_DIR=multiplier_apps TEST=matmul-3x3 -C verif/
+```
+
+Each program prints pass/fail, total cycles, stalls and CPI. A summary is saved in `verif/_results.txt`.
+
+### Waveforms
+
+Every run saves a waveform in `verif/Sim/`. Open one with Surfer (or GTKWave):
+```sh
+surfer verif/Sim/mul_iter_tb.vcd
+```
+```sh
+surfer verif/Sim/matmul-3x3.vcd
+```
+
+For the multiplier, go to `mul_iter_tb` then `dut` and add `clk`, `start_i`, `state`, `total`, `done_o` and `accept_i`.
+
 ## Project structure
 There are three main directories: `code`, `verif` and `synthesis`.
 The `code` directory houses the main hardware logic design, the `verif` holds the build scripts and sample tests to verify and simulate your design, and the `synthesis` holds the synthesis scripts and cell library.
@@ -44,7 +87,8 @@ The following files are present in the `code` directory:
 - `register_file.sv`: Implements the register file data path component
 - `writeback.sv`: Implements the writeback stage
 - `stall_flush_logic.sv`: Implements the stall and flush logic
-- `mul_iter.sv`: Iterative RV32M multiplier
+- `muldiv_unit.sv`: Wrapper around the multiplier and divider
+- `mul_iter.sv`: Radix-16 iterative RV32M multiplier
 - `div_rem_unit.sv`: Variable-latency RV32M divider and remainder unit
 - `forwarding_unit.sv`, `hazard_detection_unit.sv`, `control_pipeline.sv`: Pipeline forwarding, hazards, and control registers
 
