@@ -1,0 +1,51 @@
+# Repeated quotient/remainder requests with the same operands.
+# Also checks signed results and replacement by a different operand pair.
+addi x5,x0,1000
+addi x6,x0,7
+divu x7,x5,x6
+remu x8,x5,x6
+addi x9,x0,142
+bne x7,x9,fail
+addi x9,x0,6
+bne x8,x9,fail
+divu x10,x5,x6
+remu x11,x5,x6
+addi x9,x0,142
+bne x10,x9,fail
+addi x9,x0,6
+bne x11,x9,fail
+addi x5,x0,-1000
+div x7,x5,x6
+rem x8,x5,x6
+addi x9,x0,-142
+bne x7,x9,fail
+addi x9,x0,-6
+bne x8,x9,fail
+addi x5,x0,1002
+divu x7,x5,x6
+remu x8,x5,x6
+addi x9,x0,143
+bne x7,x9,fail
+addi x9,x0,1
+bne x8,x9,fail
+addi x5,x0,1000
+remu x8,x5,x6
+divu x7,x5,x6
+addi x9,x0,142
+bne x7,x9,fail
+addi x9,x0,6
+bne x8,x9,fail
+addi x1,x0,1
+jal x0,finish
+fail:
+addi x1,x0,0
+finish:
+nop
+nop
+nop
+nop
+ecall
+nop
+nop
+nop
+nop

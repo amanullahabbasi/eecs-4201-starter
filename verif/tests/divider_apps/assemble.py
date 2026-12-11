@@ -38,6 +38,11 @@ def encode(line, pc, labels):
         assert len(args) == 3
         rd, rs1, imm = register(args[0]), register(args[1]), signed_range(int(args[2], 0), 12)
         return (imm << 20) | (rs1 << 15) | (rd << 7) | 0x13
+    if op == "lui":
+        assert len(args) == 2
+        rd, imm = register(args[0]), int(args[1], 0)
+        assert 0 <= imm < (1 << 20), imm
+        return (imm << 12) | (rd << 7) | 0x37
     if op in R_FUNCT3:
         assert len(args) == 3
         rd, rs1, rs2 = map(register, args)
