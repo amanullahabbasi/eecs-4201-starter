@@ -68,6 +68,7 @@ module div_rem_unit #(
     logic [WIDTH-1:0] quo_run;             // Quotient after the chained stages
     logic             active, fits;        // Stage has work / divisor fits
     logic             leave_run;           // Last RUN clock
+    logic             exact_done;          // Remaining quotient decisions are zero
 
     // ---------------------------------------------------------------------
     // Helper: number of leading zero bits (WIDTH when the value is zero).
@@ -161,6 +162,9 @@ module div_rem_unit #(
     // ---------------------------------------------------------------------
     // The step counter says this clock finishes the division.
     assign leave_run = (left_q <= CNT_W'(STEPS));
+    // A zero partial remainder cannot support another subtraction. The
+    // unprocessed lower quotient positions are therefore all zero.
+    assign exact_done = (state_q == RUN) && !leave_run && (rem_run == '0);
 
     // Choose between two states (keeps the state machine below short).
     function automatic state_t pick(input logic cond, input state_t yes, input state_t no);
@@ -173,7 +177,7 @@ module div_rem_unit #(
         case (state_q)
             IDLE:    state_d = pick(cache_hit || accept_special, DONE, pick(accept, SETUP, IDLE));
             SETUP:   state_d = pick(a_lt_b, DONE, pick(power_of_two_b, FINISH, RUN));
-            RUN:     state_d = pick(leave_run, FINISH, RUN);
+            RUN:     state_d = pick(leave_run || exact_done, FINISH, RUN);
             FINISH:  state_d = DONE;
             DONE:    state_d = IDLE;
             default: state_d = IDLE;
@@ -250,7 +254,7 @@ module div_rem_unit #(
     always_comb begin
         case (state_q)
             SETUP:   quo_d = power_of_two_b ? power_quo : '0;
-            RUN:     quo_d = quo_run;
+            RUN:     quo_d = exact_done ? (quo_run << (left_q - CNT_W'(STEPS))) : quo_run;
             default: quo_d = quo_q;
         endcase
     end
@@ -268,7 +272,7 @@ module div_rem_unit #(
     always_comb begin
         case (state_q)
             SETUP:   left_d = steps_total;
-            RUN:     left_d = leave_run ? '0 : (left_q - CNT_W'(STEPS));
+            RUN:     left_d = (leave_run || exact_done) ? '0 : (left_q - CNT_W'(STEPS));
             default: left_d = left_q;
         endcase
     end

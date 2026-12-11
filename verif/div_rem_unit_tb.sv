@@ -80,7 +80,9 @@ module div_rem_unit_tb #(
     // Clocks the unit must occupy, counted from the accept clock to the done clock inclusive.
     function automatic int expected_latency(input logic [2:0] op, input word_t a, input word_t b);
         word_t ma, mb;
+        word_t partial;
         int s;
+        int decisions;
         if (cache_valid && cached_a == a && cached_b == b && cached_signed == !op[0]) return 2;
         if (b == '0 || (!op[0] && a == MOST_NEG && b == '1)) return 2;
         ma = magnitude(op, a);
@@ -88,6 +90,14 @@ module div_rem_unit_tb #(
         if (ma < mb) return 3;
         if ((mb & (mb - 1'b1)) == '0) return 4; // power-of-two shift/mask path
         s = bit_length(ma) - bit_length(mb);
+        partial = ma;
+        decisions = 0;
+        for (int p = s; p >= 0; p--) begin
+            if (partial >= (mb << p)) partial -= (mb << p);
+            decisions++;
+            if (decisions % STEPS == 0 && partial == '0 && p > 0)
+                return 4 + decisions / STEPS;
+        end
         return 4 + (s + STEPS) / STEPS;   // 4 + ceil((s + 1) / STEPS)
     endfunction
 
@@ -208,6 +218,11 @@ module div_rem_unit_tb #(
         corner[15] = {WIDTH{1'b0}} | 'h55;
         for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) all_ops(corner[i], corner[j]);
         idle(6);
+
+        // Long exact quotients must finish before all aligned bits are scanned.
+        issue(3'b101, word_t'(3) << (WIDTH - 4), word_t'(3));
+        issue(3'b111, word_t'(3) << (WIDTH - 5), word_t'(3));
+        idle(2);
 
         // Quotient/remainder sharing, signedness, and one-entry replacement.
         issue(3'b100, word_t'(1000), word_t'(7));
