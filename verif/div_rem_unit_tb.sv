@@ -5,11 +5,11 @@
 // What it proves, and why each part exists:
 //   * Result: every answer is compared with an independent behavioural model
 //     (SystemVerilog / and %, plus the two RISC-V exception rules).
-//   * Latency: every answer must arrive in exactly the number of clocks the
-//     design promises, so a "works but slow" regression is caught.
+//   * Latency: the reference model predicts cache hits and exact early exits,
+//     so slow or prematurely completed operations are caught.
 //   * Coverage: every (dividend length, divisor length) pair is exercised,
 //     because the alignment shift and step count depend only on that pair.
-//   * Protocol: done is a one-clock pulse, ready is low while busy or done,
+//   * Protocol: done holds until accepted, ready is low while busy or done,
 //     a request that stays high through the done clock never launches twice,
 //     back-to-back requests work, and reset cancels an operation.
 //   * Exhaustive mode: with EXHAUSTIVE=1 and WIDTH=8 every operand pair is

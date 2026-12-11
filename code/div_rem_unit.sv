@@ -12,10 +12,12 @@
 //      exact, and the final remainder needs no correction or de-normalising.
 //
 // Occupancy of the execute stage (clocks from accept to done, inclusive):
+//   matching completed operand pair     : 2
 //   divide by zero / signed overflow : 2
 //   |dividend| < |divisor|           : 3
 //   power-of-two |divisor|           : 4
-//   otherwise                        : 4 + ceil((s + 1) / STEPS)
+//   otherwise                        : at most 4 + ceil((s + 1) / STEPS)
+// Exact division can finish earlier after a group of STEPS decisions.
 module div_rem_unit #(
     parameter int WIDTH = 32,  // operand width (32 in the core, 8 in the exhaustive test)
     parameter int STEPS = 2    // quotient bits retired per clock (1 to 4)
