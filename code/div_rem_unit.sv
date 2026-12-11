@@ -23,12 +23,13 @@ module div_rem_unit #(
     input  logic             clk,         // Advances the divider by one clock
     input  logic             rst,         // Synchronous reset, cancels any request
     input  logic             start_i,     // Requests a new operation (level)
+    input  logic             accept_i,    // Receiver takes the valid result
     input  logic [2:0]       funct3_i,    // Selects DIV, DIVU, REM or REMU
     input  logic [WIDTH-1:0] dividend_i,  // Number being divided
     input  logic [WIDTH-1:0] divisor_i,   // Number dividing the dividend
     output logic             ready_o,     // Can accept a request
     output logic             busy_o,      // Operation in progress
-    output logic             done_o,      // Result is valid (one clock)
+    output logic             done_o,      // Result remains valid until accepted
     output logic [WIDTH-1:0] result_o     // Final quotient or remainder
 );
     // Width of the step counter: must be able to hold the value WIDTH.
@@ -179,7 +180,7 @@ module div_rem_unit #(
             SETUP:   state_d = pick(a_lt_b, DONE, pick(power_of_two_b, FINISH, RUN));
             RUN:     state_d = pick(leave_run || exact_done, FINISH, RUN);
             FINISH:  state_d = DONE;
-            DONE:    state_d = IDLE;
+            DONE:    state_d = pick(accept_i, IDLE, DONE);
             default: state_d = IDLE;
         endcase
     end

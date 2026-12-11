@@ -88,6 +88,7 @@ div_rem_unit divider (
     .clk        (clk),
     .rst        (reset),
     .start_i    (take_request && request_is_div),   // Start only for divide or remainder
+    .accept_i   (send_result && active_is_div),     // Hold the answer until the processor takes it
     .funct3_i   (funct3_i),
     .dividend_i (rs1_i),
     .divisor_i  (rs2_i),

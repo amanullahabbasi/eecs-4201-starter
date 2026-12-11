@@ -28,6 +28,7 @@ module div_rem_unit_tb #(
     logic        clk = 1'b0;
     logic        rst = 1'b1;
     logic        start_i = 1'b0;
+    logic        accept_i = 1'b1;
     logic [2:0]  funct3_i = '0;
     word_t       dividend_i = '0;
     word_t       divisor_i = '0;
@@ -38,7 +39,7 @@ module div_rem_unit_tb #(
 
     div_rem_unit #(.WIDTH(WIDTH), .STEPS(STEPS)) dut (
         .clk(clk), .rst(rst), .start_i(start_i), .funct3_i(funct3_i),
-        .dividend_i(dividend_i), .divisor_i(divisor_i),
+        .dividend_i(dividend_i), .divisor_i(divisor_i), .accept_i(accept_i),
         .ready_o(ready_o), .busy_o(busy_o), .done_o(done_o), .result_o(result_o)
     );
 
@@ -121,13 +122,15 @@ module div_rem_unit_tb #(
     endtask
 
     logic done_prev = 1'b0;
+    logic accept_prev = 1'b0;
     always @(posedge clk) begin
         if (!rst) begin
             check(!(done_o && ready_o),     "ready is high while done");
             check(busy_o == !ready_o,       "busy is not the opposite of ready");
-            check(!(done_o && done_prev),   "done lasted more than one clock");
+            check(!(done_prev && !accept_prev && !done_o), "unaccepted result was dropped");
         end
         done_prev <= done_o;
+        accept_prev <= accept_i;
     end
 
     // ---- one operation: drive, wait for done, check result and latency ----
@@ -218,6 +221,25 @@ module div_rem_unit_tb #(
         corner[15] = {WIDTH{1'b0}} | 'h55;
         for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) all_ops(corner[i], corner[j]);
         idle(6);
+
+        // A completed result stays valid, stable, and busy under backpressure.
+        start_i = 1'b0;
+        accept_i = 1'b0;
+        funct3_i = 3'b101;
+        dividend_i = word_t'(1003);
+        divisor_i = word_t'(7);
+        start_i = 1'b1;
+        do begin @(posedge clk); #1; end while (!done_o);
+        for (int hold = 0; hold < 4; hold++) begin
+            @(posedge clk); #1;
+            check(done_o && busy_o && !ready_o, "held divider result lost valid status");
+            check(result_o == word_t'(143), "held divider result changed");
+        end
+        start_i = 1'b0;
+        accept_i = 1'b1;
+        @(posedge clk); #1;
+        check(ready_o && !done_o, "divider did not return idle after accept");
+        idle(2);
 
         // Long exact quotients must finish before all aligned bits are scanned.
         issue(3'b101, word_t'(3) << (WIDTH - 4), word_t'(3));
