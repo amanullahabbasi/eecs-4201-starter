@@ -164,7 +164,8 @@ selection, and a held result. The new wrapper testbench passed **33** checks
 while holding both multiply and divide results under backpressure. The other
 control, hazard, and multiplier testbenches passed. Full processor regression
 passed **35/35** project/application programs and **38/38** official RV32I
-instruction programs.
+instruction programs. The divider testbench also passed with `STEPS=1`,
+`STEPS=3`, and `STEPS=4`; the processor still uses the original `STEPS=2`.
 
 From the project root:
 
@@ -198,6 +199,10 @@ Point to a RUN cycle where the remainder becomes zero, then the transition to
 FINISH and DONE. For the buffer demo, use `paired-division` and point to the
 second operation completing without SETUP/RUN. The `muldiv_handshake_tb` VCD
 shows `done_o` and `result_o` held while `accept_i=0`.
+
+For example, the first `exact-division` trace shows `0x00300000 / 3` in RUN
+with 21 decisions remaining. One RUN clock later it is already in FINISH with
+zero remainder and zero decisions remaining, then DONE reports `0x00100000`.
 
 ## Questions to be ready for
 
