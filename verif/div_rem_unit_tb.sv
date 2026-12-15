@@ -5,11 +5,11 @@
 // What it proves, and why each part exists:
 //   * Result: every answer is compared with an independent behavioural model
 //     (SystemVerilog / and %, plus the two RISC-V exception rules).
-//   * Latency: every answer must arrive in exactly the number of clocks the
-//     design promises, so a "works but slow" regression is caught.
+//   * Latency: the reference model predicts cache hits and exact early exits,
+//     so slow or prematurely completed operations are caught.
 //   * Coverage: every (dividend length, divisor length) pair is exercised,
 //     because the alignment shift and step count depend only on that pair.
-//   * Protocol: done is a one-clock pulse, ready is low while busy or done,
+//   * Protocol: done holds until accepted, ready is low while busy or done,
 //     a request that stays high through the done clock never launches twice,
 //     back-to-back requests work, and reset cancels an operation.
 //   * Exhaustive mode: with EXHAUSTIVE=1 and WIDTH=8 every operand pair is
@@ -28,6 +28,7 @@ module div_rem_unit_tb #(
     logic        clk = 1'b0;
     logic        rst = 1'b1;
     logic        start_i = 1'b0;
+    logic        accept_i = 1'b1;
     logic [2:0]  funct3_i = '0;
     word_t       dividend_i = '0;
     word_t       divisor_i = '0;
@@ -38,7 +39,7 @@ module div_rem_unit_tb #(
 
     div_rem_unit #(.WIDTH(WIDTH), .STEPS(STEPS)) dut (
         .clk(clk), .rst(rst), .start_i(start_i), .funct3_i(funct3_i),
-        .dividend_i(dividend_i), .divisor_i(divisor_i),
+        .dividend_i(dividend_i), .divisor_i(divisor_i), .accept_i(accept_i),
         .ready_o(ready_o), .busy_o(busy_o), .done_o(done_o), .result_o(result_o)
     );
 
@@ -48,6 +49,9 @@ module div_rem_unit_tb #(
     int  lat_max = 0;                // Longest occupancy seen
     longint lat_sum = 0;             // For the mean
     bit  seen [0:WIDTH][0:WIDTH];    // Magnitude-length pairs exercised
+    bit cache_valid = 1'b0;
+    word_t cached_a, cached_b;
+    bit cached_signed;
 
     // ---- helpers ----
     function automatic int bit_length(input word_t value);
@@ -77,13 +81,24 @@ module div_rem_unit_tb #(
     // Clocks the unit must occupy, counted from the accept clock to the done clock inclusive.
     function automatic int expected_latency(input logic [2:0] op, input word_t a, input word_t b);
         word_t ma, mb;
+        word_t partial;
         int s;
+        int decisions;
+        if (cache_valid && cached_a == a && cached_b == b && cached_signed == !op[0]) return 2;
         if (b == '0 || (!op[0] && a == MOST_NEG && b == '1)) return 2;
         ma = magnitude(op, a);
         mb = magnitude(op, b);
         if (ma < mb) return 3;
         if ((mb & (mb - 1'b1)) == '0) return 4; // power-of-two shift/mask path
         s = bit_length(ma) - bit_length(mb);
+        partial = ma;
+        decisions = 0;
+        for (int p = s; p >= 0; p--) begin
+            if (partial >= (mb << p)) partial -= (mb << p);
+            decisions++;
+            if (decisions % STEPS == 0 && partial == '0 && p > 0)
+                return 4 + decisions / STEPS;
+        end
         return 4 + (s + STEPS) / STEPS;   // 4 + ceil((s + 1) / STEPS)
     endfunction
 
@@ -107,13 +122,15 @@ module div_rem_unit_tb #(
     endtask
 
     logic done_prev = 1'b0;
+    logic accept_prev = 1'b0;
     always @(posedge clk) begin
         if (!rst) begin
             check(!(done_o && ready_o),     "ready is high while done");
             check(busy_o == !ready_o,       "busy is not the opposite of ready");
-            check(!(done_o && done_prev),   "done lasted more than one clock");
+            check(!(done_prev && !accept_prev && !done_o), "unaccepted result was dropped");
         end
         done_prev <= done_o;
+        accept_prev <= accept_i;
     end
 
     // ---- one operation: drive, wait for done, check result and latency ----
@@ -129,6 +146,7 @@ module div_rem_unit_tb #(
         dividend_i = a;
         divisor_i = b;
         start_i = 1'b1;
+        want_lat = expected_latency(op, a, b);
         edges = 0;
         do begin
             @(posedge clk);
@@ -137,7 +155,6 @@ module div_rem_unit_tb #(
         end while (!done_o && edges < TIMEOUT);
         lat = edges + 1;
         want = reference_result(op, a, b);
-        want_lat = expected_latency(op, a, b);
         got = result_o;
         cases++;
         lat_sum += longint'(lat);
@@ -147,6 +164,10 @@ module div_rem_unit_tb #(
         else if (lat != want_lat)   fail("latency", op, a, b, got, want, lat, want_lat);
         if (b != '0 && !(!op[0] && a == MOST_NEG && b == '1))
             seen[bit_length(magnitude(op, a))][bit_length(magnitude(op, b))] = 1'b1;
+        cache_valid = 1'b1;
+        cached_a = a;
+        cached_b = b;
+        cached_signed = !op[0];
         @(posedge clk);   // end of the done clock
         #1;
     endtask
@@ -200,6 +221,40 @@ module div_rem_unit_tb #(
         corner[15] = {WIDTH{1'b0}} | 'h55;
         for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) all_ops(corner[i], corner[j]);
         idle(6);
+
+        // A completed result stays valid, stable, and busy under backpressure.
+        start_i = 1'b0;
+        accept_i = 1'b0;
+        funct3_i = 3'b101;
+        dividend_i = word_t'(1003);
+        divisor_i = word_t'(7);
+        start_i = 1'b1;
+        do begin @(posedge clk); #1; end while (!done_o);
+        for (int hold = 0; hold < 4; hold++) begin
+            @(posedge clk); #1;
+            check(done_o && busy_o && !ready_o, "held divider result lost valid status");
+            check(result_o == word_t'(143), "held divider result changed");
+        end
+        start_i = 1'b0;
+        accept_i = 1'b1;
+        @(posedge clk); #1;
+        check(ready_o && !done_o, "divider did not return idle after accept");
+        idle(2);
+
+        // Long exact quotients must finish before all aligned bits are scanned.
+        issue(3'b101, word_t'(3) << (WIDTH - 4), word_t'(3));
+        issue(3'b111, word_t'(3) << (WIDTH - 5), word_t'(3));
+        idle(2);
+
+        // Quotient/remainder sharing, signedness, and one-entry replacement.
+        issue(3'b100, word_t'(1000), word_t'(7));
+        issue(3'b110, word_t'(1000), word_t'(7));
+        issue(3'b100, word_t'(1000), word_t'(7));
+        issue(3'b101, word_t'(1000), word_t'(7));
+        issue(3'b111, word_t'(1000), word_t'(7));
+        issue(3'b101, word_t'(1001), word_t'(7));
+        issue(3'b111, word_t'(1000), word_t'(7));
+        idle(3);
 
         // ---- 2. every (dividend length, divisor length) pair, 2 samples each ----
         for (int la = 0; la <= WIDTH; la++)
@@ -257,6 +312,7 @@ module div_rem_unit_tb #(
         start_i = 1'b0;
         repeat (2) begin @(posedge clk); #1; end
         rst = 1'b0;
+        cache_valid = 1'b0;
         if (!ready_o || done_o) begin errors++; $display("FAIL reset did not return to idle"); end
         idle(WIDTH + 8);
         issue(3'b100, word_t'(-100), word_t'(7));   // unit still works afterwards

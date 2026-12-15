@@ -1,0 +1,42 @@
+# Exact divisions by 3 exercise the remainder-zero early exit.
+# Each dividend differs, so a one-entry operand cache cannot explain the speedup.
+addi x6,x0,3
+lui x5,0x300
+divu x7,x5,x6
+lui x9,0x100
+bne x7,x9,fail
+lui x5,0x180
+divu x7,x5,x6
+lui x9,0x80
+bne x7,x9,fail
+lui x5,0xC0
+divu x7,x5,x6
+lui x9,0x40
+bne x7,x9,fail
+lui x5,0x60
+divu x7,x5,x6
+lui x9,0x20
+bne x7,x9,fail
+lui x5,0xFFD00
+div x7,x5,x6
+lui x9,0xFFF00
+bne x7,x9,fail
+lui x5,0x300
+addi x5,x5,1
+divu x7,x5,x6
+lui x9,0x100
+bne x7,x9,fail
+addi x1,x0,1
+jal x0,finish
+fail:
+addi x1,x0,0
+finish:
+nop
+nop
+nop
+nop
+ecall
+nop
+nop
+nop
+nop

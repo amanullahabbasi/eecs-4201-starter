@@ -12,10 +12,12 @@
 //      exact, and the final remainder needs no correction or de-normalising.
 //
 // Occupancy of the execute stage (clocks from accept to done, inclusive):
+//   matching completed operand pair     : 2
 //   divide by zero / signed overflow : 2
 //   |dividend| < |divisor|           : 3
 //   power-of-two |divisor|           : 4
-//   otherwise                        : 4 + ceil((s + 1) / STEPS)
+//   otherwise                        : at most 4 + ceil((s + 1) / STEPS)
+// Exact division can finish earlier after a group of STEPS decisions.
 module div_rem_unit #(
     parameter int WIDTH = 32,  // operand width (32 in the core, 8 in the exhaustive test)
     parameter int STEPS = 2    // quotient bits retired per clock (1 to 4)
@@ -23,12 +25,13 @@ module div_rem_unit #(
     input  logic             clk,         // Advances the divider by one clock
     input  logic             rst,         // Synchronous reset, cancels any request
     input  logic             start_i,     // Requests a new operation (level)
+    input  logic             accept_i,    // Receiver takes the valid result
     input  logic [2:0]       funct3_i,    // Selects DIV, DIVU, REM or REMU
     input  logic [WIDTH-1:0] dividend_i,  // Number being divided
     input  logic [WIDTH-1:0] divisor_i,   // Number dividing the dividend
     output logic             ready_o,     // Can accept a request
     output logic             busy_o,      // Operation in progress
-    output logic             done_o,      // Result is valid (one clock)
+    output logic             done_o,      // Result remains valid until accepted
     output logic [WIDTH-1:0] result_o     // Final quotient or remainder
 );
     // Width of the step counter: must be able to hold the value WIDTH.
@@ -45,6 +48,11 @@ module div_rem_unit #(
     logic [WIDTH-1:0] aligned_d, aligned_q;  // Shifted divisor
     logic [CNT_W-1:0] left_d, left_q;      // Division steps still to do
     logic [WIDTH-1:0] result_d, result_q;  // Registered answer
+    logic cache_valid_q;                    // One completed operand pair
+    logic [WIDTH-1:0] cache_a_q, cache_b_q;
+    logic cache_signed_q;
+    logic [WIDTH-1:0] cache_quo_q, cache_rem_q;
+    logic cache_hit;
 
     logic accept, accept_special;          // Request accepted, including defined special cases
     logic divisor_zero, signed_overflow;   // RISC-V defined-result conditions
@@ -58,10 +66,12 @@ module div_rem_unit #(
     logic [WIDTH-1:0] power_quo, power_rem; // Fast-path unsigned magnitudes
     logic neg_quo, neg_rem;                // Signs to restore
     logic [WIDTH-1:0] final_result;        // Sign-corrected answer
+    logic [WIDTH-1:0] final_quo, final_rem;
     logic [WIDTH:0]   rem_run;             // Remainder after the chained stages
     logic [WIDTH-1:0] quo_run;             // Quotient after the chained stages
     logic             active, fits;        // Stage has work / divisor fits
     logic             leave_run;           // Last RUN clock
+    logic             exact_done;          // Remaining quotient decisions are zero
 
     // ---------------------------------------------------------------------
     // Helper: number of leading zero bits (WIDTH when the value is zero).
@@ -83,8 +93,12 @@ module div_rem_unit #(
                              (divisor_i == '1);
     // A request is taken only when idle.
     assign accept = ready_o && start_i && funct3_i[`DIV_BIT_IS_DIVOP];
+    // Both DIV/REM and DIVU/REMU share the same saved operand result.
+    assign cache_hit = accept && cache_valid_q &&
+                       (cache_a_q == dividend_i) && (cache_b_q == divisor_i) &&
+                       (cache_signed_q == !funct3_i[`DIV_BIT_UNSIGNED]);
     // Defined special cases skip SETUP and RUN entirely.
-    assign accept_special = accept && (divisor_zero || signed_overflow);
+    assign accept_special = accept && !cache_hit && (divisor_zero || signed_overflow);
     // Remainder: dividend (zero divisor) or 0 (overflow). Quotient: all ones or dividend.
     assign special_result = funct3_i[`DIV_BIT_WANT_REM] ?
                             (divisor_zero ? dividend_i : '0) :
@@ -134,9 +148,9 @@ module div_rem_unit #(
     // Remainder takes the sign of the dividend.
     assign neg_rem = signed_q && dividend_q[WIDTH-1];
     // Pick quotient or remainder and negate if needed.
-    assign final_result = want_rem_q ?
-                          (neg_rem ? (~rem_q[WIDTH-1:0] + 1'b1) : rem_q[WIDTH-1:0]) :
-                          (neg_quo ? (~quo_q + 1'b1) : quo_q);
+    assign final_rem = neg_rem ? (~rem_q[WIDTH-1:0] + 1'b1) : rem_q[WIDTH-1:0];
+    assign final_quo = neg_quo ? (~quo_q + 1'b1) : quo_q;
+    assign final_result = want_rem_q ? final_rem : final_quo;
 
     // ---------------------------------------------------------------------
     // Interface status.
@@ -151,6 +165,9 @@ module div_rem_unit #(
     // ---------------------------------------------------------------------
     // The step counter says this clock finishes the division.
     assign leave_run = (left_q <= CNT_W'(STEPS));
+    // A zero partial remainder cannot support another subtraction. The
+    // unprocessed lower quotient positions are therefore all zero.
+    assign exact_done = (state_q == RUN) && !leave_run && (rem_run == '0);
 
     // Choose between two states (keeps the state machine below short).
     function automatic state_t pick(input logic cond, input state_t yes, input state_t no);
@@ -161,11 +178,11 @@ module div_rem_unit #(
     // Next state: powers of two skip RUN but still use FINISH for sign correction.
     always_comb begin
         case (state_q)
-            IDLE:    state_d = pick(accept_special, DONE, pick(accept, SETUP, IDLE));
+            IDLE:    state_d = pick(cache_hit || accept_special, DONE, pick(accept, SETUP, IDLE));
             SETUP:   state_d = pick(a_lt_b, DONE, pick(power_of_two_b, FINISH, RUN));
-            RUN:     state_d = pick(leave_run, FINISH, RUN);
+            RUN:     state_d = pick(leave_run || exact_done, FINISH, RUN);
             FINISH:  state_d = DONE;
-            DONE:    state_d = IDLE;
+            DONE:    state_d = pick(accept_i, IDLE, DONE);
             default: state_d = IDLE;
         endcase
     end
@@ -190,6 +207,40 @@ module div_rem_unit #(
         else if (accept) {signed_q, want_rem_q} <= {!funct3_i[`DIV_BIT_UNSIGNED], funct3_i[`DIV_BIT_WANT_REM]};
     end
 
+    // Publish a pair only after both arithmetic results are known. A miss
+    // replaces the sole entry; a hit leaves the entry available for reuse.
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            cache_valid_q <= 1'b0;
+            cache_a_q <= '0;
+            cache_b_q <= '0;
+            cache_signed_q <= 1'b0;
+            cache_quo_q <= '0;
+            cache_rem_q <= '0;
+        end else if (accept_special) begin
+            cache_valid_q <= 1'b1;
+            cache_a_q <= dividend_i;
+            cache_b_q <= divisor_i;
+            cache_signed_q <= !funct3_i[`DIV_BIT_UNSIGNED];
+            cache_quo_q <= divisor_zero ? '1 : dividend_i;
+            cache_rem_q <= divisor_zero ? dividend_i : '0;
+        end else if (state_q == SETUP && a_lt_b) begin
+            cache_valid_q <= 1'b1;
+            cache_a_q <= dividend_q;
+            cache_b_q <= divisor_q;
+            cache_signed_q <= signed_q;
+            cache_quo_q <= '0;
+            cache_rem_q <= dividend_q;
+        end else if (state_q == FINISH) begin
+            cache_valid_q <= 1'b1;
+            cache_a_q <= dividend_q;
+            cache_b_q <= divisor_q;
+            cache_signed_q <= signed_q;
+            cache_quo_q <= final_quo;
+            cache_rem_q <= final_rem;
+        end
+    end
+
     // ---------------------------------------------------------------------
     // Working registers: SETUP loads them, RUN advances them.
     // ---------------------------------------------------------------------
@@ -206,7 +257,7 @@ module div_rem_unit #(
     always_comb begin
         case (state_q)
             SETUP:   quo_d = power_of_two_b ? power_quo : '0;
-            RUN:     quo_d = quo_run;
+            RUN:     quo_d = exact_done ? (quo_run << (left_q - CNT_W'(STEPS))) : quo_run;
             default: quo_d = quo_q;
         endcase
     end
@@ -224,7 +275,7 @@ module div_rem_unit #(
     always_comb begin
         case (state_q)
             SETUP:   left_d = steps_total;
-            RUN:     left_d = leave_run ? '0 : (left_q - CNT_W'(STEPS));
+            RUN:     left_d = (leave_run || exact_done) ? '0 : (left_q - CNT_W'(STEPS));
             default: left_d = left_q;
         endcase
     end
@@ -246,7 +297,8 @@ module div_rem_unit #(
     // ---------------------------------------------------------------------
     always_comb begin
         result_d = result_q;
-        if (accept_special)                  result_d = special_result;
+        if (cache_hit)                        result_d = funct3_i[`DIV_BIT_WANT_REM] ? cache_rem_q : cache_quo_q;
+        else if (accept_special)             result_d = special_result;
         else if (state_q == SETUP && a_lt_b) result_d = want_rem_q ? dividend_q : '0;
         else if (state_q == FINISH)          result_d = final_result;
     end
