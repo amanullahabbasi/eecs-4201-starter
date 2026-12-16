@@ -1,0 +1,50 @@
+Source: paired-division.vcd
+Values sampled at each falling edge of the simulation clock.
+Operands shown are captured at the request cycle and held for display.
+Result is shown only when done=1; earlier result registers are not valid answers.
+
+cycle  op    a         b         state  left partial_rem partial_quo cache stall done accept result
+    4  DIVU  000003e8  00000007  IDLE       -         -          -    0     1     0    0    -
+    5  DIVU  000003e8  00000007  SETUP      -         -          -    0     1     0    0    -
+    6  DIVU  000003e8  00000007  RUN        8 0000003e8   00000000    0     1     0    0    -
+    7  DIVU  000003e8  00000007  RUN        6 000000068   00000002    0     1     0    0    -
+    8  DIVU  000003e8  00000007  RUN        4 000000068   00000008    0     1     0    0    -
+    9  DIVU  000003e8  00000007  RUN        2 000000014   00000023    0     1     0    0    -
+   10  DIVU  000003e8  00000007  FINISH     0 000000006   0000008e    0     1     0    0    -
+   11  DIVU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    0000008e (142)
+   12  REMU  000003e8  00000007  IDLE       -         -          -    1     1     0    0    -
+   13  REMU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    00000006 (6)
+   18  DIVU  000003e8  00000007  IDLE       -         -          -    1     1     0    0    -
+   19  DIVU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    0000008e (142)
+   20  REMU  000003e8  00000007  IDLE       -         -          -    1     1     0    0    -
+   21  REMU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    00000006 (6)
+   27  DIV   fffffc18  00000007  IDLE       -         -          -    0     1     0    0    -
+   28  DIV   fffffc18  00000007  SETUP      -         -          -    0     1     0    0    -
+   29  DIV   fffffc18  00000007  RUN        8 0000003e8   00000000    0     1     0    0    -
+   30  DIV   fffffc18  00000007  RUN        6 000000068   00000002    0     1     0    0    -
+   31  DIV   fffffc18  00000007  RUN        4 000000068   00000008    0     1     0    0    -
+   32  DIV   fffffc18  00000007  RUN        2 000000014   00000023    0     1     0    0    -
+   33  DIV   fffffc18  00000007  FINISH     0 000000006   0000008e    0     1     0    0    -
+   34  DIV   fffffc18  00000007  DONE       0 000000006   0000008e    0     0     1    1    ffffff72 (-142)
+   35  REM   fffffc18  00000007  IDLE       -         -          -    1     1     0    0    -
+   36  REM   fffffc18  00000007  DONE       0 000000006   0000008e    0     0     1    1    fffffffa (-6)
+   42  DIVU  000003ea  00000007  IDLE       -         -          -    0     1     0    0    -
+   43  DIVU  000003ea  00000007  SETUP      -         -          -    0     1     0    0    -
+   44  DIVU  000003ea  00000007  RUN        8 0000003ea   00000000    0     1     0    0    -
+   45  DIVU  000003ea  00000007  RUN        6 00000006a   00000002    0     1     0    0    -
+   46  DIVU  000003ea  00000007  RUN        4 00000006a   00000008    0     1     0    0    -
+   47  DIVU  000003ea  00000007  RUN        2 000000016   00000023    0     1     0    0    -
+   48  DIVU  000003ea  00000007  FINISH     0 000000001   0000008f    0     1     0    0    -
+   49  DIVU  000003ea  00000007  DONE       0 000000001   0000008f    0     0     1    1    0000008f (143)
+   50  REMU  000003ea  00000007  IDLE       -         -          -    1     1     0    0    -
+   51  REMU  000003ea  00000007  DONE       0 000000001   0000008f    0     0     1    1    00000001 (1)
+   57  REMU  000003e8  00000007  IDLE       -         -          -    0     1     0    0    -
+   58  REMU  000003e8  00000007  SETUP      -         -          -    0     1     0    0    -
+   59  REMU  000003e8  00000007  RUN        8 0000003e8   00000000    0     1     0    0    -
+   60  REMU  000003e8  00000007  RUN        6 000000068   00000002    0     1     0    0    -
+   61  REMU  000003e8  00000007  RUN        4 000000068   00000008    0     1     0    0    -
+   62  REMU  000003e8  00000007  RUN        2 000000014   00000023    0     1     0    0    -
+   63  REMU  000003e8  00000007  FINISH     0 000000006   0000008e    0     1     0    0    -
+   64  REMU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    00000006 (6)
+   65  DIVU  000003e8  00000007  IDLE       -         -          -    1     1     0    0    -
+   66  DIVU  000003e8  00000007  DONE       0 000000006   0000008e    0     0     1    1    0000008e (142)

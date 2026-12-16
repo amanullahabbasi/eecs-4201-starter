@@ -1,0 +1,94 @@
+Source: mul-high.vcd
+Values sampled at each falling edge of the simulation clock.
+Operands shown are captured at the request cycle and held for display.
+Result is shown only when done=1; earlier result registers are not valid answers.
+
+cycle  op      a         b         state      group partial_product      stall done accept result
+    3  MULH    80000000  80000000  IDLE           -  -                     1     0    0    -
+    4  MULH    80000000  80000000  CALCULATE      0  0000000000000000      1     0    0    -
+    5  MULH    80000000  80000000  CALCULATE      1  0000000000000000      1     0    0    -
+    6  MULH    80000000  80000000  CALCULATE      2  0000000000000000      1     0    0    -
+    7  MULH    80000000  80000000  CALCULATE      3  0000000000000000      1     0    0    -
+    8  MULH    80000000  80000000  CALCULATE      4  0000000000000000      1     0    0    -
+    9  MULH    80000000  80000000  CALCULATE      5  0000000000000000      1     0    0    -
+   10  MULH    80000000  80000000  CALCULATE      6  0000000000000000      1     0    0    -
+   11  MULH    80000000  80000000  CALCULATE      7  0000000000000000      1     0    0    -
+   12  MULH    80000000  80000000  FINISH         7  4000000000000000      1     0    0    -
+   13  MULH    80000000  80000000  RESULT         7  4000000000000000      0     1    1    40000000 (1073741824)
+   16  MULHU   80000000  80000000  IDLE           -  -                     1     0    0    -
+   17  MULHU   80000000  80000000  CALCULATE      0  0000000000000000      1     0    0    -
+   18  MULHU   80000000  80000000  CALCULATE      1  0000000000000000      1     0    0    -
+   19  MULHU   80000000  80000000  CALCULATE      2  0000000000000000      1     0    0    -
+   20  MULHU   80000000  80000000  CALCULATE      3  0000000000000000      1     0    0    -
+   21  MULHU   80000000  80000000  CALCULATE      4  0000000000000000      1     0    0    -
+   22  MULHU   80000000  80000000  CALCULATE      5  0000000000000000      1     0    0    -
+   23  MULHU   80000000  80000000  CALCULATE      6  0000000000000000      1     0    0    -
+   24  MULHU   80000000  80000000  CALCULATE      7  0000000000000000      1     0    0    -
+   25  MULHU   80000000  80000000  FINISH         7  4000000000000000      1     0    0    -
+   26  MULHU   80000000  80000000  RESULT         7  4000000000000000      0     1    1    40000000 (1073741824)
+   28  MULHSU  80000000  80000000  IDLE           -  -                     1     0    0    -
+   29  MULHSU  80000000  80000000  CALCULATE      0  0000000000000000      1     0    0    -
+   30  MULHSU  80000000  80000000  CALCULATE      1  0000000000000000      1     0    0    -
+   31  MULHSU  80000000  80000000  CALCULATE      2  0000000000000000      1     0    0    -
+   32  MULHSU  80000000  80000000  CALCULATE      3  0000000000000000      1     0    0    -
+   33  MULHSU  80000000  80000000  CALCULATE      4  0000000000000000      1     0    0    -
+   34  MULHSU  80000000  80000000  CALCULATE      5  0000000000000000      1     0    0    -
+   35  MULHSU  80000000  80000000  CALCULATE      6  0000000000000000      1     0    0    -
+   36  MULHSU  80000000  80000000  CALCULATE      7  0000000000000000      1     0    0    -
+   37  MULHSU  80000000  80000000  FINISH         7  4000000000000000      1     0    0    -
+   38  MULHSU  80000000  80000000  RESULT         7  4000000000000000      0     1    1    c0000000 (-1073741824)
+   42  MULHU   ffffffff  ffffffff  IDLE           -  -                     1     0    0    -
+   43  MULHU   ffffffff  ffffffff  CALCULATE      0  0000000000000000      1     0    0    -
+   44  MULHU   ffffffff  ffffffff  CALCULATE      1  0000000efffffff1      1     0    0    -
+   45  MULHU   ffffffff  ffffffff  CALCULATE      2  000000feffffff01      1     0    0    -
+   46  MULHU   ffffffff  ffffffff  CALCULATE      3  00000ffefffff001      1     0    0    -
+   47  MULHU   ffffffff  ffffffff  CALCULATE      4  0000fffeffff0001      1     0    0    -
+   48  MULHU   ffffffff  ffffffff  CALCULATE      5  000ffffefff00001      1     0    0    -
+   49  MULHU   ffffffff  ffffffff  CALCULATE      6  00fffffeff000001      1     0    0    -
+   50  MULHU   ffffffff  ffffffff  CALCULATE      7  0ffffffef0000001      1     0    0    -
+   51  MULHU   ffffffff  ffffffff  FINISH         7  fffffffe00000001      1     0    0    -
+   52  MULHU   ffffffff  ffffffff  RESULT         7  fffffffe00000001      0     1    1    fffffffe (-2)
+   55  MULH    ffffffff  ffffffff  IDLE           -  -                     1     0    0    -
+   56  MULH    ffffffff  ffffffff  CALCULATE      0  0000000000000000      1     0    0    -
+   57  MULH    ffffffff  ffffffff  CALCULATE      1  0000000000000001      1     0    0    -
+   58  MULH    ffffffff  ffffffff  CALCULATE      2  0000000000000001      1     0    0    -
+   59  MULH    ffffffff  ffffffff  CALCULATE      3  0000000000000001      1     0    0    -
+   60  MULH    ffffffff  ffffffff  CALCULATE      4  0000000000000001      1     0    0    -
+   61  MULH    ffffffff  ffffffff  CALCULATE      5  0000000000000001      1     0    0    -
+   62  MULH    ffffffff  ffffffff  CALCULATE      6  0000000000000001      1     0    0    -
+   63  MULH    ffffffff  ffffffff  CALCULATE      7  0000000000000001      1     0    0    -
+   64  MULH    ffffffff  ffffffff  FINISH         7  0000000000000001      1     0    0    -
+   65  MULH    ffffffff  ffffffff  RESULT         7  0000000000000001      0     1    1    00000000 (0)
+   67  MUL     ffffffff  ffffffff  IDLE           -  -                     1     0    0    -
+   68  MUL     ffffffff  ffffffff  CALCULATE      0  0000000000000000      1     0    0    -
+   69  MUL     ffffffff  ffffffff  CALCULATE      1  0000000efffffff1      1     0    0    -
+   70  MUL     ffffffff  ffffffff  CALCULATE      2  000000feffffff01      1     0    0    -
+   71  MUL     ffffffff  ffffffff  CALCULATE      3  00000ffefffff001      1     0    0    -
+   72  MUL     ffffffff  ffffffff  CALCULATE      4  0000fffeffff0001      1     0    0    -
+   73  MUL     ffffffff  ffffffff  CALCULATE      5  000ffffefff00001      1     0    0    -
+   74  MUL     ffffffff  ffffffff  CALCULATE      6  00fffffeff000001      1     0    0    -
+   75  MUL     ffffffff  ffffffff  CALCULATE      7  0ffffffef0000001      1     0    0    -
+   76  MUL     ffffffff  ffffffff  FINISH         7  fffffffe00000001      1     0    0    -
+   77  MUL     ffffffff  ffffffff  RESULT         7  fffffffe00000001      0     1    1    00000001 (1)
+   81  MULHSU  ffffffff  00000002  IDLE           -  -                     1     0    0    -
+   82  MULHSU  ffffffff  00000002  CALCULATE      0  0000000000000000      1     0    0    -
+   83  MULHSU  ffffffff  00000002  CALCULATE      1  0000000000000002      1     0    0    -
+   84  MULHSU  ffffffff  00000002  CALCULATE      2  0000000000000002      1     0    0    -
+   85  MULHSU  ffffffff  00000002  CALCULATE      3  0000000000000002      1     0    0    -
+   86  MULHSU  ffffffff  00000002  CALCULATE      4  0000000000000002      1     0    0    -
+   87  MULHSU  ffffffff  00000002  CALCULATE      5  0000000000000002      1     0    0    -
+   88  MULHSU  ffffffff  00000002  CALCULATE      6  0000000000000002      1     0    0    -
+   89  MULHSU  ffffffff  00000002  CALCULATE      7  0000000000000002      1     0    0    -
+   90  MULHSU  ffffffff  00000002  FINISH         7  0000000000000002      1     0    0    -
+   91  MULHSU  ffffffff  00000002  RESULT         7  0000000000000002      0     1    1    ffffffff (-1)
+   93  MULHSU  00000002  ffffffff  IDLE           -  -                     1     0    0    -
+   94  MULHSU  00000002  ffffffff  CALCULATE      0  0000000000000000      1     0    0    -
+   95  MULHSU  00000002  ffffffff  CALCULATE      1  000000000000001e      1     0    0    -
+   96  MULHSU  00000002  ffffffff  CALCULATE      2  00000000000001fe      1     0    0    -
+   97  MULHSU  00000002  ffffffff  CALCULATE      3  0000000000001ffe      1     0    0    -
+   98  MULHSU  00000002  ffffffff  CALCULATE      4  000000000001fffe      1     0    0    -
+   99  MULHSU  00000002  ffffffff  CALCULATE      5  00000000001ffffe      1     0    0    -
+  100  MULHSU  00000002  ffffffff  CALCULATE      6  0000000001fffffe      1     0    0    -
+  101  MULHSU  00000002  ffffffff  CALCULATE      7  000000001ffffffe      1     0    0    -
+  102  MULHSU  00000002  ffffffff  FINISH         7  00000001fffffffe      1     0    0    -
+  103  MULHSU  00000002  ffffffff  RESULT         7  00000001fffffffe      0     1    1    00000001 (1)
