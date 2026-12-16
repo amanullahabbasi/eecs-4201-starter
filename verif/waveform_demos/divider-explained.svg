@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#0b1220"/>
+<text x="70" y="76" fill="#f2f6fc" font-size="42" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Divider: calculate once, reuse the remainder</text>
+<text x="70" y="116" fill="#a8bbd2" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Processor trace: DIVU 1000 ÷ 7 followed by REMU 1000 % 7</text>
+<rect x="52" y="145" width="1496" height="568" rx="20" fill="#111c2e"/>
+<rect x="287" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 4</text>
+<rect x="287" y="230" width="119" height="57" rx="6" fill="#243551" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">IDLE</text>
+<rect x="287" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="337.8" fill="#a8bbd2" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="287" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="287" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="287" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="287" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="346.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="411" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 5</text>
+<rect x="411" y="230" width="119" height="57" rx="6" fill="#243551" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">SETUP</text>
+<rect x="411" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="337.8" fill="#a8bbd2" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="411" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="411" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="411" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="411" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="470.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="535" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 6</text>
+<rect x="535" y="230" width="119" height="57" rx="6" fill="#18596a" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RUN</text>
+<rect x="535" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">8</text>
+<rect x="535" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="535" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x3e8</text>
+<rect x="535" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="535" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="594.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="659" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 7</text>
+<rect x="659" y="230" width="119" height="57" rx="6" fill="#18596a" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RUN</text>
+<rect x="659" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">6</text>
+<rect x="659" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x2</text>
+<rect x="659" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x68</text>
+<rect x="659" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="659" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="718.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="783" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 8</text>
+<rect x="783" y="230" width="119" height="57" rx="6" fill="#18596a" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RUN</text>
+<rect x="783" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">4</text>
+<rect x="783" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x8</text>
+<rect x="783" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x68</text>
+<rect x="783" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="783" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="842.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="907" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 9</text>
+<rect x="907" y="230" width="119" height="57" rx="6" fill="#18596a" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RUN</text>
+<rect x="907" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">2</text>
+<rect x="907" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x23</text>
+<rect x="907" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x14</text>
+<rect x="907" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="907" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="966.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1031" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 10</text>
+<rect x="1031" y="230" width="119" height="57" rx="6" fill="#243551" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">FINISH</text>
+<rect x="1031" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="1031" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x8e</text>
+<rect x="1031" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x6</text>
+<rect x="1031" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1031" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1090.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1155" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 11</text>
+<rect x="1155" y="230" width="119" height="57" rx="6" fill="#36522f" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">DONE</text>
+<rect x="1155" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="1155" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x8e</text>
+<rect x="1155" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x6</text>
+<rect x="1155" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1155" y="588" width="119" height="59" rx="6" fill="#36522f" stroke="#26364f" stroke-width="1"/>
+<text x="1214.5" y="626.0" fill="#ffca6b" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">142</text>
+<rect x="1279" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 12</text>
+<rect x="1279" y="230" width="119" height="57" rx="6" fill="#243551" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">IDLE</text>
+<rect x="1279" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="337.8" fill="#a8bbd2" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1279" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1279" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1279" y="517" width="119" height="54" rx="6" fill="#234a41" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="550.46" fill="#55d6be" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">HIT</text>
+<rect x="1279" y="588" width="119" height="59" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1338.5" y="626.0" fill="#a8bbd2" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1403" y="169" width="119" height="49" rx="6" fill="#21314c" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="199.62" fill="#a8bbd2" font-size="18" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">cycle 13</text>
+<rect x="1403" y="230" width="119" height="57" rx="6" fill="#36522f" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="264.28" fill="#f2f6fc" font-size="17" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">DONE</text>
+<rect x="1403" y="304" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="337.8" fill="#55d6be" font-size="20" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0</text>
+<rect x="1403" y="375" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="408.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x8e</text>
+<rect x="1403" y="446" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="479.46" fill="#f2f6fc" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">0x6</text>
+<rect x="1403" y="517" width="119" height="54" rx="6" fill="#111c2e" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="550.46" fill="#a8bbd2" font-size="19" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">—</text>
+<rect x="1403" y="588" width="119" height="59" rx="6" fill="#36522f" stroke="#26364f" stroke-width="1"/>
+<text x="1462.5" y="626.0" fill="#ffca6b" font-size="25" font-weight="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">6</text>
+<text x="75" y="256" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">State</text>
+<text x="75" y="281" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">divider control</text>
+<text x="75" y="330" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Steps left</text>
+<text x="75" y="355" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">2 decisions/clock</text>
+<text x="75" y="401" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Quotient</text>
+<text x="75" y="426" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">partial value</text>
+<text x="75" y="472" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Remainder</text>
+<text x="75" y="497" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">partial value</text>
+<text x="75" y="543" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Cache hit</text>
+<text x="75" y="568" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">same operands</text>
+<text x="75" y="614" fill="#f2f6fc" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Result</text>
+<text x="75" y="639" fill="#a8bbd2" font-size="15" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">done + accept</text>
+<text x="288" y="688" fill="#58a6ff" font-size="19" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">DIVU request → 4 RUN clocks → answer 142</text>
+<text x="1150" y="688" fill="#55d6be" font-size="19" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">REMU → cached 6</text>
+<rect x="52" y="734" width="1496" height="123" rx="18" fill="#14263d"/>
+<text x="78" y="772" fill="#ffca6b" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1000 = 7 × 142 + 6</text>
+<text x="78" y="801" fill="#f2f6fc" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">The core stalls while DIVU runs. At cycle 11, done and accept release the result.</text>
+<text x="78" y="830" fill="#f2f6fc" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">At cycle 12 the operand cache matches; REMU returns the saved remainder at cycle 13.</text>
+</svg>
