@@ -29,6 +29,10 @@ def read_rows(filename, operations, first, last):
     return rows
 
 
+def decimal_from_hex(value):
+    return "—" if value == "-" else str(int(value, 16))
+
+
 def rect(x, y, width, height, fill, radius=10, stroke=None):
     border = f' stroke="{stroke}" stroke-width="1"' if stroke else ""
     return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
@@ -89,12 +93,10 @@ def divider():
         cell(parts, x, 304, width, 54, row[5] if row[5] != "-" else "—",
              PANEL, TEAL if row[5] != "-" else MUTED, 20)
         cell(parts, x, 375, width, 54,
-             ("0x" + row[7].lstrip("0")) if row[7] not in ("-", "00000000") else
-             ("0" if row[7] == "00000000" else "—"),
+             decimal_from_hex(row[7]),
              PANEL, TEXT, 19)
         cell(parts, x, 446, width, 54,
-             ("0x" + row[6].lstrip("0")) if row[6] not in ("-", "00000000") else
-             ("0" if row[6] == "00000000" else "—"),
+             decimal_from_hex(row[6]),
              PANEL, TEXT, 19)
         event = "HIT" if row[8] == "1" else "—"
         cell(parts, x, 517, width, 54, event,
@@ -126,7 +128,7 @@ def divider():
 def multiplier():
     rows = read_rows("multiplier-trace.txt", {"MULH"}, 3, 13)
     parts = base("Multiplier: eight 4-bit groups, one result",
-                 "Processor trace: signed MULH 0x80000000 × 0x80000000")
+                 "Processor trace: signed MULH −2,147,483,648 × −2,147,483,648")
     first, width, gap = 269, 110, 4
     for cycle in range(3, 14):
         x = first + (cycle - 3) * (width + gap)
@@ -138,15 +140,15 @@ def multiplier():
              TEXT, 15)
         cell(parts, x, 310, width, 58, row[5] if row[5] != "-" else "—",
              PANEL, PURPLE if row[5] != "-" else MUTED, 22)
-        product = "2^62" if row[6] == "4000000000000000" else "0" if row[6] != "-" else "—"
+        product = "4.61×10¹⁸" if row[6] == "4000000000000000" else "0" if row[6] != "-" else "—"
         cell(parts, x, 390, width, 58, product,
-             PANEL, GOLD if product == "2^62" else MUTED, 21)
+             PANEL, GOLD if product == "4.61×10¹⁸" else MUTED, 17)
         cell(parts, x, 470, width, 58, "WAIT" if row[7] == "1" else "GO",
              "#4b3c30" if row[7] == "1" else "#36522f",
              GOLD if row[7] == "1" else TEAL, 19)
-        cell(parts, x, 550, width, 65, "0x40000000" if row[8] == "1" else "—",
+        cell(parts, x, 550, width, 65, "1,073,741,824" if row[8] == "1" else "—",
              "#36522f" if row[8] == "1" else PANEL,
-             GOLD if row[8] == "1" else MUTED, 15)
+             GOLD if row[8] == "1" else MUTED, 12)
     for y, name, note in [
         (230, "State", "multiplier control"),
         (310, "4-bit group", "index 0 through 7"),
@@ -158,8 +160,8 @@ def multiplier():
     parts.append(label(271, 682, "Eight CALCULATE clocks", 19, PURPLE, 700))
     parts.append(label(1180, 682, "FINISH → RESULT", 19, TEAL, 700))
     footer(parts, [
-        "(−2³¹) × (−2³¹) = 2⁶² = 0x4000000000000000",
-        "MULH returns the upper 32 bits: 0x40000000. The other 32 bits are not written.",
+        "(−2,147,483,648) × (−2,147,483,648) = 4,611,686,018,427,387,904",
+        "MULH returns the upper 32 bits: 1,073,741,824. The other 32 bits are not written.",
         "At cycle 13, done and accept are high; the core's stall goes low.",
     ])
     (HERE / "multiplier-explained.svg").write_text("\n".join(parts) + "\n")

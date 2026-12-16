@@ -13,7 +13,7 @@
 [signals_width] 340
 @28
 TOP.top_tb.clk
-@22
+@24
 TOP.top_tb.total_cycles[31:0]
 TOP.top_tb.hut.id_ex_insn[31:0]
 TOP.top_tb.hut.e_mdu1.funct3_i[2:0]
@@ -26,11 +26,11 @@ TOP.top_tb.hut.mdu_accept
 TOP.top_tb.hut.e_mdu1.divider.start_i
 TOP.top_tb.hut.e_mdu1.divider.cache_hit
 TOP.top_tb.hut.e_mdu1.divider.done_o
-@22
+@24
 TOP.top_tb.hut.e_mdu1.result_o[31:0]
 @200
 -
-@22
+@24
 TOP.top_tb.hut.e_mdu1.divider.state_q[2:0]
 TOP.top_tb.hut.e_mdu1.divider.left_q[5:0]
 TOP.top_tb.hut.e_mdu1.divider.rem_q[32:0]

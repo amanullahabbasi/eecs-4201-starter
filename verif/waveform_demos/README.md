@@ -25,6 +25,13 @@ VCDs. They show the same selected cycles with larger labels; they are **not**
 additional simulation measurements. Keep the raw VCD and screenshot available
 if the instructor asks to see the original waveform.
 
+The saved GTKWave layouts display multi-bit signals as **unsigned decimal**.
+The raw VCDs are unchanged. The committed GTKWave PNGs were captured before
+this display change and still show hexadecimal; open the `.gtkw` layouts to
+see decimal values, then use GTKWave's **File → Grab To File** to replace the
+screenshots if needed. For signed results, interpret the 32-bit value using
+two's complement (for example, 4294967154 represents −142).
+
 ## Divider design and testing diagrams
 
 These diagrams explain the RTL and tests. They are drawn from the checked-in
@@ -62,8 +69,8 @@ quotient 142. Cycles 12–13 show `REMU` with the same operands returning cached
 remainder 6. Point out that `1000 = 7 × 142 + 6`.
 
 For the multiplier, show cycles 3–13 for signed `MULH` with both inputs
-`0x80000000`. It processes groups 0–7, finishes the 64-bit product
-`0x4000000000000000`, and returns its upper 32 bits, `0x40000000`, when
+−2,147,483,648. It processes groups 0–7, finishes the 64-bit product
+4,611,686,018,427,387,904, and returns its upper 32 bits, 1,073,741,824, when
 `done` and `accept` are high. The core's stall is low on that result cycle.
 
 ## Open on the EECS lab machine
