@@ -1,155 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1300" viewBox="0 0 2500 1300">
-<defs><marker id="black" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#243746"/></marker><marker id="red" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#bb3f3f"/></marker></defs>
-<rect width="2500" height="1300" fill="white"/>
-<text x="55" y="66" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="700" fill="#17212c">RV32IM FIVE-STAGE PIPELINE — LECTURE-STYLE DATAPATH</text>
-<text x="55" y="104" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#17212c">Based on code/rv_core.sv: RV32M multiply/divide is in EX; ordinary data memory is in MEM.</text>
-<rect x="55" y="150" width="440" height="42" fill="#edf4f7"/>
-<text x="275.0" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">IF · FETCH</text>
-<rect x="525" y="150" width="420" height="42" fill="#edf4f7"/>
-<text x="735.0" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">ID · DECODE</text>
-<rect x="975" y="150" width="820" height="42" fill="#edf4f7"/>
-<text x="1385.0" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">EX · EXECUTE</text>
-<rect x="1825" y="150" width="360" height="42" fill="#edf4f7"/>
-<text x="2005.0" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">MEM · MEMORY</text>
-<rect x="2215" y="150" width="230" height="42" fill="#edf4f7"/>
-<text x="2330.0" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">WB · WRITEBACK</text>
-<path d="M 510,150 L 510,955" fill="none" stroke="#c8d1d8" stroke-width="1" stroke-linejoin="round" stroke-dasharray="9 7"/>
-<path d="M 960,150 L 960,955" fill="none" stroke="#c8d1d8" stroke-width="1" stroke-linejoin="round" stroke-dasharray="9 7"/>
-<path d="M 1810,150 L 1810,955" fill="none" stroke="#c8d1d8" stroke-width="1" stroke-linejoin="round" stroke-dasharray="9 7"/>
-<path d="M 2200,150 L 2200,955" fill="none" stroke="#c8d1d8" stroke-width="1" stroke-linejoin="round" stroke-dasharray="9 7"/>
-<path d="M72,480 L126,502.0 L126,568.0 L72,590 Z" fill="#ffffff" stroke="#17212c" stroke-width="2.5"/>
-<text x="99.0" y="541.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17212c">MUX</text>
-<rect x="150" y="470" width="56" height="125" fill="#e7edf2" stroke="#17212c" stroke-width="2.5"/>
-<text x="178" y="501" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">PC</text>
-<text x="178" y="535" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">pc</text>
-<text x="178" y="580" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#17212c">D│Q</text>
-<rect x="260" y="490" width="90" height="70" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="305.0" y="524" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#17212c">+4</text>
-<rect x="365" y="370" width="108" height="164" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="419.0" y="404" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">IMEM</text>
-<text x="419.0" y="442" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">instruction</text>
-<text x="419.0" y="469" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">memory</text>
-<path d="M 126,535 L 150,535" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 206,515 L 365,435" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 206,545 L 260,525" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 350,525 L 72,525" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 473,440 L 495,440" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="233" y="475" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">pc</text>
-<text x="354" y="552" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">pc+4</text>
-<text x="474" y="425" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">f_insn</text>
-<rect x="505" y="355" width="56" height="405" fill="#e7edf2" stroke="#17212c" stroke-width="2.5"/>
-<text x="533" y="386" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">IF/ID</text>
-<text x="533" y="420" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">pc</text>
-<text x="533" y="447" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">insn</text>
-<text x="533" y="745" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#17212c">D│Q</text>
-<path d="M 206,488 L 230,488 L 230,333 L 505,333 L 505,400" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<rect x="592" y="300" width="135" height="92" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="659.5" y="334" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">decode</text>
-<text x="659.5" y="372" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">fields</text>
-<rect x="612" y="485" width="210" height="190" rx="5" fill="#ffffff" stroke="#17212c" stroke-width="2.5"/>
-<text x="717.0" y="519" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">Register file</text>
-<text x="717.0" y="557" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">read rs1, rs2</text>
-<text x="717.0" y="584" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">write rd</text>
-<text x="717.0" y="611" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">32 × 32 bits</text>
-<rect x="785" y="300" width="125" height="92" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="847.5" y="334" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">IGen</text>
-<text x="847.5" y="372" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">immediate</text>
-<path d="M 561,420 L 592,345" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 561,445 L 612,535" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 561,470 L 785,345" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 727,345 L 785,345" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 822,560 L 965,560" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 822,615 L 965,615" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 910,345 L 947,345 L 947,680 L 965,680" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 561,390 L 965,390" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="825" y="535" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">rs1data / rs2data</text>
-<text x="905" y="665" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">imm</text>
-<rect x="965" y="340" width="56" height="455" fill="#e7edf2" stroke="#17212c" stroke-width="2.5"/>
-<text x="993" y="371" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">ID/EX</text>
-<text x="993" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">pc</text>
-<text x="993" y="432" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">insn</text>
-<text x="993" y="459" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">rs1</text>
-<text x="993" y="486" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">rs2</text>
-<text x="993" y="513" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">imm</text>
-<text x="993" y="540" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">rd</text>
-<text x="993" y="780" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#17212c">D│Q</text>
-<path d="M1055,425 L1120,445.0 L1120,505.0 L1055,525 Z" fill="#ffffff" stroke="#17212c" stroke-width="2.5"/>
-<text x="1087.5" y="481.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17212c">FWD</text>
-<path d="M1055,570 L1120,590.0 L1120,650.0 L1055,670 Z" fill="#ffffff" stroke="#17212c" stroke-width="2.5"/>
-<text x="1087.5" y="626.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17212c">FWD</text>
-<rect x="1190" y="380" width="175" height="185" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="1277.5" y="414" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">ALU</text>
-<text x="1277.5" y="452" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">RV32I ops</text>
-<text x="1277.5" y="479" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">branch compare</text>
-<rect x="1190" y="610" width="225" height="175" rx="5" fill="#fff1dd" stroke="#17212c" stroke-width="2.5"/>
-<text x="1302.5" y="644" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">muldiv_unit</text>
-<text x="1302.5" y="682" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">mul_iter | div_rem_unit</text>
-<text x="1302.5" y="709" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">funct3[2] selects</text>
-<text x="1302.5" y="736" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">done / accept</text>
-<path d="M1520,485 L1592,515.0 L1592,605.0 L1520,635 Z" fill="#fff1dd" stroke="#17212c" stroke-width="2.5"/>
-<text x="1556.0" y="566.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17212c">MUX</text>
-<path d="M 1021,525 L 1055,475" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1021,625 L 1055,620" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1120,475 L 1190,450" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1120,620 L 1190,520" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1120,475 L 1150,475 L 1150,660 L 1190,660" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1120,620 L 1160,620 L 1160,720 L 1190,720" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1365,470 L 1520,530" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1415,690 L 1520,590" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1592,560 L 1670,560" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="1420" y="453" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">alu_res</text>
-<text x="1420" y="672" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">mdu_res</text>
-<text x="1595" y="545" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">e_res</text>
-<rect x="1670" y="340" width="56" height="455" fill="#e7edf2" stroke="#17212c" stroke-width="2.5"/>
-<text x="1698" y="371" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">EX/MEM</text>
-<text x="1698" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">result</text>
-<text x="1698" y="432" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">store</text>
-<text x="1698" y="459" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">rd</text>
-<text x="1698" y="486" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">pc</text>
-<text x="1698" y="780" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#17212c">D│Q</text>
-<rect x="1900" y="440" width="175" height="220" rx="5" fill="#e9f4fa" stroke="#17212c" stroke-width="2.5"/>
-<text x="1987.5" y="474" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">DMEM</text>
-<text x="1987.5" y="512" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">load / store</text>
-<text x="1987.5" y="539" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">memory.sv</text>
-<text x="1987.5" y="566" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">addr: result</text>
-<path d="M 1726,540 L 1900,515" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1726,620 L 1855,620 L 1855,600 L 1900,600" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 2075,520 L 2190,520" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1726,570 L 1760,570 L 1760,700 L 2190,700" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="2085" y="507" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">load_data</text>
-<text x="1975" y="690" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">ex_mem_result</text>
-<rect x="2190" y="340" width="56" height="455" fill="#e7edf2" stroke="#17212c" stroke-width="2.5"/>
-<text x="2218" y="371" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">MEM/WB</text>
-<text x="2218" y="405" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">result</text>
-<text x="2218" y="432" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">load</text>
-<text x="2218" y="459" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">rd</text>
-<text x="2218" y="486" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#17212c">pc</text>
-<text x="2218" y="780" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#17212c">D│Q</text>
-<path d="M2310,490 L2382,522.0 L2382,618.0 L2310,650 Z" fill="#ffffff" stroke="#17212c" stroke-width="2.5"/>
-<text x="2346.0" y="576.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17212c">WB</text>
-<path d="M 2246,530 L 2310,530" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 2246,620 L 2310,620" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 2382,570 L 2430,570 L 2430,925 L 705,925 L 705,675" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="2385" y="551" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17212c">wb_data</text>
-<text x="792" y="909" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">wb_data → register_file write port and EX forwarding</text>
-<path d="M 1726,715 L 1755,715 L 1755,855 L 1035,855 L 1035,495 L 1055,495" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1035,855 L 1035,640 L 1055,640" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 2382,590 L 2400,590 L 2400,895 L 1045,895 L 1045,510 L 1055,510" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<path d="M 1045,895 L 1045,655 L 1055,655" fill="none" stroke="#243746" stroke-width="3" stroke-linejoin="round" marker-end="url(#black)"/>
-<text x="1095" y="840" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17212c">EX/MEM result forwarding</text>
-<path d="M 1592,545 L 1610,545 L 1610,225 L 82,225 L 82,480" fill="none" stroke="#bb3f3f" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#red)"/>
-<text x="690" y="217" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#bb3f3f">branch/jump redirect: e_res → next PC</text>
-<rect x="55" y="1010" width="2390" height="188" rx="5" fill="#fff8f5" stroke="#17212c" stroke-width="2.5"/>
-<text x="1250.0" y="1044" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17212c">CONTROL + PIPELINE HAZARDS</text>
-<text x="1250.0" y="1082" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">control.sv / control_pipeline.sv decode RV32M (x_mdusel) and carry stage controls; forwarding_unit chooses EX operands.</text>
-<text x="1250.0" y="1109" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">stall_flush_logic: mdu_stall = x_mdusel &amp; !mdu_done → hold PC, IF/ID, ID/EX; bubble EX/MEM.</text>
-<text x="1250.0" y="1136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17212c">mdu_accept = mdu_done &amp; exmem_en &amp; !exmem_clear; the MDU holds its answer until accepted.</text>
-<path d="M 177,1010 L 177,590" fill="none" stroke="#bb3f3f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#red)"/>
-<path d="M 533,1010 L 533,760" fill="none" stroke="#bb3f3f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#red)"/>
-<path d="M 993,1010 L 993,795" fill="none" stroke="#bb3f3f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#red)"/>
-<path d="M 1698,1010 L 1698,795" fill="none" stroke="#bb3f3f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#red)"/>
-<path d="M 1310,785 L 1310,955 L 1350,955 L 1350,1010" fill="none" stroke="#bb3f3f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#red)"/>
-<text x="1370" y="947" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#bb3f3f">mdu_done / stall / accept</text>
-<text x="55" y="1250" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#17212c">Black arrows: data path     Red arrows: branch and control     Shaded vertical banks: pipeline registers</text>
-<text x="55" y="1278" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#17212c">Schematic abstracts bus widths and minor control wires; it follows the checked-in RTL and does not include a store buffer.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1300" viewBox="0 0 2700 1300">
+<defs><marker id="data" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#263c49"/></marker><marker id="control" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b84242"/></marker></defs>
+<rect width="2700" height="1300" fill="white"/>
+<text x="55" y="65" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="35" font-weight="700" fill="#17232d">RV32IM FIVE-STAGE PIPELINE — HARDWARE DATAPATH</text>
+<text x="55" y="105" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="400" fill="#17232d">Lecture-style view of the actual core: RV32M hardware is in execute; there is no store buffer.</text>
+<rect x="55" y="145" width="510" height="48" fill="#eaf3f8"/>
+<text x="310.0" y="177" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">IF · FETCH</text>
+<rect x="595" y="145" width="400" height="48" fill="#eaf3f8"/>
+<text x="795.0" y="177" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">ID · DECODE</text>
+<rect x="1025" y="145" width="920" height="48" fill="#eaf3f8"/>
+<text x="1485.0" y="177" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">EX · EXECUTE</text>
+<rect x="1975" y="145" width="370" height="48" fill="#eaf3f8"/>
+<text x="2160.0" y="177" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">MEM · MEMORY</text>
+<rect x="2375" y="145" width="265" height="48" fill="#eaf3f8"/>
+<text x="2507.5" y="177" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">WB · WRITEBACK</text>
+<path d="M65,485 L130,510 L130,570 L65,595 Z" fill="white" stroke="#17232d" stroke-width="2.5"/>
+<text x="97.5" y="547.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">PC</text>
+<rect x="165" y="475" width="90" height="130" rx="5" fill="#e1ebf2" stroke="#17232d" stroke-width="2.5"/>
+<text x="210.0" y="512" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#17232d">PC</text>
+<text x="210.0" y="553" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">pc_q</text>
+<rect x="325" y="470" width="145" height="145" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="397.5" y="507" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#17232d">IMEM</text>
+<text x="397.5" y="548" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">instruction</text>
+<text x="397.5" y="577" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">fetch</text>
+<rect x="500" y="415" width="70" height="255" fill="#e1ebf2" stroke="#17232d" stroke-width="2.5"/>
+<text x="535" y="451" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17232d">IF/ID</text>
+<text x="535" y="490" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">pc</text>
+<text x="535" y="523" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">insn</text>
+<text x="535" y="650" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#17232d">D │ Q</text>
+<rect x="655" y="470" width="175" height="170" rx="5" fill="white" stroke="#17232d" stroke-width="2.5"/>
+<text x="742.5" y="507" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">Register file</text>
+<text x="742.5" y="548" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">read rs1, rs2</text>
+<text x="742.5" y="577" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">write rd</text>
+<rect x="970" y="415" width="70" height="255" fill="#e1ebf2" stroke="#17232d" stroke-width="2.5"/>
+<text x="1005" y="451" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17232d">ID/EX</text>
+<text x="1005" y="490" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">pc</text>
+<text x="1005" y="523" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">insn</text>
+<text x="1005" y="556" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">rs1/2</text>
+<text x="1005" y="589" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">imm</text>
+<text x="1005" y="622" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">rd</text>
+<text x="1005" y="650" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#17232d">D │ Q</text>
+<path d="M1125,475 L1195,500 L1195,605 L1125,630 Z" fill="white" stroke="#17232d" stroke-width="2.5"/>
+<text x="1160.0" y="559.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">FWD</text>
+<rect x="1405" y="370" width="205" height="150" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="1507.5" y="407" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#17232d">ALU</text>
+<text x="1507.5" y="448" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">RV32I / branch</text>
+<rect x="1405" y="610" width="235" height="160" rx="5" fill="#fff0db" stroke="#17232d" stroke-width="2.5"/>
+<text x="1522.5" y="647" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#17232d">muldiv_unit</text>
+<text x="1522.5" y="688" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">mul_iter + divider</text>
+<text x="1522.5" y="717" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">done / accept</text>
+<path d="M1770,495 L1845,520 L1845,620 L1770,645 Z" fill="white" stroke="#17232d" stroke-width="2.5"/>
+<text x="1807.5" y="577.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">e_res</text>
+<rect x="1900" y="415" width="70" height="255" fill="#e1ebf2" stroke="#17232d" stroke-width="2.5"/>
+<text x="1935" y="451" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17232d">EX/MEM</text>
+<text x="1935" y="490" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">result</text>
+<text x="1935" y="523" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">store</text>
+<text x="1935" y="556" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">rd</text>
+<text x="1935" y="650" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#17232d">D │ Q</text>
+<rect x="2090" y="470" width="175" height="170" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="2177.5" y="507" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#17232d">DMEM</text>
+<text x="2177.5" y="548" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">load / store</text>
+<text x="2177.5" y="577" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">memory.sv</text>
+<rect x="2315" y="415" width="70" height="255" fill="#e1ebf2" stroke="#17232d" stroke-width="2.5"/>
+<text x="2350" y="451" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#17232d">MEM/WB</text>
+<text x="2350" y="490" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">result</text>
+<text x="2350" y="523" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">load</text>
+<text x="2350" y="556" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#17232d">rd</text>
+<text x="2350" y="650" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#17232d">D │ Q</text>
+<path d="M2515,495 L2590,520 L2590,620 L2515,645 Z" fill="white" stroke="#17232d" stroke-width="2.5"/>
+<text x="2552.5" y="577.0" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">WB</text>
+<rect x="275" y="265" width="105" height="75" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="327.5" y="302" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#17232d">+4</text>
+<path d="M 130,540 L 165,540" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 255,540 L 325,540" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 470,540 L 500,540" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 255,500 L 285,500 L 285,375 L 327,375 L 327,340" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 275,303 L 105,303 L 105,485" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="300" y="450" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17232d">pc</text>
+<text x="120" y="290" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17232d">pc+4</text>
+<rect x="600" y="270" width="130" height="82" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="665.0" y="307" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#17232d">Decode</text>
+<text x="665.0" y="348" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">opcode / rd</text>
+<rect x="805" y="270" width="110" height="82" rx="5" fill="#eaf3f8" stroke="#17232d" stroke-width="2.5"/>
+<text x="860.0" y="307" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#17232d">IGen</text>
+<text x="860.0" y="348" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">imm</text>
+<path d="M 570,470 L 600,315" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 570,555 L 655,555" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 730,315 L 805,315" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 830,555 L 970,555" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 915,315 L 940,315 L 940,380 L 1005,380 L 1005,415" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 570,440 L 585,440 L 585,385 L 1005,385 L 1005,415" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="848" y="537" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17232d">rs1 / rs2 data</text>
+<path d="M 1040,540 L 1125,540" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1195,530 L 1320,530 L 1320,440 L 1405,440" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1195,575 L 1340,575 L 1340,685 L 1405,685" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1610,445 L 1695,445 L 1695,535 L 1770,535" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1640,685 L 1695,685 L 1695,605 L 1770,605" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1845,570 L 1900,570" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="1655" y="428" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17232d">alu_res</text>
+<text x="1655" y="675" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#17232d">mdu_res</text>
+<path d="M 1970,520 L 2090,520" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 2265,535 L 2315,535" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 1970,610 L 2025,610 L 2025,690 L 2280,690 L 2280,610 L 2315,610" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 2385,535 L 2515,535" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 2385,610 L 2515,610" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M 2590,570 L 2640,570" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="2595" y="542" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">wb_data</text>
+<path d="M 1970,635 L 2000,635 L 2000,805 L 1085,805 L 1085,605 L 1125,605" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="1390" y="795" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">EX/MEM result forwarding</text>
+<path d="M 2590,600 L 2620,600 L 2620,865 L 1095,865 L 1095,625 L 1125,625" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="1510" y="855" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">MEM/WB / wb_data forwarding</text>
+<path d="M 2620,865 L 740,865 L 740,640" fill="none" stroke="#263c49" stroke-width="3" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="745" y="849" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#17232d">register-file writeback</text>
+<path d="M 1845,570 L 1865,570 L 1865,225 L 80,225 L 80,485" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" marker-end="url(#control)"/>
+<text x="580" y="215" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#b84242">jump / taken branch: e_res selects next PC</text>
+<rect x="55" y="1000" width="2585" height="190" rx="5" fill="#fff8f5" stroke="#17232d" stroke-width="2.5"/>
+<text x="1347.5" y="1037" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#17232d">CONTROL AND PIPELINE HAZARDS</text>
+<text x="1347.5" y="1078" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">control.sv + control_pipeline.sv carry x_mdusel and the other stage control bits.</text>
+<text x="1347.5" y="1107" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">mdu_stall = x_mdusel &amp; !mdu_done: hold PC, IF/ID, ID/EX; clear EX/MEM while execute waits.</text>
+<text x="1347.5" y="1136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#17232d">On done, exmem_en &amp; !exmem_clear allow the result in; mdu_accept acknowledges it to muldiv_unit.</text>
+<path d="M 100,1000 L 100,595" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#control)"/>
+<path d="M 535,1000 L 535,670" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#control)"/>
+<path d="M 1005,1000 L 1005,670" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#control)"/>
+<path d="M 1935,1000 L 1935,670" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#control)"/>
+<path d="M 1520,770 L 1520,955 L 1550,955 L 1550,1000" fill="none" stroke="#b84242" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#control)"/>
+<text x="1557" y="946" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#b84242">done / accept / stall</text>
+<text x="55" y="1245" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#17232d">Solid dark lines = data      Dashed red lines = control      Shaded narrow blocks = clocked pipeline registers</text>
+<text x="55" y="1277" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#17232d">This is a readable RTL schematic; grouped buses and minor control wires are intentionally simplified.</text>
 </svg>
