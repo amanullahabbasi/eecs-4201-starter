@@ -1,8 +1,13 @@
 # Divider application tests
 
-These four small RV32IM programs check the divider in a working processor,
+These six small RV32IM programs check the divider in a working processor,
 including branches, data dependencies, stalls, and register writeback.
 
+- `paired-division`: checks quotient and remainder for the same operands,
+  signed inputs, and a changed operand pair. It exercises result reuse and
+  cache replacement.
+- `exact-division`: checks several exact multiples of 3 and a near-multiple.
+  It exercises the early zero-remainder exit and guards against a false exit.
 - `prime-check`: trial division identifies 29 as prime and 35 as composite,
   finding its factor 5. It repeatedly uses `REMU` in two loops.
 - `scale-average`: calculates 73 / 5 as quotient 14, remainder 3, and rounded
@@ -23,11 +28,17 @@ Regenerate the `.x` images after editing the readable `.txt` programs:
 python3 verif/tests/divider_apps/assemble.py
 ```
 
-Run all four from the repository root (requires Verilator):
+Run all six from the repository root (requires Verilator):
 
 ```sh
 make sim TEST_DIR=divider_apps -C verif
 ```
 
-For an individual test, add `TEST=power-two-scale`, `TEST=prime-check`,
-`TEST=scale-average`, or `TEST=gcd-euclid` to the command.
+For an individual test, add `TEST=paired-division`, `TEST=exact-division`,
+`TEST=power-two-scale`, `TEST=prime-check`, `TEST=scale-average`, or
+`TEST=gcd-euclid` to the command.
+
+The [test strategy diagram](../../waveform_demos/divider-test-strategy.svg)
+explains the direct divider testbench. The
+[program test diagram](../../waveform_demos/divider-program-tests.svg) maps
+these six programs to the architectural feature each tests.

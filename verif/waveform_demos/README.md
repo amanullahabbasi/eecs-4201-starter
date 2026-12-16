@@ -25,6 +25,25 @@ VCDs. They show the same selected cycles with larger labels; they are **not**
 additional simulation measurements. Keep the raw VCD and screenshot available
 if the instructor asks to see the original waveform.
 
+## Divider design and testing diagrams
+
+These diagrams explain the RTL and tests. They are drawn from the checked-in
+source files, not extra simulation runs or measured waveforms.
+
+| Diagram | Use it to explain |
+| --- | --- |
+| [Divider control flow](divider-control-flow.svg) ([PNG](divider-control-flow.png)) | Request, cache and fast paths, RUN loop, result delivery, and wrapper handshake. |
+| [1000 / 7 walkthrough](divider-run-example.svg) ([PNG](divider-run-example.png)) | The two compare/subtract decisions made per RUN clock. |
+| [Divider test strategy](divider-test-strategy.svg) ([PNG](divider-test-strategy.png)) | Arithmetic oracle, latency checks, boundaries, coverage, reset, and handshake. |
+| [Six processor programs](divider-program-tests.svg) ([PNG](divider-program-tests.png)) | Each application and the feature or pipeline behavior it exercises. |
+
+The design diagrams can be regenerated with `python3 make_divider_design.py`.
+The test diagrams can be regenerated with `python3 make_divider_tests.py`.
+The test diagram cites the recorded 32-bit result of 16,303 arithmetic cases
+and 528/528 operand-length pairs in `DIVIDER_ARCHITECTURE.md`; generating the
+diagram itself does not rerun those tests. The optional 8-bit exhaustive mode
+is a separate testbench setting.
+
 For the divider, show cycles 4–11 for `DIVU 1000, 7`: four `RUN` clocks reduce
 the remaining decision count from 8 to 0, then `done` and `accept` deliver
 quotient 142. Cycles 12–13 show `REMU` with the same operands returning cached

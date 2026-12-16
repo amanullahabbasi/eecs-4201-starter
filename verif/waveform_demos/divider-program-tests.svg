@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7189a7"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1260" rx="0" fill="#0a1221" stroke="#0a1221" stroke-width="2"/>
+<text x="65" y="68" fill="#f4f8ff" font-size="43" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Six processor programs — what each one proves</text>
+<text x="65" y="109" fill="#abc1d9" font-size="22" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">These execute RV32IM instructions on the complete five-stage core, not just the divider module.</text>
+<rect x="65" y="153" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="81" y="169" width="8" height="213" rx="4" fill="#c0aeff" stroke="#c0aeff" stroke-width="2"/>
+<text x="108" y="201" fill="#c0aeff" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">paired-division</text>
+<text x="108" y="248" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="108" y="281" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1000/7 → q=142, r=6; −1000/7 → −142, −6.</text>
+<text x="108" y="328" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="108" y="361" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Cache reuse, signedness key, and replacement.</text>
+<rect x="925" y="153" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="941" y="169" width="8" height="213" rx="4" fill="#91e6a3" stroke="#91e6a3" stroke-width="2"/>
+<text x="968" y="201" fill="#91e6a3" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">exact-division</text>
+<text x="968" y="248" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="968" y="281" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Different multiples of 3 plus a near-multiple.</text>
+<text x="968" y="328" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="968" y="361" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Early zero-remainder exit without a false exit.</text>
+<rect x="65" y="428" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="81" y="444" width="8" height="213" rx="4" fill="#ffc46b" stroke="#ffc46b" stroke-width="2"/>
+<text x="108" y="476" fill="#ffc46b" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">power-two-scale</text>
+<text x="108" y="523" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="108" y="556" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1023/8 → 127 r7; −1023/8 → −127 r−7.</text>
+<text x="108" y="603" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="108" y="636" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Shift/mask fast path and signed correction.</text>
+<rect x="925" y="428" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="941" y="444" width="8" height="213" rx="4" fill="#6bb7ff" stroke="#6bb7ff" stroke-width="2"/>
+<text x="968" y="476" fill="#6bb7ff" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">scale-average</text>
+<text x="968" y="523" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="968" y="556" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">73/5 → 14 r3; −1234/10 → −123 r−4.</text>
+<text x="968" y="603" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="968" y="636" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Realistic quotient/remainder use and sign handling.</text>
+<rect x="65" y="703" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="81" y="719" width="8" height="213" rx="4" fill="#69dfd0" stroke="#69dfd0" stroke-width="2"/>
+<text x="108" y="751" fill="#69dfd0" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">prime-check</text>
+<text x="108" y="798" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="108" y="831" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">29 is prime; 35 has factor 5.</text>
+<text x="108" y="878" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="108" y="911" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Repeated REMU inside loops and branches.</text>
+<rect x="925" y="703" width="810" height="245" rx="16" fill="#1b3049" stroke="#3a5572" stroke-width="2"/>
+<rect x="941" y="719" width="8" height="213" rx="4" fill="#c0aeff" stroke="#c0aeff" stroke-width="2"/>
+<text x="968" y="751" fill="#c0aeff" font-size="27" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">gcd-euclid</text>
+<text x="968" y="798" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Program checks</text>
+<text x="968" y="831" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">gcd(48,18)=6; gcd(1071,462)=21.</text>
+<text x="968" y="878" fill="#abc1d9" font-size="17" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why it matters</text>
+<text x="968" y="911" fill="#f4f8ff" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Dependent remainders, forwarding, and stalls.</text>
+<rect x="65" y="995" width="1670" height="204" rx="16" fill="#1d3d3d" stroke="#3f9f93" stroke-width="2"/>
+<text x="91" y="1039" fill="#91e6a3" font-size="25" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">How a program passes</text>
+<text x="91" y="1077" fill="#f4f8ff" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Each .txt assembly program branches to fail on a wrong answer, then sets x1=1 and executes ECALL.</text>
+<text x="91" y="1113" fill="#f4f8ff" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">top_tb prints Test Passed only if x1 is 1; it also reports total cycles, stalls, squashes, and CPI.</text>
+<text x="91" y="1150" fill="#abc1d9" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">A separate C example (division.c) checks compiler-generated DIV and REM for 73/5 on the same core.</text>
+<text x="65" y="1231" fill="#abc1d9" font-size="19" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">The six programs highlight feature use; broader RV32I and pipeline regressions check that existing instructions still work.</text>
+</svg>

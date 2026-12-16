@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1230" viewBox="0 0 1800 1230">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7189a7"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1230" rx="0" fill="#0a1221" stroke="#0a1221" stroke-width="2"/>
+<text x="65" y="68" fill="#f4f8ff" font-size="43" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Divider verification — from arithmetic to programs</text>
+<text x="65" y="109" fill="#abc1d9" font-size="22" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Each layer checks a different failure mode; a passing unit test alone does not prove pipeline integration.</text>
+<rect x="65" y="154" width="515" height="157" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="78" y="168" width="7" height="129" rx="3" fill="#6bb7ff" stroke="#6bb7ff" stroke-width="2"/>
+<text x="99" y="189" fill="#6bb7ff" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1  Drive the unit</text>
+<text x="99" y="218" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">div_rem_unit_tb sets a, b, funct3, start,</text>
+<text x="99" y="242" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">accept, and reset directly at clock edges.</text>
+<text x="99" y="266" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">It waits for done, with a timeout guard.</text>
+<rect x="642" y="154" width="515" height="157" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="655" y="168" width="7" height="129" rx="3" fill="#c0aeff" stroke="#c0aeff" stroke-width="2"/>
+<text x="676" y="189" fill="#c0aeff" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">2  Compute expected behavior</text>
+<text x="676" y="218" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Arithmetic oracle uses / and % plus RV32M</text>
+<text x="676" y="242" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">zero-divisor and overflow definitions.</text>
+<text x="676" y="266" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">A separate model predicts clock occupancy.</text>
+<rect x="1219" y="154" width="515" height="157" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="1232" y="168" width="7" height="129" rx="3" fill="#91e6a3" stroke="#91e6a3" stroke-width="2"/>
+<text x="1253" y="189" fill="#91e6a3" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">3  Compare and fail visibly</text>
+<text x="1253" y="218" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Check result, exact latency, and protocol.</text>
+<text x="1253" y="242" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Any error calls $fatal; success prints TB PASS.</text>
+<text x="1253" y="266" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Coverage counts record tested length pairs.</text>
+<path d="M 580,233 L 642,233" fill="none" stroke="#7189a7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 1157,233 L 1219,233" fill="none" stroke="#7189a7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="65" y="356" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="78" y="370" width="7" height="176" rx="3" fill="#6bb7ff" stroke="#6bb7ff" stroke-width="2"/>
+<text x="99" y="391" fill="#6bb7ff" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Directed corner values</text>
+<text x="99" y="420" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">16 operands × 16 operands × 4 ops = 1,024.</text>
+<text x="99" y="444" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Zero divisor, INT_MIN/−1, and ± operands.</text>
+<text x="99" y="468" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Small dividends and largest 32-bit values.</text>
+<text x="99" y="492" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: catches RV32M edge and sign rules.</text>
+<rect x="642" y="356" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="655" y="370" width="7" height="176" rx="3" fill="#69dfd0" stroke="#69dfd0" stroke-width="2"/>
+<text x="676" y="391" fill="#69dfd0" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Alignment coverage</text>
+<text x="676" y="420" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Every 0–32-bit length pair; two samples,</text>
+<text x="676" y="444" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">all four ops. Checks 528/528 valid pairs.</text>
+<text x="676" y="468" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: exposes CLZ and odd-step errors.</text>
+<rect x="1219" y="356" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="1232" y="370" width="7" height="176" rx="3" fill="#ffc46b" stroke="#ffc46b" stroke-width="2"/>
+<text x="1253" y="391" fill="#ffc46b" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Structured arithmetic</text>
+<text x="1253" y="420" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Exact multiples, one below, one above,</text>
+<text x="1253" y="444" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">and power-of-two divisors.</text>
+<text x="1253" y="468" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: early exit and fast-path boundaries.</text>
+<rect x="65" y="606" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="78" y="620" width="7" height="176" rx="3" fill="#c0aeff" stroke="#c0aeff" stroke-width="2"/>
+<text x="99" y="641" fill="#c0aeff" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Random raw operands</text>
+<text x="99" y="670" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">1,500 input patterns, cycling four opcodes.</text>
+<text x="99" y="694" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Requests run back-to-back.</text>
+<text x="99" y="718" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: catches combinations we did not hand-pick.</text>
+<rect x="642" y="606" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="655" y="620" width="7" height="176" rx="3" fill="#91e6a3" stroke="#91e6a3" stroke-width="2"/>
+<text x="676" y="641" fill="#91e6a3" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Interface and reset</text>
+<text x="676" y="670" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Hold result with accept=0; keep start high;</text>
+<text x="676" y="694" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">try invalid funct3; reset during RUN.</text>
+<text x="676" y="718" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: no dropped or duplicate answers.</text>
+<rect x="1219" y="606" width="515" height="204" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="1232" y="620" width="7" height="176" rx="3" fill="#6bb7ff" stroke="#6bb7ff" stroke-width="2"/>
+<text x="1253" y="641" fill="#6bb7ff" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Optional exhaustive mode</text>
+<text x="1253" y="670" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">WIDTH=8: all 256 × 256 operand pairs</text>
+<text x="1253" y="694" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">for DIV, DIVU, REM, and REMU.</text>
+<text x="1253" y="718" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Why: complete small-width arithmetic sweep.</text>
+<rect x="65" y="856" width="1669" height="140" rx="15" fill="#1b3049" stroke="#38506a" stroke-width="2"/>
+<rect x="78" y="870" width="7" height="112" rx="3" fill="#69dfd0" stroke="#69dfd0" stroke-width="2"/>
+<text x="99" y="891" fill="#69dfd0" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Wrapper handshake test  ·  muldiv_handshake_tb</text>
+<text x="99" y="920" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Run MUL 13×7=91, DIVU 1000÷7=142, then cached REMU 1000%7=6 through muldiv_unit.</text>
+<text x="99" y="944" fill="#f4f8ff" font-size="18" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">With accept held low for four clocks, done and result must stay stable; 33 checks were recorded.</text>
+<rect x="65" y="1035" width="1669" height="141" rx="16" fill="#1d3d3d" stroke="#3f9f93" stroke-width="2"/>
+<text x="91" y="1077" fill="#91e6a3" font-size="22" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">32-bit default run: 16,303 arithmetic cases · 528/528 length pairs · zero errors in the recorded result</text>
+<text x="91" y="1115" fill="#f4f8ff" font-size="21" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">The 8-bit exhaustive setting is an additional mode; it is not part of the 16,303 default cases.</text>
+<text x="91" y="1152" fill="#abc1d9" font-size="20" font-weight="500" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Unit results verify the divider itself; processor programs on the next page verify decode, stalls, forwarding, and writeback.</text>
+</svg>
