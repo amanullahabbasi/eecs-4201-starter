@@ -38,10 +38,13 @@ source files, not extra simulation runs or measured waveforms.
 | [Six processor programs](divider-program-tests.svg) ([PNG](divider-program-tests.png)) | Each application and the feature or pipeline behavior it exercises. |
 | [Five-stage core datapath](rv32im-core-datapath.svg) ([PNG](rv32im-core-datapath.png)) | Where execute, the MDU wrapper, stalls, forwarding, and writeback fit in the processor. |
 | [Divider hardware datapath](divider-hardware-datapath.svg) ([PNG](divider-hardware-datapath.png)) | The saved operands, alignment logic, working registers, two compare/subtract stages, result buffer, and output register. |
+| [Lecture-style RV32IM schematic](rv32im-lecture-schematic.svg) ([PNG](rv32im-lecture-schematic.png)) | A circuit-style five-stage drawing with pipeline registers, muxes, register file, ALU, MDU, memory, feedback buses, and control wires. Use this when asked for a lecture-style datapath. |
 
 The design diagrams can be regenerated with `python3 make_divider_design.py`.
 The test diagrams can be regenerated with `python3 make_divider_tests.py`.
 The datapath diagrams can be regenerated with `python3 make_datapaths.py`.
+The circuit-style schematic can be regenerated with
+`python3 make_lecture_schematic.py`.
 For the oral explanation, show the core datapath first, then zoom into the
 divider hardware datapath. The blue blocks are clocked storage; the orange
 blocks are arithmetic between clock edges. The divider's two orange RUN
