@@ -193,7 +193,7 @@ tb-%: $(SIM_DIR)
 		-o V$*
 	
 	@echo "Executing simulation..."
-	$(OBJ_DIR)_$*/V$*
+	$(OBJ_DIR)_$*/V$* $(TB_ARGS)
 	
 	@for vcd in $*.vcd dump.vcd wave.vcd; do \
 		if [ -f "$$vcd" ]; then \

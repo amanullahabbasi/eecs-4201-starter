@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<rect x="0" y="0" width="1600" height="980" rx="0" fill="#0b1422" stroke="#0b1422" stroke-width="2"/>
+<text x="54" y="67" fill="#f0f5fc" font-size="43" font-weight="700" font-family="Arial,Helvetica,sans-serif">RV32IM divider: four ways to demonstrate it</text>
+<text x="56" y="105" fill="#b9c9da" font-size="23" font-weight="400" font-family="Arial,Helvetica,sans-serif">The direct test drives the divider; programs drive the entire five-stage processor.</text>
+<rect x="52" y="145" width="730" height="225" rx="16" fill="#172438" stroke="#32475f" stroke-width="2"/>
+<rect x="74" y="164" width="49" height="39" rx="9" fill="#62d7b3" stroke="#62d7b3" stroke-width="2"/>
+<text x="89" y="192" fill="#07121f" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">1</text>
+<text x="138" y="194" fill="#f0f5fc" font-size="27" font-weight="700" font-family="Arial,Helvetica,sans-serif">Type your own numbers</text>
+<text x="79" y="239" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">make -C verif tb-div_rem_live_tb</text>
+<text x="79" y="265" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">TB_ARGS='+OP=DIV +A=50 +B=0'</text>
+<text x="79" y="306" fill="#b9c9da" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif">div_rem_live_tb.sv → div_rem_unit.sv → expected RV32M answer</text>
+<text x="79" y="343" fill="#62d7b3" font-size="20" font-weight="700" font-family="Arial,Helvetica,sans-serif">Prints answer, execute-stage clocks, and TB PASS</text>
+<rect x="818" y="145" width="730" height="225" rx="16" fill="#172438" stroke="#32475f" stroke-width="2"/>
+<rect x="840" y="164" width="49" height="39" rx="9" fill="#80b8ff" stroke="#80b8ff" stroke-width="2"/>
+<text x="855" y="192" fill="#07121f" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">2</text>
+<text x="904" y="194" fill="#f0f5fc" font-size="27" font-weight="700" font-family="Arial,Helvetica,sans-serif">Run the complete unit test</text>
+<text x="845" y="239" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">make -C verif tb-div_rem_unit_tb</text>
+<text x="845" y="306" fill="#b9c9da" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif">Directed, randomized, length-pair, latency, and handshake checks</text>
+<text x="845" y="343" fill="#80b8ff" font-size="20" font-weight="700" font-family="Arial,Helvetica,sans-serif">Prints case count, coverage, errors, and TB PASS</text>
+<rect x="52" y="395" width="730" height="225" rx="16" fill="#172438" stroke="#32475f" stroke-width="2"/>
+<rect x="74" y="414" width="49" height="39" rx="9" fill="#ffc977" stroke="#ffc977" stroke-width="2"/>
+<text x="89" y="442" fill="#07121f" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">3</text>
+<text x="138" y="444" fill="#f0f5fc" font-size="27" font-weight="700" font-family="Arial,Helvetica,sans-serif">Run processor applications</text>
+<text x="79" y="489" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">make -C verif sim TEST_DIR=divider_apps</text>
+<text x="79" y="515" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">TEST=paired-division</text>
+<text x="79" y="556" fill="#b9c9da" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif">.x program → top_tb → RV32IM core → divider wrapper</text>
+<text x="79" y="593" fill="#ffc977" font-size="20" font-weight="700" font-family="Arial,Helvetica,sans-serif">Prints Test Passed, cycles, stalls, squashes, CPI</text>
+<rect x="818" y="395" width="730" height="225" rx="16" fill="#172438" stroke="#32475f" stroke-width="2"/>
+<rect x="840" y="414" width="49" height="39" rx="9" fill="#c8a5ff" stroke="#c8a5ff" stroke-width="2"/>
+<text x="855" y="442" fill="#07121f" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">4</text>
+<text x="904" y="444" fill="#f0f5fc" font-size="27" font-weight="700" font-family="Arial,Helvetica,sans-serif">Run a new C program</text>
+<text x="845" y="489" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">python3 verif/run_c.py path/to/program.c</text>
+<text x="845" y="515" fill="#9ed5ff" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace">--expected 1</text>
+<text x="845" y="556" fill="#b9c9da" font-size="19" font-weight="400" font-family="Arial,Helvetica,sans-serif">RV32IM GCC → .x image → same top_tb and processor</text>
+<text x="845" y="593" fill="#c8a5ff" font-size="20" font-weight="700" font-family="Arial,Helvetica,sans-serif">Use normal C arithmetic; C divide-by-zero is undefined</text>
+<rect x="52" y="651" width="1496" height="278" rx="16" fill="#14283a" stroke="#48657d" stroke-width="2"/>
+<text x="80" y="696" fill="#f0f5fc" font-size="29" font-weight="700" font-family="Arial,Helvetica,sans-serif">Special-case handling inside div_rem_unit.sv</text>
+<text x="80" y="729" fill="#b9c9da" font-size="20" font-weight="400" font-family="Arial,Helvetica,sans-serif">These results follow RV32M bit patterns; division by zero does not trap.</text>
+<rect x="76" y="752" width="680" height="146" rx="16" fill="#1a3042" stroke="#32475f" stroke-width="2"/>
+<text x="97" y="788" fill="#62d7b3" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">Dividend 50, divisor 0</text>
+<text x="98" y="823" fill="#f0f5fc" font-size="21" font-weight="400" font-family="Menlo,Consolas,monospace">DIV  →  −1       DIVU  →  4,294,967,295</text>
+<text x="98" y="861" fill="#f0f5fc" font-size="21" font-weight="400" font-family="Menlo,Consolas,monospace">REM  →  50       REMU  →  50</text>
+<rect x="781" y="752" width="741" height="146" rx="16" fill="#1a3042" stroke="#32475f" stroke-width="2"/>
+<text x="802" y="788" fill="#ffc977" font-size="24" font-weight="700" font-family="Arial,Helvetica,sans-serif">Signed overflow: −2,147,483,648 ÷ −1</text>
+<text x="802" y="823" fill="#f0f5fc" font-size="21" font-weight="400" font-family="Menlo,Consolas,monospace">DIV  →  −2,147,483,648</text>
+<text x="802" y="861" fill="#f0f5fc" font-size="21" font-weight="400" font-family="Menlo,Consolas,monospace">REM  →  0    (DIVU/REMU are unsigned)</text>
+<text x="54" y="955" fill="#92a9bf" font-size="18" font-weight="400" font-family="Arial,Helvetica,sans-serif">Run from the repository root. For repeated inputs, reuse verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb.</text>
+</svg>

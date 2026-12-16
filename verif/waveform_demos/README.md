@@ -1,5 +1,9 @@
 # Separate RV32M waveforms for the Stage 4 demo
 
+For live commands, arbitrary operands, and the special-case answer chart, see
+[Divider demo commands](../DIVIDER_DEMO_COMMANDS.md) and the
+[divider demo flow](divider-demo-flow.svg).
+
 These are two **raw Verilator VCD recordings** from passing processor-level
 programs. The `.gtkw` files select useful signals in GTKWave. The text traces
 are readable summaries sampled from those same VCDs, not separate test results.
