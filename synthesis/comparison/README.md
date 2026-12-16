@@ -8,6 +8,23 @@ The three images in this folder are the underlying evidence:
 - [Latest Stage 4 area and timing summary](stage4-summary.png).
 - [Latest Stage 4 timing detail](stage4-timing-detail.png).
 
+For a beginner-friendly explanation, use
+[Synthesis explained](synthesis-explained.svg) ([PNG](synthesis-explained.png)).
+It shows the RTL-to-cell-to-timing flow, the measured whole-core comparison,
+WNS/TNS, and the limits of what the reports prove. The companion
+[divider architecture trade-offs](divider-architecture-tradeoffs.svg)
+([PNG](divider-architecture-tradeoffs.png)) shows the benefit and hardware cost
+of each divider feature, along with an **older** STEPS sweep. That sweep used
+ABC delay estimates and must not be presented as the latest OpenSTA timing.
+Both explanatory diagrams can be regenerated with
+`python3 synthesis/comparison/make_synthesis_explainers.py`.
+
+For the oral explanation: synthesis maps the RTL to Sky130 cells; the cell
+areas add up to the mapped core area; static timing checks paths between
+registers against a clock target. Stage 4 adds RV32M hardware, so more area
+is expected. Its reported minimum period is longer, but the archived path
+endpoints are mapped flip-flop IDs and do not prove which RTL block caused it.
+
 | Full `rv_core` measurement | Stage 2 report | Latest Stage 4 lab screenshot |
 | --- | ---: | ---: |
 | Mapped cell area | 463,774.7968 µm² | 526,763.9584 µm² |

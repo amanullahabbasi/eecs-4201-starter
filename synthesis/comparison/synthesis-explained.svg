@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1510" viewBox="0 0 1800 1510">
+<rect x="0" y="0" width="1800" height="1510" rx="0" fill="#091323" stroke="#091323" stroke-width="2"/>
+<text x="65" y="72" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#f5f9ff">Synthesis: what the reports tell us</text>
+<text x="65" y="113" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#b1c5d9">The tool flow turns SystemVerilog into a mapped hardware estimate, then checks timing.</text>
+<text x="65" y="158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#67d9ce">HOW THE COURSE FLOW WORKS</text>
+<rect x="65" y="183" width="371" height="150" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<rect x="79" y="199" width="8" height="118" rx="4" fill="#67d9ce" stroke="#67d9ce" stroke-width="2"/>
+<text x="103" y="223" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#67d9ce">1  RTL source</text>
+<text x="103" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">Five-stage rv_core plus</text>
+<text x="103" y="286" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">RV32M multiply/divide RTL</text>
+<rect x="498" y="183" width="371" height="150" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<rect x="512" y="199" width="8" height="118" rx="4" fill="#67d9ce" stroke="#67d9ce" stroke-width="2"/>
+<text x="536" y="223" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#67d9ce">2  Synthesis</text>
+<text x="536" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">Yosys/Slang elaborates</text>
+<text x="536" y="286" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">and optimizes the logic</text>
+<rect x="931" y="183" width="371" height="150" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<rect x="945" y="199" width="8" height="118" rx="4" fill="#67d9ce" stroke="#67d9ce" stroke-width="2"/>
+<text x="969" y="223" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#67d9ce">3  Technology map</text>
+<text x="969" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">ABC maps gates using the</text>
+<text x="969" y="286" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">Sky130 standard-cell library</text>
+<rect x="1364" y="183" width="371" height="150" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<rect x="1378" y="199" width="8" height="118" rx="4" fill="#67d9ce" stroke="#67d9ce" stroke-width="2"/>
+<text x="1402" y="223" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#67d9ce">4  Timing check</text>
+<text x="1402" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">OpenSTA estimates paths</text>
+<text x="1402" y="286" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f5f9ff">against a 10 ns target</text>
+<path d="M 436 258 L 498 258" fill="none" stroke="#67d9ce" stroke-width="3"/>
+<text x="466" y="249" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#67d9ce">→</text>
+<path d="M 869 258 L 931 258" fill="none" stroke="#67d9ce" stroke-width="3"/>
+<text x="899" y="249" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#67d9ce">→</text>
+<path d="M 1302 258 L 1364 258" fill="none" stroke="#67d9ce" stroke-width="3"/>
+<text x="1332" y="249" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#67d9ce">→</text>
+<text x="65" y="366" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#67d9ce">MEASURED WHOLE-CORE COMPARISON</text>
+<rect x="65" y="385" width="520" height="322" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="90" y="432" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#f5f9ff">Mapped cell area</text>
+<text x="90" y="462" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#b1c5d9">µm² · more cells use more silicon</text>
+<text x="90" y="505" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#68b6ff">Stage 2 RV32I</text>
+<text x="560" y="505" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">463,775 µm²</text>
+<rect x="90" y="519" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="90" y="519" width="396.3166445381818" height="22" rx="5" fill="#68b6ff" stroke="#68b6ff" stroke-width="2"/>
+<text x="90" y="595" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffb35c">Stage 4 RV32IM</text>
+<text x="560" y="595" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">526,764 µm²</text>
+<rect x="90" y="609" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="90" y="609" width="450.1437462690909" height="22" rx="5" fill="#ffb35c" stroke="#ffb35c" stroke-width="2"/>
+<text x="90" y="681" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#8be3ad">+62,989 µm²  /  +13.58%</text>
+<rect x="640" y="385" width="520" height="322" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="665" y="432" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#f5f9ff">Minimum clock period</text>
+<text x="665" y="462" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#b1c5d9">ns · lower is faster</text>
+<text x="665" y="505" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#68b6ff">Stage 2 RV32I</text>
+<text x="1135" y="505" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">22.32 ns</text>
+<rect x="665" y="519" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="665" y="519" width="123.41647058823528" height="22" rx="5" fill="#68b6ff" stroke="#68b6ff" stroke-width="2"/>
+<text x="665" y="595" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffb35c">Stage 4 RV32IM</text>
+<text x="1135" y="595" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">79.02 ns</text>
+<rect x="665" y="609" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="665" y="609" width="436.9341176470588" height="22" rx="5" fill="#ffb35c" stroke="#ffb35c" stroke-width="2"/>
+<text x="665" y="681" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#8be3ad">+56.70 ns  /  3.54× longer</text>
+<rect x="1215" y="385" width="520" height="322" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="1240" y="432" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#f5f9ff">Estimated max clock</text>
+<text x="1240" y="462" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#b1c5d9">MHz · higher is faster</text>
+<text x="1240" y="505" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#68b6ff">Stage 2 RV32I</text>
+<text x="1710" y="505" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">44.81 MHz</text>
+<rect x="1240" y="519" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="1240" y="519" width="421.214" height="22" rx="5" fill="#68b6ff" stroke="#68b6ff" stroke-width="2"/>
+<text x="1240" y="595" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffb35c">Stage 4 RV32IM</text>
+<text x="1710" y="595" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f5f9ff">12.66 MHz</text>
+<rect x="1240" y="609" width="470" height="22" rx="5" fill="#30435a" stroke="#30435a" stroke-width="2"/>
+<rect x="1240" y="609" width="119.00399999999999" height="22" rx="5" fill="#ffb35c" stroke="#ffb35c" stroke-width="2"/>
+<text x="1240" y="681" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#8be3ad">44.81 → 12.66 MHz</text>
+<rect x="65" y="744" width="1670" height="262" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="91" y="791" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f5f9ff">Timing at the 10 ns target</text>
+<text x="91" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#b1c5d9">Metric</text>
+<text x="650" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#68b6ff">Stage 2</text>
+<text x="1220" y="836" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffb35c">Stage 4</text>
+<text x="91" y="877" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">WNS — worst negative slack</text>
+<text x="650" y="877" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#68b6ff">-12.32 ns</text>
+<text x="1220" y="877" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ff8585">-69.02 ns</text>
+<text x="91" y="921" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">TNS — sum of negative slack</text>
+<text x="650" y="921" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#68b6ff">-33,525.84 ns</text>
+<text x="1220" y="921" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ff8585">-600,845.50 ns</text>
+<text x="91" y="965" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">Reported max path, flop IDs</text>
+<text x="650" y="965" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#68b6ff">_94409_ → _85199_</text>
+<text x="1220" y="965" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffb35c">_118973_ → _109351_</text>
+<rect x="65" y="1042" width="1670" height="295" rx="16" fill="#183b3e" stroke="#439b98" stroke-width="2"/>
+<text x="91" y="1093" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#8be3ad">How to explain the result</text>
+<text x="91" y="1135" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Area: Stage 4 adds arithmetic units, control, and stored state for RV32M.</text>
+<text x="91" y="1173" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Timing: both reports miss 10 ns; Stage 4's estimated worst path is much longer.</text>
+<text x="91" y="1211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#f5f9ff">The flip-flop IDs do not reveal the RTL path, so this comparison cannot blame the divider alone.</text>
+<text x="91" y="1251" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#f5f9ff">Stage 4 sequential/combinational area was not shown; those components cannot be compared here.</text>
+<text x="91" y="1296" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">These are mapped-cell estimates, not a measured physical chip frequency.</text>
+<text x="65" y="1393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">Source: submitted Stage 2 report + Dec 16 Stage 4 lab screenshots in this folder.</text>
+<text x="65" y="1428" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">The screenshots alone do not prove every flow setting matched. The separate archived Stage 2 log uses a different area baseline.</text>
+<text x="65" y="1465" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">WNS = required arrival − actual arrival; TNS adds negative slack across violating endpoints.</text>
+</svg>

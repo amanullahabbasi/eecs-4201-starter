@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500">
+<rect x="0" y="0" width="1800" height="1500" rx="0" fill="#091323" stroke="#091323" stroke-width="2"/>
+<text x="65" y="70" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#f5f9ff">Divider architecture: speed costs hardware</text>
+<text x="65" y="109" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#b1c5d9">These are qualitative hardware explanations; the whole-core area report does not isolate each feature.</text>
+<rect x="65" y="155" width="1670" height="590" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="92" y="203" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#67d9ce">Feature</text>
+<text x="518" y="203" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#67d9ce">What it improves</text>
+<text x="1094" y="203" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#67d9ce">What hardware it adds</text>
+<path d="M 91 222 L 1709 222" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="258" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">Divisor alignment</text>
+<text x="518" y="258" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Skips leading quotient decisions</text>
+<text x="1094" y="258" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">Leading-zero logic and a variable shifter</text>
+<path d="M 91 307 L 1709 307" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="343" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">Two decisions / clock</text>
+<text x="518" y="343" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Fewer RUN clocks</text>
+<text x="1094" y="343" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">Two dependent compare/subtract stages</text>
+<path d="M 91 392 L 1709 392" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="428" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">Power-of-two path</text>
+<text x="518" y="428" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Skips iterative RUN entirely</text>
+<text x="1094" y="428" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">Detector, shifter, mask, selection logic</text>
+<path d="M 91 477 L 1709 477" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="513" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">Exact-division exit</text>
+<text x="518" y="513" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Skips remaining zero quotient bits</text>
+<text x="1094" y="513" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">Zero detector and quotient shift</text>
+<path d="M 91 562 L 1709 562" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="598" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">One-entry result cache</text>
+<text x="518" y="598" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Reuses quotient and remainder</text>
+<text x="1094" y="598" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">128 data bits + 2 flags, comparators, muxes</text>
+<path d="M 91 647 L 1709 647" fill="none" stroke="#415f7d" stroke-width="1"/>
+<text x="92" y="683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f9ff">Iterative core</text>
+<text x="518" y="683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">Reuses arithmetic over clocks</text>
+<text x="1094" y="683" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ffb35c">Busy cycles and processor stalls</text>
+<text x="65" y="794" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#67d9ce">WHY TWO DECISIONS PER CLOCK?</text>
+<rect x="65" y="816" width="1670" height="187" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="91" y="867" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#68b6ff">1 step:</text>
+<text x="215" y="867" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Register  →  compare/subtract  →  Register</text>
+<text x="91" y="925" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffb35c">2 steps:</text>
+<text x="215" y="925" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Register  →  decision 1  →  decision 2  →  Register</text>
+<text x="91" y="973" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b1c5d9">Fewer division clocks, but more combinational work must fit in each clock.</text>
+<text x="65" y="1055" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#67d9ce">ARCHIVED STEPS SWEEP — ABC ESTIMATE, NOT OPENSTA</text>
+<rect x="65" y="1080" width="1670" height="292" rx="16" fill="#1b314a" stroke="#415f7d" stroke-width="2"/>
+<text x="92" y="1129" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#b1c5d9">Decisions / clock</text>
+<text x="526" y="1129" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#b1c5d9">Estimated core area</text>
+<text x="1148" y="1129" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#b1c5d9">ABC path estimate</text>
+<text x="102" y="1181" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f5f9ff">STEPS=1</text>
+<text x="526" y="1181" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">509,022 µm²</text>
+<text x="1148" y="1181" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">5.953 ns</text>
+<rect x="85" y="1200" width="1625" height="41" rx="7" fill="#245146" stroke="#245146" stroke-width="2"/>
+<text x="102" y="1232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#8be3ad">STEPS=2</text>
+<text x="526" y="1232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">511,612 µm²</text>
+<text x="1148" y="1232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#8be3ad">6.058 ns</text>
+<text x="1530" y="1232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#8be3ad">default</text>
+<text x="102" y="1283" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f5f9ff">STEPS=3</text>
+<text x="526" y="1283" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">515,401 µm²</text>
+<text x="1148" y="1283" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">6.109 ns</text>
+<text x="102" y="1334" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f5f9ff">STEPS=4</text>
+<text x="526" y="1334" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">514,352 µm²</text>
+<text x="1148" y="1334" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f9ff">8.108 ns</text>
+<text x="65" y="1426" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b1c5d9">This sweep used an earlier divider revision. Its ABC delay is not the latest Stage 4 OpenSTA minimum period.</text>
+<text x="65" y="1462" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b1c5d9">The 4-step ABC delay rises sharply; the 2-step choice balances fewer RUN clocks with a shorter arithmetic chain.</text>
+</svg>
