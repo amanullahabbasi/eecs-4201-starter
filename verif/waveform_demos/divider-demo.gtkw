@@ -4,35 +4,36 @@
 [savefile] "divider-demo.gtkw"
 [timestart] 0
 [size] 1600 900
-[treeopen] top_tb.
-[treeopen] top_tb.hut.
-[treeopen] top_tb.hut.e_mdu1.
-[treeopen] top_tb.hut.e_mdu1.divider.
+[treeopen] TOP.
+[treeopen] TOP.top_tb.
+[treeopen] TOP.top_tb.hut.
+[treeopen] TOP.top_tb.hut.e_mdu1.
+[treeopen] TOP.top_tb.hut.e_mdu1.divider.
 [sst_width] 360
 [signals_width] 340
 @28
-top_tb.clk
+TOP.top_tb.clk
 @22
-top_tb.total_cycles[31:0]
-top_tb.hut.id_ex_insn[31:0]
-top_tb.hut.e_mdu1.funct3_i[2:0]
+TOP.top_tb.total_cycles[31:0]
+TOP.top_tb.hut.id_ex_insn[31:0]
+TOP.top_tb.hut.e_mdu1.funct3_i[2:0]
 @200
 -
 @28
-top_tb.hut.mdu_stall
-top_tb.hut.mdu_done
-top_tb.hut.mdu_accept
-top_tb.hut.e_mdu1.divider.start_i
-top_tb.hut.e_mdu1.divider.cache_hit
-top_tb.hut.e_mdu1.divider.done_o
+TOP.top_tb.hut.mdu_stall
+TOP.top_tb.hut.mdu_done
+TOP.top_tb.hut.mdu_accept
+TOP.top_tb.hut.e_mdu1.divider.start_i
+TOP.top_tb.hut.e_mdu1.divider.cache_hit
+TOP.top_tb.hut.e_mdu1.divider.done_o
 @22
-top_tb.hut.e_mdu1.result_o[31:0]
+TOP.top_tb.hut.e_mdu1.result_o[31:0]
 @200
 -
 @22
-top_tb.hut.e_mdu1.divider.state_q[2:0]
-top_tb.hut.e_mdu1.divider.left_q[5:0]
-top_tb.hut.e_mdu1.divider.rem_q[32:0]
-top_tb.hut.e_mdu1.divider.quo_q[31:0]
-top_tb.hut.e_mdu1.divider.cache_quo_q[31:0]
-top_tb.hut.e_mdu1.divider.cache_rem_q[31:0]
+TOP.top_tb.hut.e_mdu1.divider.state_q[2:0]
+TOP.top_tb.hut.e_mdu1.divider.left_q[5:0]
+TOP.top_tb.hut.e_mdu1.divider.rem_q[32:0]
+TOP.top_tb.hut.e_mdu1.divider.quo_q[31:0]
+TOP.top_tb.hut.e_mdu1.divider.cache_quo_q[31:0]
+TOP.top_tb.hut.e_mdu1.divider.cache_rem_q[31:0]
