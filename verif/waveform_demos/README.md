@@ -43,6 +43,7 @@ source files, not extra simulation runs or measured waveforms.
 
 | Diagram | Use it to explain |
 | --- | --- |
+| [Master divider diagram](divider-master.svg) | One page with operands, path priority, 1000 ÷ 7 dry run, 50 ÷ 8 bit picture, signedness, and edge cases. |
 | [Divider control flow](divider-control-flow.svg) ([PNG](divider-control-flow.png)) | Request, cache and fast paths, RUN loop, result delivery, and wrapper handshake. |
 | [1000 / 7 walkthrough](divider-run-example.svg) ([PNG](divider-run-example.png)) | The two compare/subtract decisions made per RUN clock. |
 | [Divider test strategy](divider-test-strategy.svg) ([PNG](divider-test-strategy.png)) | Arithmetic oracle, latency checks, boundaries, coverage, reset, and handshake. |

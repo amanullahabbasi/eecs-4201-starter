@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2580" viewBox="0 0 2400 2580">
+<rect x="0" y="0" width="2400" height="2580" rx="0" fill="#091321" stroke="#091321" stroke-width="0"/>
+<text x="58" y="71" fill="#f3f7fd" font-size="46" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">RV32IM DIVIDER — ONE MASTER EXPLANATION</text>
+<text x="61" y="115" fill="#aec3d9" font-size="24" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Operands → path choice → two-bit-per-clock dry run → bit shift shortcut → edge cases → done/accept</text>
+<rect x="55" y="136" width="2288" height="52" rx="9" fill="#1a3b3c" stroke="#317d79" stroke-width="2"/>
+<text x="76" y="171" fill="#63ddc4" font-size="23" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Implemented RTL: code/div_rem_unit.sv   •   32-bit operands   •   STEPS = 2   •   results follow RV32M</text>
+<rect x="52" y="215" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="254" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">1  What comes in, and what the instruction asks for</text>
+<text x="2323" y="253" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">The processor sends register values from the execute stage</text>
+<rect x="58" y="295" width="540" height="187" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="74" y="310" width="7" height="157" rx="3" fill="#75b7ff" stroke="#75b7ff" stroke-width="0"/>
+<text x="101" y="338" fill="#75b7ff" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Dividend a  ·  rs1</text>
+<text x="101" y="375" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Number being divided: 1000</text>
+<text x="101" y="409" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">32 bits; signed for DIV/REM</text>
+<text x="101" y="443" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Saved when start and ready are high</text>
+<rect x="638" y="295" width="540" height="187" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="654" y="310" width="7" height="157" rx="3" fill="#63ddc4" stroke="#63ddc4" stroke-width="0"/>
+<text x="681" y="338" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Divisor b  ·  rs2</text>
+<text x="681" y="375" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Number dividing a: 7</text>
+<text x="681" y="409" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">32 bits; b = 0 is handled separately</text>
+<text x="681" y="443" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Saved with a on request acceptance</text>
+<rect x="1218" y="295" width="540" height="187" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1234" y="310" width="7" height="157" rx="3" fill="#c6b0ff" stroke="#c6b0ff" stroke-width="0"/>
+<text x="1261" y="338" fill="#c6b0ff" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">funct3 selects output</text>
+<text x="1261" y="375" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">100 DIV     101 DIVU</text>
+<text x="1261" y="409" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">110 REM   111 REMU</text>
+<text x="1261" y="443" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">DIV/REM signed; U variants unsigned</text>
+<rect x="1798" y="295" width="540" height="187" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1814" y="310" width="7" height="157" rx="3" fill="#9be4a2" stroke="#9be4a2" stroke-width="0"/>
+<text x="1841" y="338" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Clocked interface</text>
+<text x="1841" y="375" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">IDLE: ready = 1; start requests work</text>
+<text x="1841" y="409" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">busy while the operation is held</text>
+<text x="1841" y="443" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">DONE: done = 1 until accept = 1</text>
+<line x1="605" y1="386" x2="631" y2="386" stroke="#63ddc4" stroke-width="4"/>
+<polygon points="631,386 616,377 616,395" fill="#63ddc4"/>
+<line x1="1185" y1="386" x2="1211" y2="386" stroke="#63ddc4" stroke-width="4"/>
+<polygon points="1211,386 1196,377 1196,395" fill="#63ddc4"/>
+<line x1="1765" y1="386" x2="1791" y2="386" stroke="#63ddc4" stroke-width="4"/>
+<polygon points="1791,386 1776,377 1776,395" fill="#63ddc4"/>
+<rect x="52" y="515" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="554" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">2  Which hardware path wins?</text>
+<text x="2323" y="553" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">Priority follows the state machine in the checked-in RTL</text>
+<rect x="58" y="595" width="426" height="162" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="74" y="610" width="7" height="132" rx="3" fill="#c6b0ff" stroke="#c6b0ff" stroke-width="0"/>
+<text x="101" y="638" fill="#c6b0ff" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">1  Cache hit</text>
+<text x="101" y="675" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Same a, b, signedness</text>
+<text x="101" y="709" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Select stored quotient</text>
+<text x="101" y="743" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">or remainder → DONE</text>
+<rect x="522" y="595" width="426" height="162" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="538" y="610" width="7" height="132" rx="3" fill="#ffc275" stroke="#ffc275" stroke-width="0"/>
+<text x="565" y="638" fill="#ffc275" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">2  Defined result</text>
+<text x="565" y="675" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">b = 0 or signed</text>
+<text x="565" y="709" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">INT_MIN ÷ −1</text>
+<text x="565" y="743" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Direct result → DONE</text>
+<rect x="986" y="595" width="426" height="162" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1002" y="610" width="7" height="132" rx="3" fill="#75b7ff" stroke="#75b7ff" stroke-width="0"/>
+<text x="1029" y="638" fill="#75b7ff" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">3  Small dividend</text>
+<text x="1029" y="675" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">|a| &lt; |b|</text>
+<text x="1029" y="709" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">quotient 0; remainder a</text>
+<text x="1029" y="743" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">SETUP → DONE</text>
+<rect x="1450" y="595" width="426" height="162" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1466" y="610" width="7" height="132" rx="3" fill="#63ddc4" stroke="#63ddc4" stroke-width="0"/>
+<text x="1493" y="638" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">4  Power of two</text>
+<text x="1493" y="675" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">|b| = 2ᵏ</text>
+<text x="1493" y="709" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">shift and mask</text>
+<text x="1493" y="743" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">SETUP → FINISH</text>
+<rect x="1914" y="595" width="426" height="162" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1930" y="610" width="7" height="132" rx="3" fill="#9be4a2" stroke="#9be4a2" stroke-width="0"/>
+<text x="1957" y="638" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">5  Normal route</text>
+<text x="1957" y="675" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Normalize signs; CLZ-align b</text>
+<text x="1957" y="709" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">RUN compare/subtract</text>
+<text x="1957" y="743" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">FINISH → DONE</text>
+<rect x="52" y="790" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="829" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">3  Normal dry run: DIVU 1000 ÷ 7</text>
+<text x="2323" y="828" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">This is the four-RUN-clock example in paired-division.vcd</text>
+<rect x="58" y="865" width="2282" height="102" rx="15" fill="#1b3049" stroke="#3b536e" stroke-width="2"/>
+<text x="83" y="905" fill="#f3f7fd" font-size="25" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">SETUP: 1000 has top bit 9; 7 has top bit 2. Align 7 left by 7 positions: 7 × 128 = 896.</text>
+<text x="83" y="944" fill="#aec3d9" font-size="24" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Start remainder = 1000, quotient = 0, positions left = 8. Each RUN clock makes two decisions.</text>
+<text x="83" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">RUN clock</text>
+<text x="330" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Two divisor trials</text>
+<text x="900" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">What happens</text>
+<text x="1740" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Bits</text>
+<text x="1910" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Quotient</text>
+<text x="2135" y="1020" fill="#aec3d9" font-size="21" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Remainder</text>
+<line x1="77" y1="1036" x2="2324" y2="1036" stroke="#3b536e" stroke-width="3"/>
+<rect x="76" y="1054" width="2250" height="58" rx="8" fill="#14243a" stroke="#2d465f" stroke-width="1"/>
+<text x="133" y="1093" fill="#f3f7fd" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">1</text>
+<text x="330" y="1093" fill="#ffc275" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">896, 448</text>
+<text x="900" y="1093" fill="#f3f7fd" font-size="23" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">1000 − 896 = 104; 448 does not fit</text>
+<text x="1740" y="1093" fill="#9be4a2" font-size="29" font-weight="700" text-anchor="start" font-family="Menlo,Consolas,monospace">1  0</text>
+<text x="1910" y="1093" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">2</text>
+<text x="2135" y="1093" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">104</text>
+<rect x="76" y="1122" width="2250" height="58" rx="8" fill="#1b3049" stroke="#2d465f" stroke-width="1"/>
+<text x="133" y="1161" fill="#f3f7fd" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">2</text>
+<text x="330" y="1161" fill="#ffc275" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">224, 112</text>
+<text x="900" y="1161" fill="#f3f7fd" font-size="23" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">224 and 112 do not fit into 104</text>
+<text x="1740" y="1161" fill="#9be4a2" font-size="29" font-weight="700" text-anchor="start" font-family="Menlo,Consolas,monospace">0  0</text>
+<text x="1910" y="1161" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">8</text>
+<text x="2135" y="1161" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">104</text>
+<rect x="76" y="1190" width="2250" height="58" rx="8" fill="#14243a" stroke="#2d465f" stroke-width="1"/>
+<text x="133" y="1229" fill="#f3f7fd" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">3</text>
+<text x="330" y="1229" fill="#ffc275" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">56, 28</text>
+<text x="900" y="1229" fill="#f3f7fd" font-size="23" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">104 − 56 = 48; 48 − 28 = 20</text>
+<text x="1740" y="1229" fill="#9be4a2" font-size="29" font-weight="700" text-anchor="start" font-family="Menlo,Consolas,monospace">1  1</text>
+<text x="1910" y="1229" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">35</text>
+<text x="2135" y="1229" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">20</text>
+<rect x="76" y="1258" width="2250" height="58" rx="8" fill="#1b3049" stroke="#2d465f" stroke-width="1"/>
+<text x="133" y="1297" fill="#f3f7fd" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">4</text>
+<text x="330" y="1297" fill="#ffc275" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">14, 7</text>
+<text x="900" y="1297" fill="#f3f7fd" font-size="23" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">20 − 14 = 6; 7 does not fit</text>
+<text x="1740" y="1297" fill="#9be4a2" font-size="29" font-weight="700" text-anchor="start" font-family="Menlo,Consolas,monospace">1  0</text>
+<text x="1910" y="1297" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">142</text>
+<text x="2135" y="1297" fill="#63ddc4" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">6</text>
+<rect x="77" y="1341" width="2248" height="69" rx="9" fill="#1b3d3c" stroke="#388d86" stroke-width="2"/>
+<text x="103" y="1386" fill="#9be4a2" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Quotient bits  10 | 00 | 11 | 10  =  10001110₂  =  142</text>
+<text x="1511" y="1386" fill="#63ddc4" font-size="27" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Check: 1000 = 7 × 142 + 6</text>
+<rect x="52" y="1440" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="1479" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">4  Simple bit picture: 50 ÷ 8</text>
+<text x="2323" y="1478" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">Power-of-two shortcut; no RUN loop is needed</text>
+<text x="81" y="1530" fill="#f3f7fd" font-size="23" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">8 = 2³, so shift the dividend right 3 places for the quotient. Keep the dropped 3 bits for the remainder.</text>
+<text x="83" y="1623" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Dividend 50</text>
+<rect x="433" y="1565" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="482" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="546" y="1565" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="595" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="659" y="1565" width="98" height="94" rx="13" fill="#243858" stroke="#75b7ff" stroke-width="3"/>
+<text x="708" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="772" y="1565" width="98" height="94" rx="13" fill="#243858" stroke="#75b7ff" stroke-width="3"/>
+<text x="821" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="885" y="1565" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="934" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="998" y="1565" width="98" height="94" rx="13" fill="#17243a" stroke="#ffc275" stroke-width="3"/>
+<text x="1047" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="1111" y="1565" width="98" height="94" rx="13" fill="#493522" stroke="#ffc275" stroke-width="3"/>
+<text x="1160" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="1224" y="1565" width="98" height="94" rx="13" fill="#17243a" stroke="#ffc275" stroke-width="3"/>
+<text x="1273" y="1628" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<line x1="805" y1="1672" x2="805" y2="1720" stroke="#63ddc4" stroke-width="4"/>
+<polygon points="805,1720 796,1705 814,1705" fill="#63ddc4"/>
+<text x="840" y="1701" fill="#63ddc4" font-size="23" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">shift right by 3</text>
+<text x="83" y="1789" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">50 &gt;&gt; 3</text>
+<rect x="433" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="482" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="546" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="595" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="659" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="708" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="772" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="821" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="885" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="934" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="998" y="1731" width="98" height="94" rx="13" fill="#243858" stroke="#75b7ff" stroke-width="3"/>
+<text x="1047" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="1111" y="1731" width="98" height="94" rx="13" fill="#243858" stroke="#75b7ff" stroke-width="3"/>
+<text x="1160" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="1224" y="1731" width="98" height="94" rx="13" fill="#17243a" stroke="#75b7ff" stroke-width="3"/>
+<text x="1273" y="1794" fill="#f3f7fd" font-size="55" font-weight="700" text-anchor="middle" font-family="Menlo,Consolas,monospace">0</text>
+<rect x="1390" y="1565" width="930" height="274" rx="15" fill="#1b3049" stroke="#42749a" stroke-width="2"/>
+<text x="1422" y="1610" fill="#75b7ff" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Hardware calculation</text>
+<text x="1422" y="1656" fill="#f3f7fd" font-size="27" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">quotient = 50 &gt;&gt; 3 = 6</text>
+<text x="1422" y="1700" fill="#f3f7fd" font-size="27" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">remainder = 50 &amp; (8 − 1) = 2</text>
+<text x="1422" y="1744" fill="#ffc275" font-size="25" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Dropped bits: 010₂ = 2</text>
+<text x="1422" y="1793" fill="#9be4a2" font-size="27" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Check: 50 = 8 × 6 + 2</text>
+<rect x="52" y="1870" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="1909" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">5  Signs, special cases, and result delivery</text>
+<text x="2323" y="1908" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">No divide-by-zero or overflow trap is raised</text>
+<rect x="58" y="1950" width="730" height="244" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="74" y="1965" width="7" height="214" rx="3" fill="#ffc275" stroke="#ffc275" stroke-width="0"/>
+<text x="101" y="1993" fill="#ffc275" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Division by zero · a = 50, b = 0</text>
+<text x="101" y="2030" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">DIV  → −1; DIVU → 4,294,967,295</text>
+<text x="101" y="2064" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Both are the same all-ones bit pattern.</text>
+<text x="101" y="2098" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">REM and REMU → original dividend 50</text>
+<text x="101" y="2132" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">This path skips SETUP and RUN.</text>
+<rect x="821" y="1950" width="730" height="244" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="837" y="1965" width="7" height="214" rx="3" fill="#c6b0ff" stroke="#c6b0ff" stroke-width="0"/>
+<text x="864" y="1993" fill="#c6b0ff" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Signed overflow · INT_MIN ÷ −1</text>
+<text x="864" y="2030" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">DIV → −2,147,483,648</text>
+<text x="864" y="2064" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">REM → 0; these are defined RV32M results.</text>
+<text x="864" y="2098" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Example signed normal: −1000 ÷ 7</text>
+<text x="864" y="2132" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">DIV → −142 and REM → −6.</text>
+<rect x="1584" y="1950" width="756" height="244" rx="15" fill="#14243a" stroke="#3b536e" stroke-width="2"/>
+<rect x="1600" y="1965" width="7" height="214" rx="3" fill="#9be4a2" stroke="#9be4a2" stroke-width="0"/>
+<text x="1627" y="1993" fill="#9be4a2" font-size="26" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">FINISH, cache, and DONE</text>
+<text x="1627" y="2030" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Correct quotient/remainder signs.</text>
+<text x="1627" y="2064" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Save both for the same operand pair.</text>
+<text x="1627" y="2098" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Result stays valid while accept = 0.</text>
+<text x="1627" y="2132" fill="#f3f7fd" font-size="21" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">On accept = 1, return to IDLE.</text>
+<rect x="52" y="2235" width="2296" height="58" rx="11" fill="#1b3049" stroke="#1b3049" stroke-width="2"/>
+<text x="77" y="2274" fill="#f3f7fd" font-size="29" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">6  Edge cases the professor may ask you to trace</text>
+<text x="2323" y="2273" fill="#aec3d9" font-size="19" font-weight="400" text-anchor="end" font-family="Arial,Helvetica,sans-serif">Arithmetic and interface behavior</text>
+<rect x="58" y="2312" width="1110" height="185" rx="15" fill="#1b3049" stroke="#3b536e" stroke-width="2"/>
+<text x="87" y="2354" fill="#75b7ff" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Arithmetic</text>
+<text x="87" y="2392" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">2 ÷ 7 → quotient 0, remainder 2  (small dividend)</text>
+<text x="87" y="2431" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">0 ÷ 7 → quotient 0, remainder 0</text>
+<text x="87" y="2470" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">384 ÷ 3 → remainder 0; pad zero bits → quotient 128</text>
+<rect x="1202" y="2312" width="1138" height="185" rx="15" fill="#1b3049" stroke="#3b536e" stroke-width="2"/>
+<text x="1231" y="2354" fill="#63ddc4" font-size="25" font-weight="700" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Control and reuse</text>
+<text x="1231" y="2392" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">1000 ÷ 7 then 1000 % 7 → cached remainder 6</text>
+<text x="1231" y="2431" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Reset cancels RUN and clears the one-entry buffer.</text>
+<text x="1231" y="2470" fill="#f3f7fd" font-size="22" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Busy rejects a new start; DONE holds until accept.</text>
+<text x="60" y="2542" fill="#aec3d9" font-size="20" font-weight="400" text-anchor="start" font-family="Arial,Helvetica,sans-serif">Source: code/div_rem_unit.sv  •  Recorded example: verif/waveform_demos/divider-trace.txt  •  Live commands: verif/DIVIDER_DEMO_COMMANDS.md</text>
+</svg>

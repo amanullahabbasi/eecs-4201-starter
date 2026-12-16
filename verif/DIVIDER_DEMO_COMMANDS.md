@@ -2,6 +2,10 @@
 
 ![Divider demo routes and special cases](waveform_demos/divider-demo-flow.svg)
 
+For the complete architectural walkthrough with operands, a 1000 ÷ 7 dry run,
+the 50 ÷ 8 bit picture, and edge cases, open the
+[master divider diagram](waveform_demos/divider-master.svg).
+
 First, enter the `eecs-4201-starter` repository folder. These commands use the
 checked-in `main` design. A green `TB PASS` or `Test Passed` indicates that the
 corresponding check completed successfully.
@@ -25,6 +29,10 @@ verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=REMU +A=50 +B=0
 verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIV +A=-2147483648 +B=-1
 verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=REM +A=-2147483648 +B=-1
 verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIV +A=1000 +B=7
+verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIVU +A=2 +B=7
+verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIVU +A=384 +B=3
+verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIV +A=-1000 +B=7
+verif/obj_dir_div_rem_live_tb/Vdiv_rem_live_tb +OP=DIVU +A=50 +B=8
 ```
 
 Change `OP` to `DIV`, `DIVU`, `REM`, or `REMU`; change `A` and `B` to decimal
