@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1000" viewBox="0 0 2300 1000">
+<defs><marker id="head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#66dbd3"/></marker><marker id="head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#69baff"/></marker><marker id="head-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffbf75"/></marker><marker id="head-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c6adff"/></marker><marker id="head-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffe08a"/></marker></defs>
+<rect x="0" y="0" width="2300" height="1000" rx="0" fill="#0a1424" stroke="#0a1424" stroke-width="2"/>
+<text x="65" y="72" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#f6f9ff">RV32IM core datapath — where the divider sits</text>
+<text x="65" y="112" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#b7c8dc">One five-stage processor core. The multiply/divide unit is inside execute, beside the ordinary ALU.</text>
+<text x="65" y="160" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#66dbd3">INSTRUCTION AND RESULT FLOW</text>
+<rect x="65" y="190" width="255" height="226" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="79" y="205" width="8" height="196" rx="4" fill="#66dbd3" stroke="#66dbd3" stroke-width="2"/>
+<text x="104" y="232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#66dbd3">1  FETCH</text>
+<text x="104" y="270" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">PC selects address</text>
+<text x="104" y="299" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Read instruction</text>
+<text x="104" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">fetch.sv + memory.sv</text>
+<rect x="335" y="190" width="105" height="226" rx="8" fill="#1b3a57" stroke="#69baff" stroke-width="2"/>
+<text x="387" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#69baff">IF/ID</text>
+<text x="387" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#f6f9ff">D  →  Q</text>
+<text x="387" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#b7c8dc">hold/flush</text>
+<rect x="455" y="190" width="300" height="226" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="469" y="205" width="8" height="196" rx="4" fill="#c6adff" stroke="#c6adff" stroke-width="2"/>
+<text x="494" y="232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">2  DECODE</text>
+<text x="494" y="270" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">decode.sv identifies</text>
+<text x="494" y="299" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">RV32M and funct3</text>
+<text x="494" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">register_file reads rs1/rs2</text>
+<rect x="770" y="190" width="105" height="226" rx="8" fill="#1b3a57" stroke="#69baff" stroke-width="2"/>
+<text x="822" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#69baff">ID/EX</text>
+<text x="822" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#f6f9ff">D  →  Q</text>
+<text x="822" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#b7c8dc">hold/bubble</text>
+<rect x="890" y="190" width="550" height="226" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="904" y="205" width="8" height="196" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="929" y="232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">3  EXECUTE</text>
+<text x="929" y="270" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">forwarding selects current rs1/rs2</text>
+<text x="929" y="299" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">ALU or muldiv_unit computes e_res</text>
+<text x="929" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">funct3[2]: 0→multiply, 1→divide</text>
+<rect x="1455" y="190" width="105" height="226" rx="8" fill="#1b3a57" stroke="#69baff" stroke-width="2"/>
+<text x="1507" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#69baff">EX/MEM</text>
+<text x="1507" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#f6f9ff">D  →  Q</text>
+<text x="1507" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#b7c8dc">bubble wait</text>
+<rect x="1575" y="190" width="245" height="226" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1589" y="205" width="8" height="196" rx="4" fill="#66dbd3" stroke="#66dbd3" stroke-width="2"/>
+<text x="1614" y="232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#66dbd3">4  MEMORY</text>
+<text x="1614" y="270" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Load/store data</text>
+<text x="1614" y="299" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">memory stage</text>
+<text x="1614" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">uses ex_mem_result</text>
+<rect x="1835" y="190" width="105" height="226" rx="8" fill="#1b3a57" stroke="#69baff" stroke-width="2"/>
+<text x="1887" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#69baff">MEM/WB</text>
+<text x="1887" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#f6f9ff">D  →  Q</text>
+<text x="1887" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#b7c8dc">result</text>
+<rect x="1955" y="190" width="280" height="226" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1969" y="205" width="8" height="196" rx="4" fill="#96e5a7" stroke="#96e5a7" stroke-width="2"/>
+<text x="1994" y="232" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#96e5a7">5  WRITEBACK</text>
+<text x="1994" y="270" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Select ALU/MDU</text>
+<text x="1994" y="299" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">or load value</text>
+<text x="1994" y="328" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">write destination rd</text>
+<path d="M 320 303 L 335 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 440 303 L 455 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 755 303 L 770 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 875 303 L 890 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1440 303 L 1455 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1560 303 L 1575 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1820 303 L 1835 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1940 303 L 1955 303" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<text x="65" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#66dbd3">KEY HARDWARE AROUND EXECUTE</text>
+<rect x="65" y="505" width="650" height="254" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="79" y="520" width="8" height="224" rx="4" fill="#69baff" stroke="#69baff" stroke-width="2"/>
+<text x="104" y="547" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#69baff">Operand forwarding</text>
+<text x="104" y="585" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">e_rs1data / e_rs2data come from ID/EX,</text>
+<text x="104" y="614" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">EX/MEM, or MEM/WB via forwarding muxes.</text>
+<text x="104" y="643" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">These values feed both the ALU and MDU.</text>
+<rect x="765" y="505" width="710" height="254" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="779" y="520" width="8" height="224" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="804" y="547" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">muldiv_unit wrapper</text>
+<text x="804" y="585" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Selects mul_iter or div_rem_unit using funct3[2].</text>
+<text x="804" y="614" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Saves which engine owns the request; returns mdu_res.</text>
+<text x="804" y="643" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">done_o stays valid until the core asserts accept_i.</text>
+<rect x="1525" y="505" width="710" height="254" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1539" y="520" width="8" height="224" rx="4" fill="#c6adff" stroke="#c6adff" stroke-width="2"/>
+<text x="1564" y="547" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">Stall and result acceptance</text>
+<text x="1564" y="585" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">mdu_stall = x_mdusel &amp; !mdu_done.</text>
+<text x="1564" y="614" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Hold PC, IF/ID, ID/EX; bubble EX/MEM while waiting.</text>
+<text x="1564" y="643" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">On done: e_res selects mdu_res and enters EX/MEM.</text>
+<path d="M 715 628 L 765 628" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1475 628 L 1525 628" fill="none" stroke="#c6adff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 8" marker-end="url(#head-purple)"/>
+<path d="M 1120 505 L 1120 455 L 1160 455 L 1160 416" fill="none" stroke="#ffbf75" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-orange)"/>
+<text x="65" y="840" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#66dbd3">Solid arrow: data path</text>
+<text x="375" y="840" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#c6adff">Dashed arrow: control / handshake</text>
+<text x="65" y="897" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b7c8dc">The core instantiates one muldiv_unit. It contains one mul_iter and one div_rem_unit; the divider has no separate processor core.</text>
+<text x="65" y="933" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b7c8dc">Source: code/rv_core.sv, code/muldiv_unit.sv, code/stall_flush_logic.sv. This is the RTL-level datapath, not a gate-level netlist.</text>
+</svg>

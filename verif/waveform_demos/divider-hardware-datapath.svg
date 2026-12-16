@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1630" viewBox="0 0 2300 1630">
+<defs><marker id="head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#66dbd3"/></marker><marker id="head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#69baff"/></marker><marker id="head-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffbf75"/></marker><marker id="head-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c6adff"/></marker><marker id="head-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffe08a"/></marker></defs>
+<rect x="0" y="0" width="2300" height="1630" rx="0" fill="#0a1424" stroke="#0a1424" stroke-width="2"/>
+<text x="65" y="70" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="700" fill="#f6f9ff">RV32IM divider — register and arithmetic datapath</text>
+<text x="65" y="111" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#b7c8dc">Actual RTL blocks in div_rem_unit.sv  •  WIDTH=32  •  STEPS=2 quotient decisions per RUN clock</text>
+<text x="65" y="158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#66dbd3">REQUEST, STORED OPERANDS, AND BYPASSES</text>
+<rect x="65" y="185" width="380" height="195" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="79" y="200" width="8" height="165" rx="4" fill="#66dbd3" stroke="#66dbd3" stroke-width="2"/>
+<text x="104" y="227" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#66dbd3">Input ports</text>
+<text x="104" y="265" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">dividend_i = rs1; divisor_i = rs2</text>
+<text x="104" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">funct3_i: DIV, DIVU, REM, REMU</text>
+<text x="104" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">start_i, clk, rst, accept_i</text>
+<rect x="485" y="185" width="480" height="195" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="499" y="200" width="8" height="165" rx="4" fill="#c6adff" stroke="#c6adff" stroke-width="2"/>
+<text x="524" y="227" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">Request and special-case logic</text>
+<text x="524" y="265" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">accept = start_i &amp; ready_o &amp; DIVOP</text>
+<text x="524" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">b=0 or signed INT_MIN/−1: defined result</text>
+<text x="524" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">cache key: a, b, signedness</text>
+<rect x="1005" y="185" width="470" height="195" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1019" y="200" width="8" height="165" rx="4" fill="#69baff" stroke="#69baff" stroke-width="2"/>
+<text x="1044" y="227" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#69baff">Saved input registers</text>
+<text x="1044" y="265" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">dividend_q, divisor_q</text>
+<text x="1044" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">signed_q, want_rem_q</text>
+<text x="1044" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Capture once; stable during calculation</text>
+<rect x="1515" y="185" width="720" height="195" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1529" y="200" width="8" height="165" rx="4" fill="#ffe08a" stroke="#ffe08a" stroke-width="2"/>
+<text x="1554" y="227" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffe08a">Bypass results</text>
+<text x="1554" y="265" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Cache hit: stored quotient or remainder</text>
+<text x="1554" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Special case: defined RISC-V result</text>
+<text x="1554" y="323" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Both routes skip SETUP and RUN</text>
+<path d="M 445 282 L 485 282" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 965 282 L 1005 282" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 965 282 L 985 282 L 985 400 L 1490 400 L 1490 310 L 1515 310" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-gold)"/>
+<text x="65" y="420" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#66dbd3">NORMAL DIVISION PATH — REGISTERS SEPARATE CLOCKS; ARITHMETIC BETWEEN THEM</text>
+<rect x="65" y="475" width="465" height="260" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="79" y="490" width="8" height="230" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="104" y="517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">SETUP combinational logic</text>
+<text x="104" y="555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Convert signed inputs to magnitudes</text>
+<text x="104" y="584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Count leading zeros; align b &lt;&lt; s</text>
+<text x="104" y="613" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">s = clz(b) − clz(a); left = s + 1</text>
+<text x="104" y="642" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Check |a|&lt;|b| and power-of-two b</text>
+<text x="104" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Power-of-two: quotient shift, rem mask</text>
+<rect x="570" y="475" width="465" height="260" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="584" y="490" width="8" height="230" rx="4" fill="#69baff" stroke="#69baff" stroke-width="2"/>
+<text x="609" y="517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#69baff">Working registers</text>
+<text x="609" y="555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">rem_q: 33-bit partial remainder</text>
+<text x="609" y="584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">quo_q: 32-bit partial quotient</text>
+<text x="609" y="613" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">aligned_q: shifted divisor</text>
+<text x="609" y="642" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">left_q: decisions remaining</text>
+<text x="609" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Loaded in SETUP; updated each RUN clock</text>
+<rect x="1075" y="475" width="525" height="260" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1089" y="490" width="8" height="230" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="1114" y="517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">RUN decision 0</text>
+<text x="1114" y="555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Compare rem with aligned_q</text>
+<text x="1114" y="584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">If it fits, subtract aligned_q</text>
+<text x="1114" y="613" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Append 1 or 0 to partial quotient</text>
+<text x="1114" y="642" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Intermediate result feeds decision 1</text>
+<text x="1114" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Combinational hardware in same clock</text>
+<rect x="1640" y="475" width="595" height="260" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1654" y="490" width="8" height="230" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="1679" y="517" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">RUN decision 1</text>
+<text x="1679" y="555" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Compare updated rem with aligned_q &gt;&gt; 1</text>
+<text x="1679" y="584" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">If it fits, subtract shifted divisor</text>
+<text x="1679" y="613" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Append the second quotient bit</text>
+<text x="1679" y="642" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Update rem_q/quo_q at next clock edge</text>
+<text x="1679" y="671" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Shift aligned_q &gt;&gt; 2; decrement left_q</text>
+<path d="M 1240 380 L 1240 450 L 295 450 L 295 475" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 530 605 L 570 605" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1035 605 L 1075 605" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1600 605 L 1640 605" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1935 735 L 1935 782 L 802 782 L 802 735" fill="none" stroke="#69baff" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-blue)"/>
+<text x="1085" y="773" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#69baff">feedback: next rem, quotient, aligned divisor, steps</text>
+<text x="65" y="851" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#66dbd3">FINISH AND RESULT DELIVERY</text>
+<rect x="65" y="880" width="470" height="240" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="79" y="895" width="8" height="210" rx="4" fill="#ffe08a" stroke="#ffe08a" stroke-width="2"/>
+<text x="104" y="922" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffe08a">Fast-path and early-exit gates</text>
+<text x="104" y="960" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Small dividend: q=0, r=original a</text>
+<text x="104" y="989" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Power-of-two b: shift + mask in SETUP</text>
+<text x="104" y="1018" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Exact zero rem: append remaining 0 bits</text>
+<text x="104" y="1047" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">These avoid unnecessary RUN decisions</text>
+<rect x="575" y="880" width="465" height="240" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="589" y="895" width="8" height="210" rx="4" fill="#ffbf75" stroke="#ffbf75" stroke-width="2"/>
+<text x="614" y="922" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffbf75">FINISH sign correction</text>
+<text x="614" y="960" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Quotient sign = sign(a) XOR sign(b)</text>
+<text x="614" y="989" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Remainder sign = sign(a)</text>
+<text x="614" y="1018" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">final_quo and final_rem are both formed</text>
+<text x="614" y="1047" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">funct3 selects which answer to return</text>
+<rect x="1080" y="880" width="525" height="240" rx="14" fill="#1b3049" stroke="#4a6784" stroke-width="2"/>
+<rect x="1094" y="895" width="8" height="210" rx="4" fill="#69baff" stroke="#69baff" stroke-width="2"/>
+<text x="1119" y="922" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#69baff">One-entry result buffer</text>
+<text x="1119" y="960" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Stores original a, b and signedness</text>
+<text x="1119" y="989" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Stores final quotient and remainder</text>
+<text x="1119" y="1018" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Next matching DIV↔REM reuses answer</text>
+<text x="1119" y="1047" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Miss replaces the one stored pair</text>
+<rect x="1645" y="880" width="590" height="240" rx="14" fill="#1e3d3f" stroke="#4a6784" stroke-width="2"/>
+<rect x="1659" y="895" width="8" height="210" rx="4" fill="#96e5a7" stroke="#96e5a7" stroke-width="2"/>
+<text x="1684" y="922" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#96e5a7">Result mux + result_q register</text>
+<text x="1684" y="960" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Choose cache, special, small, or FINISH</text>
+<text x="1684" y="989" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">result_q holds selected 32-bit answer</text>
+<text x="1684" y="1018" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">DONE: done_o=1, result_o=result_q</text>
+<text x="1684" y="1047" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#f6f9ff">Hold until accept_i; then return IDLE</text>
+<path d="M 1935 735 L 1935 830 L 805 830 L 805 880" fill="none" stroke="#ffbf75" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-orange)"/>
+<path d="M 1040 1001 L 1080 1001" fill="none" stroke="#66dbd3" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<path d="M 1605 1001 L 1645 1001" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-gold)"/>
+<path d="M 810 1120 L 810 1150 L 1940 1150 L 1940 1120" fill="none" stroke="#96e5a7" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-teal)"/>
+<text x="1200" y="1141" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#96e5a7">final_result also writes result_q directly</text>
+<path d="M 1875 380 L 1875 415 L 2265 415 L 2265 1005 L 2235 1005" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linejoin="round" marker-end="url(#head-gold)"/>
+<text x="2020" y="403" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffe08a">direct result bypass</text>
+<rect x="65" y="1190" width="2170" height="322" rx="14" fill="#22314e" stroke="#4a6784" stroke-width="2"/>
+<text x="92" y="1237" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#c6adff">Control signals from the five-state FSM</text>
+<rect x="92" y="1275" width="390" height="126" rx="12" fill="#213853" stroke="#c6adff" stroke-width="2"/>
+<text x="110" y="1319" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">IDLE</text>
+<text x="110" y="1361" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f6f9ff">ready=1; take start</text>
+<rect x="520" y="1275" width="390" height="126" rx="12" fill="#213853" stroke="#c6adff" stroke-width="2"/>
+<text x="538" y="1319" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">SETUP</text>
+<text x="538" y="1361" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f6f9ff">load aligned working state</text>
+<rect x="948" y="1275" width="390" height="126" rx="12" fill="#213853" stroke="#c6adff" stroke-width="2"/>
+<text x="966" y="1319" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">RUN</text>
+<text x="966" y="1361" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f6f9ff">two decisions per clock</text>
+<rect x="1376" y="1275" width="390" height="126" rx="12" fill="#213853" stroke="#c6adff" stroke-width="2"/>
+<text x="1394" y="1319" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">FINISH</text>
+<text x="1394" y="1361" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f6f9ff">restore signs; fill buffer</text>
+<rect x="1804" y="1275" width="390" height="126" rx="12" fill="#213853" stroke="#c6adff" stroke-width="2"/>
+<text x="1822" y="1319" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#c6adff">DONE</text>
+<text x="1822" y="1361" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" fill="#f6f9ff">valid result; await accept</text>
+<path d="M 482 1338 L 520 1338" fill="none" stroke="#c6adff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 8" marker-end="url(#head-purple)"/>
+<path d="M 910 1338 L 948 1338" fill="none" stroke="#c6adff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 8" marker-end="url(#head-purple)"/>
+<path d="M 1338 1338 L 1376 1338" fill="none" stroke="#c6adff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 8" marker-end="url(#head-purple)"/>
+<path d="M 1766 1338 L 1804 1338" fill="none" stroke="#c6adff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="10 8" marker-end="url(#head-purple)"/>
+<text x="92" y="1460" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b7c8dc">RUN loops until left is exhausted or rem becomes zero after a decision group; reset clears state and invalidates the buffer.</text>
+<text x="65" y="1560" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#b7c8dc">Blue = clocked registers   •   Orange = arithmetic/selection   •   Gold = fast or bypass path   •   Purple = control   •   Green = valid result</text>
+<text x="65" y="1594" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b7c8dc">Source: code/div_rem_unit.sv and code/muldiv_unit.sv. This is an RTL block diagram, not a gate-level critical-path report.</text>
+</svg>

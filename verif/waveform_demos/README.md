@@ -36,9 +36,18 @@ source files, not extra simulation runs or measured waveforms.
 | [1000 / 7 walkthrough](divider-run-example.svg) ([PNG](divider-run-example.png)) | The two compare/subtract decisions made per RUN clock. |
 | [Divider test strategy](divider-test-strategy.svg) ([PNG](divider-test-strategy.png)) | Arithmetic oracle, latency checks, boundaries, coverage, reset, and handshake. |
 | [Six processor programs](divider-program-tests.svg) ([PNG](divider-program-tests.png)) | Each application and the feature or pipeline behavior it exercises. |
+| [Five-stage core datapath](rv32im-core-datapath.svg) ([PNG](rv32im-core-datapath.png)) | Where execute, the MDU wrapper, stalls, forwarding, and writeback fit in the processor. |
+| [Divider hardware datapath](divider-hardware-datapath.svg) ([PNG](divider-hardware-datapath.png)) | The saved operands, alignment logic, working registers, two compare/subtract stages, result buffer, and output register. |
 
 The design diagrams can be regenerated with `python3 make_divider_design.py`.
 The test diagrams can be regenerated with `python3 make_divider_tests.py`.
+The datapath diagrams can be regenerated with `python3 make_datapaths.py`.
+For the oral explanation, show the core datapath first, then zoom into the
+divider hardware datapath. The blue blocks are clocked storage; the orange
+blocks are arithmetic between clock edges. The divider's two orange RUN
+decisions are chained in one clock, then their output feeds back to the blue
+working registers. FINISH writes both the result buffer and the answer
+register. DONE holds that answer until the processor accepts it.
 The test diagram cites the recorded 32-bit result of 16,303 arithmetic cases
 and 528/528 operand-length pairs in `DIVIDER_ARCHITECTURE.md`; generating the
 diagram itself does not rerun those tests. The optional 8-bit exhaustive mode
