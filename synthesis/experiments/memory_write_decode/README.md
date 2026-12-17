@@ -9,11 +9,23 @@ memory write-enable flop, with 2,053 loads on the launch signal and a
 79.02 ns reported minimum clock period. The purpose of this branch is to
 test whether explicit decoding improves that **full-core OpenSTA path**.
 
-Preliminary Mac-only, memory-block mapping with the professor-like ABC pass
-sequence gave 420,904.93 um2 for the original and 403,166.67 um2 for the
-candidate. The largest nonconstant net load in a separate mapping changed
-from about 2,030 to 1,024. These are not full-core OpenSTA measurements;
-the clock period may improve, stay the same, or worsen.
+The matched full-core EECS lab run used the repository's unmodified
+`synthesis/synthesis.ys`, Sky130 library and OpenSTA script on both commits:
+
+| Metric | Baseline `e141cbf` | Decoder `12bd69a` |
+| --- | ---: | ---: |
+| Mapped core area (um2) | 526,763.9584 | 517,577.6480 |
+| Minimum clock period (ns) | 79.02 | 22.07 |
+| Estimated maximum frequency (MHz) | 12.66 | 45.31 |
+| WNS at 10 ns (ns) | -69.02 | -12.07 |
+| TNS at 10 ns (ns) | -600,845.50 | -34,457.05 |
+
+The decoder reduces area by 1.74% and the estimated minimum clock period
+by 72.07%. The 10 ns target is **still not met**. These are synthesis-level
+estimates, not placed-and-routed silicon timing. The new critical-path cell
+IDs differ; their RTL source has not yet been traced. The full lab logs are
+in `/tmp` on the EECS lab machine, and the screenshot is saved as
+[`lab-synthesis-comparison.png`](lab-synthesis-comparison.png).
 
 ## Run on the EECS lab
 
@@ -50,5 +62,13 @@ make -C verif sim TEST_DIR=multiplier_apps
 
 The normal processor simulator uses the large memory path, so those programs
 check integration but do not replace the 256-word memory test or full-core
-synthesis timing. Do not merge this branch until correctness and timing are
-compared against the fixed baseline using identical settings.
+synthesis timing.
+
+## Verification recorded before integration
+
+The 256-word `memory_write_decode_tb` passed 500 masked writes, boundary
+words, and invalid-address writes with Verilator 5.052. On the same candidate
+code, all 10 `m-pipeline_tests`, 6 `divider_apps`, 4 `multiplier_apps`, and
+8 selected load/store instruction benchmarks (`lb`, `lbu`, `lh`, `lhu`, `lw`,
+`sb`, `sh`, `sw`) passed. These results verify functionality in the tested
+configurations; they do not mean the 10 ns timing target is met.
