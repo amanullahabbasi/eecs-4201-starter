@@ -1,7 +1,9 @@
 # Synthesis evidence for the oral meeting
 
-Open the [comparison diagram](stage2-vs-stage4.svg) or the
-[explanation diagram](synthesis-explained.svg). Both show the **final** Stage 4
+Open the [critical-path visual](critical-path-improvement.png) ([editable SVG](critical-path-improvement.svg))
+for the controlled Stage 4 before/after decoder experiment. The
+[Stage 2 versus Stage 4 diagram](stage2-vs-stage4.svg) and
+[synthesis explanation](synthesis-explained.svg) show the **final** Stage 4
 memory-decoder build. The [divider trade-off diagram](divider-architecture-tradeoffs.svg)
 includes an older STEPS sweep based on ABC delay, not OpenSTA timing.
 
@@ -50,4 +52,5 @@ Regenerate the current SVG diagrams with:
 ```sh
 python3 synthesis/comparison/make_comparison.py
 python3 synthesis/comparison/make_synthesis_explainers.py
+python3 synthesis/comparison/make_critical_path_visual.py
 ```
