@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+<title id="title">Stage 4 critical path before and after memory write decoding</title>
+<desc id="desc">A matched synthesis run reduced the full-core minimum clock period from 79.02 to 22.07 nanoseconds. The worst path moved from a high-fanout memory write enable to the store-data forwarding route. Both runs miss a 10-nanosecond target.</desc>
+<rect x="0" y="0" width="1920" height="1200" rx="0" fill="#08121f" stroke="#08121f" stroke-width="0"/>
+<text x="72" y="77" font-family="Inter, Arial, Helvetica, sans-serif" font-size="48" font-weight="750" fill="#f4f8ff" text-anchor="start">Stage 4 critical path: before and after</text>
+<text x="72" y="116" font-family="Inter, Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#afc1d5" text-anchor="start">Matched full-core Yosys + Sky130 + OpenSTA run  •  one RTL change: explicit memory word write selects</text>
+<rect x="1535" y="39" width="313" height="51" rx="13" fill="#193550" stroke="#356789" stroke-width="2"/>
+<text x="1692" y="72" font-family="Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="720" fill="#78aefb" text-anchor="middle">CLOCK TARGET  10 ns</text>
+<rect x="72" y="155" width="1188" height="410" rx="20" fill="#122238" stroke="#35506a" stroke-width="2"/>
+<text x="108" y="207" font-family="Inter, Arial, Helvetica, sans-serif" font-size="31" font-weight="740" fill="#f4f8ff" text-anchor="start">Minimum clock period</text>
+<text x="108" y="244" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#afc1d5" text-anchor="start">Lower is faster. Bars use a common 0–85 ns scale.</text>
+<rect x="970" y="181" width="248" height="56" rx="12" fill="#123b39" stroke="#317b70" stroke-width="2"/>
+<text x="1094" y="217" font-family="Inter, Arial, Helvetica, sans-serif" font-size="30" font-weight="750" fill="#65d7ac" text-anchor="middle">−72.07%</text>
+<text x="108" y="327" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f6b868" text-anchor="start">Before decoder</text>
+<rect x="342" y="293" width="777" height="51" rx="8" fill="#24374f" stroke="#24374f" stroke-width="2"/>
+<rect x="342" y="293" width="722.3357647058823" height="51" rx="8" fill="#f6b868" stroke="#f6b868" stroke-width="2"/>
+<text x="1213" y="330" font-family="Inter, Arial, Helvetica, sans-serif" font-size="29" font-weight="730" fill="#f4f8ff" text-anchor="end">79.02 ns</text>
+<text x="108" y="445" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#65d7ac" text-anchor="start">After decoder</text>
+<rect x="342" y="411" width="777" height="51" rx="8" fill="#24374f" stroke="#24374f" stroke-width="2"/>
+<rect x="342" y="411" width="201.74576470588235" height="51" rx="8" fill="#65d7ac" stroke="#65d7ac" stroke-width="2"/>
+<text x="1213" y="448" font-family="Inter, Arial, Helvetica, sans-serif" font-size="29" font-weight="730" fill="#f4f8ff" text-anchor="end">22.07 ns</text>
+<path d="M 433.4117647058823 282 L 433.4117647058823 482" fill="none" stroke="#78aefb" stroke-width="3" stroke-dasharray="8 8"/>
+<text x="446.4117647058823" y="510" font-family="Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#78aefb" text-anchor="start">10 ns goal</text>
+<text x="108" y="543" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#afc1d5" text-anchor="start">56.95 ns shorter period  •  estimated fmax 12.66 → 45.31 MHz</text>
+<rect x="1287" y="155" width="561" height="195" rx="20" fill="#122238" stroke="#35506a" stroke-width="2"/>
+<text x="1321" y="204" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f4f8ff" text-anchor="start">Estimated maximum clock</text>
+<text x="1321" y="252" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#f6b868" text-anchor="start">12.66</text>
+<text x="1435" y="249" font-family="Inter, Arial, Helvetica, sans-serif" font-size="35" font-weight="500" fill="#afc1d5" text-anchor="start">→</text>
+<text x="1490" y="252" font-family="Inter, Arial, Helvetica, sans-serif" font-size="34" font-weight="740" fill="#65d7ac" text-anchor="start">45.31 MHz</text>
+<text x="1321" y="314" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#afc1d5" text-anchor="start">3.58× higher estimate</text>
+<rect x="1287" y="370" width="561" height="195" rx="20" fill="#122238" stroke="#35506a" stroke-width="2"/>
+<text x="1321" y="419" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#f4f8ff" text-anchor="start">Mapped cell area</text>
+<text x="1321" y="466" font-family="Inter, Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#f6b868" text-anchor="start">526,764</text>
+<text x="1518" y="463" font-family="Inter, Arial, Helvetica, sans-serif" font-size="31" font-weight="500" fill="#afc1d5" text-anchor="start">→</text>
+<text x="1576" y="466" font-family="Inter, Arial, Helvetica, sans-serif" font-size="29" font-weight="740" fill="#65d7ac" text-anchor="start">517,578</text>
+<text x="1321" y="527" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#afc1d5" text-anchor="start">−9,186 µm²  (−1.74%)</text>
+<text x="72" y="624" font-family="Inter, Arial, Helvetica, sans-serif" font-size="32" font-weight="740" fill="#f4f8ff" text-anchor="start">What changed in the worst path</text>
+<text x="72" y="659" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#afc1d5" text-anchor="start">The decoder removed the old high-fanout control bottleneck. The next slowest path is store data.</text>
+<rect x="72" y="690" width="863" height="295" rx="20" fill="#122238" stroke="#35506a" stroke-width="2"/>
+<rect x="956" y="690" width="892" height="295" rx="20" fill="#122238" stroke="#35506a" stroke-width="2"/>
+<text x="106" y="734" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="740" fill="#f6b868" text-anchor="start">BEFORE  •  79.02 ns</text>
+<text x="990" y="734" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="740" fill="#65d7ac" text-anchor="start">AFTER  •  22.07 ns</text>
+<rect x="107" y="782" width="289" height="89" rx="12" fill="#182d45" stroke="#f6b868" stroke-width="2"/><text x="251.5" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">ex_mem_result[31]</text><text x="251.5" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">launch register</text>
+<path d="M 407 827 L 495 827" fill="none" stroke="#f6b868" stroke-width="3"/><path d="M 494 819 L 508 827 L 494 835" fill="none" stroke="#f6b868" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="520" y="782" width="370" height="89" rx="12" fill="#182d45" stroke="#f6b868" stroke-width="2"/><text x="705.0" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">memory write-enable</text><text x="705.0" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">capture register</text>
+<text x="107" y="925" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="650" fill="#f4f8ff" text-anchor="start">Reported launch fanout: 2,053 loads</text>
+<text x="107" y="954" font-family="Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#afc1d5" text-anchor="start">Large decode/control network fed the write enable.</text>
+<rect x="988" y="782" width="179" height="89" rx="12" fill="#182d45" stroke="#65d7ac" stroke-width="2"/><text x="1077.5" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">mem_wb_rd[1]</text><text x="1077.5" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">launch</text>
+<path d="M 1174 827 L 1197 827" fill="none" stroke="#65d7ac" stroke-width="3"/><path d="M 1196 819 L 1210 827 L 1196 835" fill="none" stroke="#65d7ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1220" y="782" width="190" height="89" rx="12" fill="#182d45" stroke="#65d7ac" stroke-width="2"/><text x="1315.0" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">rs2 match</text><text x="1315.0" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">comparison</text>
+<path d="M 1417 827 L 1439 827" fill="none" stroke="#65d7ac" stroke-width="3"/><path d="M 1438 819 L 1452 827 L 1438 835" fill="none" stroke="#65d7ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1462" y="782" width="156" height="89" rx="12" fill="#182d45" stroke="#65d7ac" stroke-width="2"/><text x="1540.0" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">store-data</text><text x="1540.0" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">mux</text>
+<path d="M 1625 827 L 1646 827" fill="none" stroke="#65d7ac" stroke-width="3"/><path d="M 1645 819 L 1659 827 L 1645 835" fill="none" stroke="#65d7ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1668" y="782" width="150" height="89" rx="12" fill="#182d45" stroke="#65d7ac" stroke-width="2"/><text x="1743.0" y="820.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">RAM word 0</text><text x="1743.0" y="848.5" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="middle">bit 21 D</text>
+<text x="990" y="925" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="start">Via m_store_data and memory_controller.write_data</text>
+<text x="990" y="954" font-family="Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#afc1d5" text-anchor="start">Data input (D), not memory write enable (DE).</text>
+<rect x="72" y="1009" width="1776" height="123" rx="16" fill="#182738" stroke="#45637b" stroke-width="2"/>
+<text x="105" y="1057" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="740" fill="#ff8c91" text-anchor="start">10 ns target still missed</text>
+<text x="105" y="1091" font-family="Inter, Arial, Helvetica, sans-serif" font-size="21" font-weight="650" fill="#f4f8ff" text-anchor="start">WNS  -69.02 → -12.07 ns</text>
+<path d="M 630 1030 L 630 1112" fill="none" stroke="#35506a" stroke-width="2"/>
+<text x="665" y="1057" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="740" fill="#78aefb" text-anchor="start">Why 22.07 ns?</text>
+<text x="665" y="1091" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="start">19.87 ns data arrival + 2.19 ns setup ≈ 22.07 ns</text>
+<path d="M 1260 1030 L 1260 1112" fill="none" stroke="#35506a" stroke-width="2"/>
+<text x="1295" y="1057" font-family="Inter, Arial, Helvetica, sans-serif" font-size="24" font-weight="740" fill="#f6b868" text-anchor="start">Total negative slack</text>
+<text x="1295" y="1091" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="650" fill="#f4f8ff" text-anchor="start">TNS  −600,845.50 → −34,457.05 ns</text>
+<text x="72" y="1171" font-family="Inter, Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#afc1d5" text-anchor="start">Evidence: fixed-commit EECS lab comparison and final OpenSTA/netlist excerpt. Identical synthesis settings; mapped-cell estimate, not post-layout timing.</text>
+</svg>
