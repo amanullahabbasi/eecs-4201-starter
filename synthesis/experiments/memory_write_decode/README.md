@@ -1,6 +1,6 @@
 # Memory write decoder timing experiment
 
-This branch changes only the small, 256-word synthesis memory write path.
+This change on `main` updates only the small, 256-word synthesis memory write path.
 It gives each word an explicit write select instead of a variable-indexed
 write. The large simulation memory retains the original indexed write.
 
@@ -34,7 +34,7 @@ Use `/tmp` because the home directory may be at its quota. Enter the same
 
 ```bash
 cd /tmp
-git clone --branch aman/memory-write-decode-experiment https://github.com/amanullahabbasi/eecs-4201-starter.git eecs4201-memory-decode
+git clone --branch main https://github.com/amanullahabbasi/eecs-4201-starter.git eecs4201-memory-decode
 cd eecs4201-memory-decode
 librelane
 bash synthesis/experiments/memory_write_decode/compare_on_lab.sh
