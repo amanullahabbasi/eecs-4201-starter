@@ -22,8 +22,10 @@ The matched full-core EECS lab run used the repository's unmodified
 
 The decoder reduces area by 1.74% and the estimated minimum clock period
 by 72.07%. The 10 ns target is **still not met**. These are synthesis-level
-estimates, not placed-and-routed silicon timing. The new critical-path cell
-IDs differ; their RTL source has not yet been traced. The full lab logs are
+estimates, not placed-and-routed silicon timing. The new critical path has
+since been [traced to the store-data forwarding route](final-critical-path.md):
+`mem_wb_rd[1]` through the store-data selection logic to memory word 0 bit 21.
+The full lab logs are
 in `/tmp` on the EECS lab machine, and the screenshot is saved as
 [`lab-synthesis-comparison.png`](lab-synthesis-comparison.png).
 

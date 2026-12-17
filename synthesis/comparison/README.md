@@ -18,8 +18,8 @@ includes an older STEPS sweep based on ABC delay, not OpenSTA timing.
 The final Stage 4 area is 53,802.8512 µm² (11.60%) above the submitted
 Stage 2 report. Its reported minimum period is 0.25 ns shorter. **Both
 reports fail the 10 ns target.** These are mapped-cell estimates, not
-physical chip measurements. The endpoint IDs are mapped cells; the new
-final Stage 4 RTL critical path has not been identified.
+physical chip measurements. The [final path trace](../experiments/memory_write_decode/final-critical-path.md)
+maps the launch to `mem_wb_rd[1]` and the capture to memory word 0 bit 21.
 
 The strongest *controlled* timing comparison is within Stage 4. The
 [memory decoder experiment](../experiments/memory_write_decode/README.md)
@@ -27,8 +27,8 @@ ran commits `e141cbf` and `12bd69a` with identical Yosys, Slang, ABC,
 Sky130, and OpenSTA scripts. Area fell by 9,186.3104 µm² (1.74%) and the
 minimum period fell from 79.02 to 22.07 ns. The predecoder path launched
 from `ex_mem_result[31]` into the memory write-enable network with fanout
-2,053. The new critical-path IDs differ, and must not be attributed to the
-divider or memory without tracing the mapped netlist.
+2,053. The new critical path runs through store-data forwarding and the
+memory controller to a RAM data flop, not through the divider itself.
 
 The submitted [Stage 2 PDF](../Stage%202%20Synthesis%20and%20Timing%20Report.pdf)
 reports sequential-element area 287,615.8464 µm². Stage 4 sequential and

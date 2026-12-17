@@ -129,8 +129,10 @@ is a combinational mapping estimate with `WireLoad = none`; it is **not** an
 OpenSTA minimum clock period, WNS, or a proven maximum frequency. The tool
 available on this Mac did not include `sta` during that earlier experiment.
 A later full-core [EECS lab OpenSTA result](synthesis/comparison/README.md)
-reports 22.07 ns for the final Stage 4 build. Its mapped cell IDs have not
-been traced to a named RTL register-to-register path. Do not use 7.971 ns
+reports 22.07 ns for the final Stage 4 build. Its
+[critical path](synthesis/experiments/memory_write_decode/final-critical-path.md)
+runs from `mem_wb_rd[1]` through store-data forwarding to a memory data
+flop. Do not use 7.971 ns
 to claim that the core meets 100 MHz.
 The small mapped-delay changes between intermediate builds can result from
 ABC remapping; they do not prove that the handshake itself improved timing.

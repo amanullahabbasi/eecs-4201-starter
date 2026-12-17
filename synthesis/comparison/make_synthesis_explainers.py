@@ -124,7 +124,7 @@ def synthesis_story():
     p.append(txt(91, 1093, "How to explain the result", 28, GREEN, 700))
     p.append(txt(91, 1135, "Area: Stage 4 adds arithmetic units, control, and stored state for RV32M.", 22, WHITE))
     p.append(txt(91, 1173, "Timing: both reports miss 10 ns; the final Stage 4 period is 22.07 ns.", 22, WHITE))
-    p.append(txt(91, 1211, "The flip-flop IDs do not reveal the RTL path, so this comparison cannot blame the divider alone.", 21, WHITE))
+    p.append(txt(91, 1211, "Final Stage 4 path: mem_wb_rd[1] through store-data forwarding to a memory data flop.", 21, WHITE))
     p.append(txt(91, 1251, "Stage 4 sequential/combinational area was not shown; those components cannot be compared here.", 21, WHITE))
     p.append(txt(91, 1296, "These are mapped-cell estimates, not a measured physical chip frequency.", 19, MUTED))
 

@@ -1,0 +1,58 @@
+EECS lab terminal excerpt supplied by Aman, Dec 16, 2026.
+Source directory: /tmp/eecs4201-memory-compare.o7rCp4/candidate
+
+synth.v launch instance (lines 376832-376837):
+  (* src = "code/rv_core.sv:474.5" *)
+  sky130_fd_sc_hd__dfxtp_1 _117962_ (
+    .CLK(clk),
+    .D(_057574_),
+    .Q(mem_wb_rd[1])
+  );
+
+synth.v capture instance (lines 315746-315751):
+  sky130_fd_sc_hd__edfxtp_1 _107781_ (
+    .CLK(clk),
+    .D(\memory1.ram.data_i [21]),
+    .DE(_001217_),
+    .Q(\memory1.ram.main_memory[0] [21])
+  );
+
+synthesis.log maximum path excerpt:
+Startpoint: _117962_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _107781_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+ Delay    Time   Description
+---------------------------------------------------------
+  0.00    0.00   clock clk (rise edge)
+  0.00    0.00   clock network delay (ideal)
+  0.00    0.00 ^ _117962_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  0.71    0.71 ^ _117962_/Q (sky130_fd_sc_hd__dfxtp_1)
+  0.15    0.87 v _063227_/Y (sky130_fd_sc_hd__inv_4)
+  0.15    1.01 ^ _063228_/Y (sky130_fd_sc_hd__nand2_4)
+  0.07    1.09 v _063232_/Y (sky130_fd_sc_hd__nor2_4)
+  0.08    1.16 ^ _063234_/Y (sky130_fd_sc_hd__nand2_4)
+  0.08    1.24 v _063235_/Y (sky130_fd_sc_hd__nand2_4)
+  0.27    1.52 ^ _106379_/Y (sky130_fd_sc_hd__nor4_1)
+  0.17    1.68 v _106383_/Y (sky130_fd_sc_hd__nand2_1)
+  0.18    1.87 ^ _106407_/Y (sky130_fd_sc_hd__lpflow_clkinvkapwr_1)
+  0.42    2.29 ^ _106408_/X (sky130_fd_sc_hd__clkbuf_1)
+  0.23    2.51 v _106410_/Y (sky130_fd_sc_hd__o21ai_0)
+  9.49   12.01 ^ _106411_/Y (sky130_fd_sc_hd__nor2_1)
+  2.54   14.55 v _106490_/Y (sky130_fd_sc_hd__o21ai_0)
+  5.33   19.87 ^ _106491_/Y (sky130_fd_sc_hd__nand2_1)
+  0.00   19.87 ^ _107781_/D (sky130_fd_sc_hd__edfxtp_1)
+         19.87   data arrival time
+
+ 10.00   10.00   clock clk (rise edge)
+  0.00   10.00   clock network delay (ideal)
+  0.00   10.00   clock reconvergence pessimism
+         10.00 ^ _107781_/CLK (sky130_fd_sc_hd__edfxtp_1)
+ -2.19    7.81   library setup time
+          7.81   data required time
+---------------------------------------------------------
+          7.81   data required time
+        -19.87   data arrival time
+---------------------------------------------------------
+        -12.07   slack (VIOLATED)
