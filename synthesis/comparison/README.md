@@ -1,62 +1,53 @@
-# Stage 2 and Stage 4 synthesis comparison
+# Synthesis evidence for the oral meeting
 
-Open [stage2-vs-stage4.svg](stage2-vs-stage4.svg) for the oral walkthrough.
-The three images in this folder are the underlying evidence:
+Open the [comparison diagram](stage2-vs-stage4.svg) or the
+[explanation diagram](synthesis-explained.svg). Both show the **final** Stage 4
+memory-decoder build. The [divider trade-off diagram](divider-architecture-tradeoffs.svg)
+includes an older STEPS sweep based on ABC delay, not OpenSTA timing.
 
-- [Stage 2 submitted report, rendered as an image](stage2-report.png). The
-  original PDF remains at `synthesis/Stage 2 Synthesis and Timing Report.pdf`.
-- [Latest Stage 4 area and timing summary](stage4-summary.png).
-- [Latest Stage 4 timing detail](stage4-timing-detail.png).
+| Full `rv_core` result | Submitted Stage 2 | Stage 4 before memory decoder | Final Stage 4 |
+| --- | ---: | ---: | ---: |
+| Mapped Sky130 cell area (µm²) | 463,774.7968 | 526,763.9584 | 517,577.6480 |
+| Minimum clock period (ns) | 22.32 | 79.02 | 22.07 |
+| Estimated maximum frequency (MHz) | 44.81 | 12.66 | 45.31 |
+| WNS at 10 ns (ns) | −12.32 | −69.02 | −12.07 |
+| TNS at 10 ns (ns) | −33,525.84 | −600,845.50 | −34,457.05 |
+| Max-path startpoint | `_94409_` | `_118973_` | `_117962_` |
+| Max-path endpoint | `_85199_` | `_109351_` | `_107781_` |
 
-For a beginner-friendly explanation, use
-[Synthesis explained](synthesis-explained.svg) ([PNG](synthesis-explained.png)).
-It shows the RTL-to-cell-to-timing flow, the measured whole-core comparison,
-WNS/TNS, and the limits of what the reports prove. The companion
-[divider architecture trade-offs](divider-architecture-tradeoffs.svg)
-([PNG](divider-architecture-tradeoffs.png)) shows the benefit and hardware cost
-of each divider feature, along with an **older** STEPS sweep. That sweep used
-ABC delay estimates and must not be presented as the latest OpenSTA timing.
-Both explanatory diagrams can be regenerated with
-`python3 synthesis/comparison/make_synthesis_explainers.py`.
+The final Stage 4 area is 53,802.8512 µm² (11.60%) above the submitted
+Stage 2 report. Its reported minimum period is 0.25 ns shorter. **Both
+reports fail the 10 ns target.** These are mapped-cell estimates, not
+physical chip measurements. The endpoint IDs are mapped cells; the new
+final Stage 4 RTL critical path has not been identified.
 
-For the oral explanation: synthesis maps the RTL to Sky130 cells; the cell
-areas add up to the mapped core area; static timing checks paths between
-registers against a clock target. Stage 4 adds RV32M hardware, so more area
-is expected. Its reported minimum period is longer, but the archived path
-endpoints are mapped flip-flop IDs and do not prove which RTL block caused it.
+The strongest *controlled* timing comparison is within Stage 4. The
+[memory decoder experiment](../experiments/memory_write_decode/README.md)
+ran commits `e141cbf` and `12bd69a` with identical Yosys, Slang, ABC,
+Sky130, and OpenSTA scripts. Area fell by 9,186.3104 µm² (1.74%) and the
+minimum period fell from 79.02 to 22.07 ns. The predecoder path launched
+from `ex_mem_result[31]` into the memory write-enable network with fanout
+2,053. The new critical-path IDs differ, and must not be attributed to the
+divider or memory without tracing the mapped netlist.
 
-| Full `rv_core` measurement | Stage 2 report | Latest Stage 4 lab screenshot |
-| --- | ---: | ---: |
-| Mapped cell area | 463,774.7968 µm² | 526,763.9584 µm² |
-| Sequential-element area | 287,615.8464 µm² | Not shown |
-| Minimum clock period | 22.32 ns | 79.02 ns |
-| Estimated maximum frequency | 44.81 MHz | 12.66 MHz |
-| WNS at 10 ns target | −12.32 ns | −69.02 ns |
-| TNS at 10 ns target | −33,525.84 ns | −600,845.50 ns |
-| Reported max-path startpoint | `_94409_` | `_118973_` |
-| Reported max-path endpoint | `_85199_` | `_109351_` |
+The submitted [Stage 2 PDF](../Stage%202%20Synthesis%20and%20Timing%20Report.pdf)
+reports sequential-element area 287,615.8464 µm². Stage 4 sequential and
+combinational area are unavailable from the preserved screenshot, so no
+corresponding comparison is claimed. The separate archived Stage 2 log
+reports 479,444.8256 µm² area from another run; do not mix it with the
+submitted Stage 2 baseline. The screenshots do not establish that every
+Stage 2 setting matched Stage 4.
 
-The Stage 4 area is 62,989.1616 µm² (13.58%) higher. Its reported minimum
-period is 3.54 times the Stage 2 value. Both designs miss the 10 ns constraint
-in these reports. The Stage 4 screenshot does not show sequential area or the
-complete synthesis log, so those cannot be compared or independently audited
-here. Both reports refer to the course Yosys/Sky130/OpenSTA flow, but the
-screenshots alone do not prove every synthesis setting was identical.
+Evidence: [Stage 2 report image](stage2-report.png),
+[predecoder Stage 4 area](stage4-summary.png),
+[predecoder Stage 4 timing](stage4-timing-detail.png), and
+[final matched lab result](../experiments/memory_write_decode/lab-synthesis-comparison.png).
+The older [PNG explanation](synthesis-explained.png) records the predecoder
+Stage 4 run; use the updated SVG above for the meeting.
 
-The separate archived `synthesis/yosys_stage2.log` reports area
-479,444.8256 for another Stage 2 run. This visual uses the **submitted Stage 2
-report** value above; do not mix the two baselines. A fresh matched-settings
-rerun is needed for a strict same-flow comparison.
-
-The mapped flip-flop IDs identify endpoints in a gate-level timing report;
-they do not identify the corresponding RTL signals. The change in timing is
-for the whole RV32IM core and **cannot be attributed to the divider alone**
-from these summaries. The result is an estimate from synthesized standard
-cells, not a measured physical chip frequency.
-
-To update the visual after getting a new Stage 4 log, edit the measured values
-in `make_comparison.py`, keep a copy of the source report, and run:
+Regenerate the current SVG diagrams with:
 
 ```sh
 python3 synthesis/comparison/make_comparison.py
+python3 synthesis/comparison/make_synthesis_explainers.py
 ```

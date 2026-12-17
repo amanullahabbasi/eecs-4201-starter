@@ -38,7 +38,7 @@ LINE_COUNT := $(strip $(shell [ -f "$(FULL_PATH)" ] && grep -c '[^[:space:]]' "$
 # Automatically collect all .sv files in design/code/
 DESIGN_SRCS := $(wildcard $(DESIGN_DIR)/*.sv)
 
-.PHONY: all clean help run run-all sim sim-all $(SIM_DIR)
+.PHONY: all clean help run run-all sim sim-all tb-memory_write_decode_tb $(SIM_DIR)
 
 all: sim-all
 
@@ -164,6 +164,20 @@ sim-all:
 # ==============================================================================
 # STANDALONE TESTBENCH RUNNER (Isolates single testbenches without hardcoding HUTs)
 # ==============================================================================
+
+# Exercise the 256-word memory configuration used by synthesis.
+tb-memory_write_decode_tb:
+	$(VERILATOR) -Wno-fatal --binary --timing -DSYNTHESIS \
+		-I$(DESIGN_DIR) --top-module memory_write_decode_tb \
+		$(VERIF_DIR)/memory_write_decode_tb.sv $(DESIGN_DIR)/main_memory.sv \
+		--Mdir $(OBJ_DIR)_memory_write_decode_tb
+	$(OBJ_DIR)_memory_write_decode_tb/Vmemory_write_decode_tb +CHECK_INVALID
+	$(VERILATOR) -Wno-fatal --binary --timing -DMEM_DEPTH=2048 \
+		-I$(DESIGN_DIR) --top-module memory_write_decode_tb \
+		$(VERIF_DIR)/memory_write_decode_tb.sv $(DESIGN_DIR)/main_memory.sv \
+		--Mdir $(OBJ_DIR)_memory_indexed_tb
+	$(OBJ_DIR)_memory_indexed_tb/Vmemory_write_decode_tb \
+		+MEM_PATH=$(TESTS_BASE_DIR)/sample-bmarks/test1.x +CHECK_INVALID +LARGE_MEMORY
 
 # Unique prefix prevents conflicts with existing run rules (e.g., make tb-template_tb)
 tb-%: $(SIM_DIR)

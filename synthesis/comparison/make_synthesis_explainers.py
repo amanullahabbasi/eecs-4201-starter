@@ -1,4 +1,4 @@
-"""Make explanatory synthesis diagrams from the archived comparison values.
+"""Make explanatory synthesis diagrams from the reported comparison values.
 
 The measured Stage 2/4 numbers are shared with make_comparison.py. The earlier
 STEPS sweep comes from DIVIDER_UPGRADE.md and is explicitly labeled as ABC.
@@ -98,11 +98,11 @@ def synthesis_story():
     a2, a4 = STAGE2["area"], STAGE4["area"]
     period2, period4 = STAGE2["period"], STAGE4["period"]
     measurement_panel(p, 65, "Mapped cell area", "µm² · more cells use more silicon", a2, a4,
-                      550000, lambda v: f"{v:,.0f} µm²", "+62,989 µm²  /  +13.58%")
+                      550000, lambda v: f"{v:,.0f} µm²", "+53,803 µm²  /  +11.60%")
     measurement_panel(p, 640, "Minimum clock period", "ns · lower is faster", period2, period4,
-                      85, lambda v: f"{v:.2f} ns", "+56.70 ns  /  3.54× longer")
+                      30, lambda v: f"{v:.2f} ns", "−0.25 ns reported")
     measurement_panel(p, 1215, "Estimated max clock", "MHz · higher is faster", STAGE2["fmax"], STAGE4["fmax"],
-                      50, lambda v: f"{v:.2f} MHz", "44.81 → 12.66 MHz")
+                      50, lambda v: f"{v:.2f} MHz", "44.81 → 45.31 MHz")
 
     p.append(rect(65, 744, 1670, 262))
     p.append(txt(91, 791, "Timing at the 10 ns target", 27, WHITE, 700))
@@ -123,12 +123,12 @@ def synthesis_story():
     p.append(rect(65, 1042, 1670, 295, "#183b3e", "#439b98"))
     p.append(txt(91, 1093, "How to explain the result", 28, GREEN, 700))
     p.append(txt(91, 1135, "Area: Stage 4 adds arithmetic units, control, and stored state for RV32M.", 22, WHITE))
-    p.append(txt(91, 1173, "Timing: both reports miss 10 ns; Stage 4's estimated worst path is much longer.", 22, WHITE))
+    p.append(txt(91, 1173, "Timing: both reports miss 10 ns; the final Stage 4 period is 22.07 ns.", 22, WHITE))
     p.append(txt(91, 1211, "The flip-flop IDs do not reveal the RTL path, so this comparison cannot blame the divider alone.", 21, WHITE))
     p.append(txt(91, 1251, "Stage 4 sequential/combinational area was not shown; those components cannot be compared here.", 21, WHITE))
     p.append(txt(91, 1296, "These are mapped-cell estimates, not a measured physical chip frequency.", 19, MUTED))
 
-    p.append(txt(65, 1393, "Source: submitted Stage 2 report + Dec 16 Stage 4 lab screenshots in this folder.", 19, MUTED))
+    p.append(txt(65, 1393, "Sources: submitted Stage 2 report + Dec 16 final Stage 4 lab comparison screenshot.", 19, MUTED))
     p.append(txt(65, 1428, "The screenshots alone do not prove every flow setting matched. The separate archived Stage 2 log uses a different area baseline.",
                  19, MUTED))
     p.append(txt(65, 1465, "WNS = required arrival − actual arrival; TNS adds negative slack across violating endpoints.",

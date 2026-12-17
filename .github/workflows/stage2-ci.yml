@@ -1,4 +1,4 @@
-name: Stage 2 smoke tests
+name: RV32IM processor regression
 
 on:
   push:
@@ -38,6 +38,12 @@ jobs:
       - name: RV32M iterative multiplier testbench
         run: make -C verif tb-mul_iter_tb VERILATOR="verilator -Wno-fatal"
 
+      - name: RV32M result acceptance handshake
+        run: make -C verif tb-muldiv_handshake_tb VERILATOR="verilator -Wno-fatal"
+
+      - name: Synthesized memory write decoder
+        run: make -C verif tb-memory_write_decode_tb VERILATOR="verilator -Wno-fatal"
+
       - name: RV32M decode and control testbench
         run: make -C verif tb-m_control_tb VERILATOR="verilator -Wno-fatal"
 
@@ -51,3 +57,24 @@ jobs:
 
       - name: Divider application programs
         run: make -C verif sim TEST_DIR=divider_apps VERILATOR="verilator -Wno-fatal"
+
+      - name: Multiplier application programs
+        run: make -C verif sim TEST_DIR=multiplier_apps VERILATOR="verilator -Wno-fatal"
+
+  c-programs:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install simulator and RISC-V compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator make g++ gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+
+      - name: Run C division examples on the processor
+        env:
+          VERILATOR: verilator -Wno-fatal
+        run: |
+          python3 verif/run_c.py verif/tests/c_examples/division.c --expected 1
+          python3 verif/run_c.py verif/tests/c_examples/power_two_division.c --expected 1 --opt 2

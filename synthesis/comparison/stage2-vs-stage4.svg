@@ -10,24 +10,24 @@
 <rect x="94" y="284" width="405" height="30" rx="6" fill="#273854"/>
 <rect x="94" y="284" width="313.04798784" height="30" rx="6" fill="#61adff"/>
 <text x="94" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffbd66" text-anchor="start">Stage 4</text>
-<text x="503" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">526,764</text>
+<text x="503" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">517,578</text>
 <rect x="94" y="388" width="405" height="30" rx="6" fill="#273854"/>
-<rect x="94" y="388" width="355.56567192" height="30" rx="6" fill="#ffbd66"/>
+<rect x="94" y="388" width="349.3649124" height="30" rx="6" fill="#ffbd66"/>
 <rect x="90" y="464" width="422" height="52" rx="9" fill="#24334c"/>
-<text x="301" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">+13.6% area</text>
+<text x="301" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">+11.6% area</text>
 <rect x="564" y="150" width="472" height="386" rx="18" fill="#142139"/>
 <text x="591" y="197" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f5f8ff" text-anchor="start">Minimum clock period</text>
 <text x="591" y="226" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">ns · lower is faster</text>
 <text x="593" y="268" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#61adff" text-anchor="start">Stage 2</text>
 <text x="1002" y="268" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">22.32 ns</text>
 <rect x="593" y="284" width="405" height="30" rx="6" fill="#273854"/>
-<rect x="593" y="284" width="106.34823529411766" height="30" rx="6" fill="#61adff"/>
+<rect x="593" y="284" width="301.32" height="30" rx="6" fill="#61adff"/>
 <text x="593" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffbd66" text-anchor="start">Stage 4</text>
-<text x="1002" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">79.02 ns</text>
+<text x="1002" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">22.07 ns</text>
 <rect x="593" y="388" width="405" height="30" rx="6" fill="#273854"/>
-<rect x="593" y="388" width="376.5070588235294" height="30" rx="6" fill="#ffbd66"/>
+<rect x="593" y="388" width="297.945" height="30" rx="6" fill="#ffbd66"/>
 <rect x="589" y="464" width="422" height="52" rx="9" fill="#24334c"/>
-<text x="800" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">3.54× longer period</text>
+<text x="800" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">0.25 ns shorter</text>
 <rect x="1063" y="150" width="472" height="386" rx="18" fill="#142139"/>
 <text x="1090" y="197" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#f5f8ff" text-anchor="start">Estimated maximum clock</text>
 <text x="1090" y="226" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">MHz · higher is faster</text>
@@ -36,11 +36,11 @@
 <rect x="1092" y="284" width="405" height="30" rx="6" fill="#273854"/>
 <rect x="1092" y="284" width="362.961" height="30" rx="6" fill="#61adff"/>
 <text x="1092" y="372" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffbd66" text-anchor="start">Stage 4</text>
-<text x="1501" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">12.66 MHz</text>
+<text x="1501" y="372" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#f5f8ff" text-anchor="end">45.31 MHz</text>
 <rect x="1092" y="388" width="405" height="30" rx="6" fill="#273854"/>
-<rect x="1092" y="388" width="102.546" height="30" rx="6" fill="#ffbd66"/>
+<rect x="1092" y="388" width="367.01099999999997" height="30" rx="6" fill="#ffbd66"/>
 <rect x="1088" y="464" width="422" height="52" rx="9" fill="#24334c"/>
-<text x="1299" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">−71.7% frequency</text>
+<text x="1299" y="497" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#f5f8ff" text-anchor="middle">+0.50 MHz estimate</text>
 <rect x="65" y="558" width="1470" height="264" rx="18" fill="#142139"/>
 <text x="93" y="605" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#f5f8ff" text-anchor="start">Timing details at the 10 ns target</text>
 <text x="94" y="653" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#61adff" text-anchor="start">Stage 2</text>
@@ -48,10 +48,10 @@
 <text x="555" y="653" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f8ff" text-anchor="start">TNS -33,525.84 ns</text>
 <text x="830" y="653" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f8ff" text-anchor="start">_94409_  →  _85199_</text>
 <text x="94" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffbd66" text-anchor="start">Stage 4</text>
-<text x="310" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">WNS -69.02 ns</text>
-<text x="555" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">TNS -600,845.50 ns</text>
-<text x="830" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f8ff" text-anchor="start">_118973_  →  _109351_</text>
+<text x="310" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">WNS -12.07 ns</text>
+<text x="555" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">TNS -34,457.05 ns</text>
+<text x="830" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f8ff" text-anchor="start">_117962_  →  _107781_</text>
 <text x="94" y="757" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#a8bad2" text-anchor="start">Critical-path endpoints are mapped flip-flop IDs, not identified RTL signals.</text>
-<text x="65" y="852" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">Sources: submitted Stage 2 report and Dec 16 Stage 4 lab screenshots. The comparison does not isolate the divider.</text>
+<text x="65" y="852" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">Sources: submitted Stage 2 report and Dec 16 final Stage 4 lab run. The comparison does not isolate the divider.</text>
 <text x="65" y="878" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">The screenshots do not independently establish identical flow settings; see README for the archived Stage 2 log discrepancy.</text>
 </svg>
