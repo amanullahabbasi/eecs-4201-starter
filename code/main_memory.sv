@@ -126,6 +126,7 @@ module main_memory #(
     //---------- Memory Data Write ----------//
     generate
         if (MEM_WORDS <= 256) begin : decoded_writes
+            // Share one write select per synthesized word.
             for (genvar word = 0; word < MEM_WORDS; word++) begin : word_write
                 wire selected = memwren_i && (address == AWIDTH'(word));
                 always_ff @(posedge clk) begin
@@ -136,8 +137,9 @@ module main_memory #(
                 end
             end
         end else begin : indexed_writes
+            // Avoid huge decoder elaboration in simulation.
             always_ff @(posedge clk) begin
-                if (memwren_i) begin
+                if (memwren_i && (address < MEM_WORDS)) begin
                     for (int lane = 0; lane < (DWIDTH/8); lane++) begin
                         if (bytelane_i[lane])
                             main_memory[address][(lane*8) +: 8] <= data_i[(lane*8) +: 8];

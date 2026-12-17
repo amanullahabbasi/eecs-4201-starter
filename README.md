@@ -1,5 +1,13 @@
 # EECS-4201-project
 
+**Stage 4/5 meeting guide:** [STAGE4_STAGE5_READINESS.md](STAGE4_STAGE5_READINESS.md)
+maps the design, tests, synthesis evidence, live commands, and remaining
+limitations to the marking rubrics. The current full-core lab result is
+517,577.6480 µm² mapped Sky130 area and a 22.07 ns OpenSTA minimum period;
+see the [synthesis comparison](synthesis/comparison/README.md). The 10 ns
+target is not met. The starter instructions in the latter half of this README
+are historical course guidance.
+
 This repository began with the YorkU EECS 4201 starter code. The current design is a five-stage, in-order RV32I core extended with the RV32M multiply and divide instructions. SystemVerilog describes the hardware; Verilator simulates it for verification.
 
 ## Current RV32M design
@@ -21,7 +29,7 @@ make -C verif sim TEST_DIR=insn-bmarks
 python3 verif/run_c.py verif/tests/c_examples/division.c --expected 1
 ```
 
-The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay under the ignored `verif/tests/generated_c/` directory. The checked-in Stage 2 synthesis report is a baseline; a fresh synthesis and timing run is needed to assess the latest RV32M design.
+The C runner needs a RISC-V bare-metal GCC toolchain. Its generated files stay under the ignored `verif/tests/generated_c/` directory. Full-core Stage 4 synthesis and timing were rerun on the EECS lab; [measured results and limits](synthesis/comparison/README.md) are checked in.
 
 For a short program-level divider demonstration, run `make -C verif sim TEST_DIR=divider_apps TEST=power-two-scale TRACE_MDU=1`. The optional `DIV_TRACE` lines show the execute-stage instruction, divider state, aligned divisor, remaining steps, partial remainder, quotient, pipeline stall, done flag, and result. The test also saves a VCD waveform under `verif/Sim/`. Run `python3 verif/bench_divider.py` for a checked before/after cycle comparison on five programs.
 
@@ -93,7 +101,7 @@ The following files are present in the `code` directory:
 - `forwarding_unit.sv`, `hazard_detection_unit.sv`, `control_pipeline.sv`: Pipeline forwarding, hazards, and control registers
 
 ## Synthesis
-You will synthesis your design using a 130nm library provided by Skywater + Google. To run the synthesis, in a terminal on the EA machine, invoke the librelane suite of EDA tools by executing `librelane`. This will open a nix-shell. After that invoke `yosys synthesis/synthesis.ys`. yosys will run a series of hardware optimizations and do a technology mapping against the 130nm library and generate a report. 
+The course synthesis scripts map the complete core to Sky130 cells. On an EECS lab machine, enter the `librelane` shell, then from the repository root run `yosys -s synthesis/synthesis.ys`. See the [matched comparison](synthesis/experiments/memory_write_decode/README.md) for the completed run and reproducible commands.
 
 ## Getting started
 Note that the below steps assume a linux environment with ModelSim or Verilator installed.

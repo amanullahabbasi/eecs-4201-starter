@@ -1,7 +1,7 @@
 """Render the Stage 2 / Stage 4 comparison from the archived reports.
 
 Stage 2 values: Stage 2 Synthesis and Timing Report.pdf (October 2026).
-Stage 4 values: the December 16 lab screenshots in this folder.
+Stage 4 values: the December 16 matched decoder experiment on the EECS lab.
 This does not rerun synthesis or infer unavailable sequential area.
 """
 
@@ -20,13 +20,13 @@ STAGE2 = {
     "end": "_85199_",
 }
 STAGE4 = {
-    "area": 526763.9584,
-    "period": 79.02,
-    "fmax": 12.66,
-    "wns": -69.02,
-    "tns": -600845.50,
-    "start": "_118973_",
-    "end": "_109351_",
+    "area": 517577.6480,
+    "period": 22.07,
+    "fmax": 45.31,
+    "wns": -12.07,
+    "tns": -34457.05,
+    "start": "_117962_",
+    "end": "_107781_",
 }
 
 BG = "#0b1323"
@@ -74,13 +74,13 @@ def metric_panel(x, title, unit, v2, v4, max_value, summary, vformat):
 
 
 metric_panel(65, "Mapped core area", "µm², as reported", STAGE2["area"],
-             STAGE4["area"], 600000, "+13.6% area",
+             STAGE4["area"], 600000, "+11.6% area",
              lambda x: f"{x:,.0f}")
 metric_panel(564, "Minimum clock period", "ns · lower is faster", STAGE2["period"],
-             STAGE4["period"], 85, "3.54× longer period",
+             STAGE4["period"], 30, "0.25 ns shorter",
              lambda x: f"{x:.2f} ns")
 metric_panel(1063, "Estimated maximum clock", "MHz · higher is faster", STAGE2["fmax"],
-             STAGE4["fmax"], 50, "−71.7% frequency",
+             STAGE4["fmax"], 50, "+0.50 MHz estimate",
              lambda x: f"{x:.2f} MHz")
 
 parts += [
@@ -96,7 +96,7 @@ parts += [
     txt(830, 704, f'{STAGE4["start"]}  →  {STAGE4["end"]}', 20),
     txt(94, 757, "Critical-path endpoints are mapped flip-flop IDs, not identified RTL signals.",
         19, MUTED),
-    txt(65, 852, "Sources: submitted Stage 2 report and Dec 16 Stage 4 lab screenshots. The comparison does not isolate the divider.",
+    txt(65, 852, "Sources: submitted Stage 2 report and Dec 16 final Stage 4 lab run. The comparison does not isolate the divider.",
         17, MUTED),
     txt(65, 878, "The screenshots do not independently establish identical flow settings; see README for the archived Stage 2 log discrepancy.",
         17, MUTED),

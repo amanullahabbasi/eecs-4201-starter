@@ -1,5 +1,11 @@
 # Divider upgrade: results and how to use
 
+This is the historical divider upgrade record. The later operand result
+buffer, exact-division exit, result acceptance handshake, and full-core lab
+synthesis are documented in [DIVIDER_ARCHITECTURE.md](DIVIDER_ARCHITECTURE.md)
+and the [current synthesis comparison](synthesis/comparison/README.md).
+The older cycle and ABC-delay tables below describe earlier revisions.
+
 ## What changed
 | File | Change |
 |---|---|
