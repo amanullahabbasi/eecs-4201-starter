@@ -124,12 +124,27 @@ module main_memory #(
     end
 
     //---------- Memory Data Write ----------//
-    always_ff @(posedge clk) begin
-        if (memwren_i) begin
-            for (int i = 0; i < (DWIDTH/8); i++) begin
-                if (bytelane_i[i]) main_memory[address][(i*8) +: 8] <= data_i[(i*8) +: 8];
+    generate
+        if (MEM_WORDS <= 256) begin : decoded_writes
+            for (genvar word = 0; word < MEM_WORDS; word++) begin : word_write
+                wire selected = memwren_i && (address == AWIDTH'(word));
+                always_ff @(posedge clk) begin
+                    for (int lane = 0; lane < (DWIDTH/8); lane++) begin
+                        if (selected && bytelane_i[lane])
+                            main_memory[word][(lane*8) +: 8] <= data_i[(lane*8) +: 8];
+                    end
+                end
+            end
+        end else begin : indexed_writes
+            always_ff @(posedge clk) begin
+                if (memwren_i) begin
+                    for (int lane = 0; lane < (DWIDTH/8); lane++) begin
+                        if (bytelane_i[lane])
+                            main_memory[address][(lane*8) +: 8] <= data_i[(lane*8) +: 8];
+                    end
+                end
             end
         end
-    end
+    endgenerate
 
 endmodule : main_memory
