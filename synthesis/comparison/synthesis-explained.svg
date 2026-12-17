@@ -84,7 +84,7 @@
 <text x="91" y="1093" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#8be3ad">How to explain the result</text>
 <text x="91" y="1135" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Area: Stage 4 adds arithmetic units, control, and stored state for RV32M.</text>
 <text x="91" y="1173" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#f5f9ff">Timing: both reports miss 10 ns; the final Stage 4 period is 22.07 ns.</text>
-<text x="91" y="1211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#f5f9ff">The flip-flop IDs do not reveal the RTL path, so this comparison cannot blame the divider alone.</text>
+<text x="91" y="1211" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#f5f9ff">Final Stage 4 path: mem_wb_rd[1] through store-data forwarding to a memory data flop.</text>
 <text x="91" y="1251" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="500" fill="#f5f9ff">Stage 4 sequential/combinational area was not shown; those components cannot be compared here.</text>
 <text x="91" y="1296" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">These are mapped-cell estimates, not a measured physical chip frequency.</text>
 <text x="65" y="1393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#b1c5d9">Sources: submitted Stage 2 report + Dec 16 final Stage 4 lab comparison screenshot.</text>

@@ -90,7 +90,8 @@ path caused by a 2,053-fanout memory write control network; explicit word
 write selects brought the reported period down to 22.07 ns using the same
 lab flow. Neither Stage 2 nor Stage 4 satisfies the 10 ns target. Stage 4
 WNS is −12.07 ns and TNS is −34,457.05 ns at that target. The current
-critical-path cell IDs are known, but their source-level names are not.
+critical path is [traced](synthesis/experiments/memory_write_decode/final-critical-path.md)
+from `mem_wb_rd[1]` through store-data forwarding to memory word 0 bit 21.
 
 Avoid calling the older STEPS sweep's ABC delay an OpenSTA clock period.
 Avoid attributing the full-core period or area to the divider alone.
@@ -120,5 +121,5 @@ Stage 4 sequential/combinational area was not preserved in the screenshot.
   presence of these files.
 
 The remaining measurable limitation is the missed 10 ns target. The final
-critical-path RTL signal and final Stage 4 sequential/combinational split
-still require the complete mapped netlist and logs from the EECS lab.
+Stage 4 sequential/combinational split still requires the complete mapped
+netlist or area report from the EECS lab.

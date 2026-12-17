@@ -94,7 +94,7 @@ parts += [
     txt(310, 704, f'WNS {STAGE4["wns"]:.2f} ns', 20, RED),
     txt(555, 704, f'TNS {STAGE4["tns"]:,.2f} ns', 20, RED),
     txt(830, 704, f'{STAGE4["start"]}  →  {STAGE4["end"]}', 20),
-    txt(94, 757, "Critical-path endpoints are mapped flip-flop IDs, not identified RTL signals.",
+    txt(94, 757, "Final Stage 4 path: mem_wb_rd[1] → store-data forwarding → memory word 0 bit 21.",
         19, MUTED),
     txt(65, 852, "Sources: submitted Stage 2 report and Dec 16 final Stage 4 lab run. The comparison does not isolate the divider.",
         17, MUTED),

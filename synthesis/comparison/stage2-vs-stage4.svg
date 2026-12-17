@@ -51,7 +51,7 @@
 <text x="310" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">WNS -12.07 ns</text>
 <text x="555" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#ff897e" text-anchor="start">TNS -34,457.05 ns</text>
 <text x="830" y="704" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" fill="#f5f8ff" text-anchor="start">_117962_  →  _107781_</text>
-<text x="94" y="757" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#a8bad2" text-anchor="start">Critical-path endpoints are mapped flip-flop IDs, not identified RTL signals.</text>
+<text x="94" y="757" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#a8bad2" text-anchor="start">Final Stage 4 path: mem_wb_rd[1] → store-data forwarding → memory word 0 bit 21.</text>
 <text x="65" y="852" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">Sources: submitted Stage 2 report and Dec 16 final Stage 4 lab run. The comparison does not isolate the divider.</text>
 <text x="65" y="878" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#a8bad2" text-anchor="start">The screenshots do not independently establish identical flow settings; see README for the archived Stage 2 log discrepancy.</text>
 </svg>
